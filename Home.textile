@@ -63,4 +63,8 @@ There is always one level of depth within each resource (i.e. a 'scheduling'), s
 
 h2. Autodiscovery
 
-Our APIs are auto-discoverable. This means that if you start from the root of either Sequence or Movida, you should be able to make your way through all of the available resources via the urls held in the link nodes
+Our APIs are auto-discoverable. This means that if you start from the root of either Sequence or Movida, you should be able to make your way through all of the available resources via the urls held in the link nodes.
+
+Of course, you don't have to (in fact, you shouldn't) start from the beginning every time. If you know you only need to access, for instance, the [[schedulings]] of a particular [[platform]] in Movida, you can just go straight to that URL; or if you have to update a particular Sequence [[Task]], you can store that URL as its unique identifier and perform an HTTP PUT to update it. 
+
+If you need to remember a specific resource (like a scheduling, or a platform), we encourage you to store its URL as its unique ID, rather than the ID itself.
