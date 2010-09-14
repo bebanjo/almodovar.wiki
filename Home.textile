@@ -15,16 +15,16 @@ Basically, our APIs follow these principles:
 * Comunication is done over HTTP
 * Each resource has its own URL, which you use to interact with it
 * Interaction is done using the basic HTTP verbs:
-  * GET for fetching resources
-  * POST for creating resources
-  * PUT for updating resources
-  * DELETE for deleting resources
+** GET for fetching resources
+** POST for creating resources
+** PUT for updating resources
+** DELETE for deleting resources
 * The format used is XML, following some conventions (more on these later)
 * Each resource is linked with related resources using the `<link>` tag and its URLs
 
 h2. Authentication
 
-Our APIs use standard digest authentication [[RFC](http://www.faqs.org/rfcs/rfc2617.html)]. In order to use our APIs, a special 'API user' (we like to call it Robot user) needs to be created within your Movida or Sequence account. There can be as many robot users as required, so that different parties that need to access the account via the API can all have different logins and passwords.
+Our APIs use standard digest authentication ("RFC":http://www.faqs.org/rfcs/rfc2617.html). In order to use our APIs, a special 'API user' (we like to call it Robot user) needs to be created within your Movida or Sequence account. There can be as many robot users as required, so that different parties that need to access the account via the API can all have different logins and passwords.
 
 Note that robot users cannot login to the application via the browser, the same way that normal users will not be able to issue calls to the API. 
 
