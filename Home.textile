@@ -42,7 +42,7 @@ h2. Conventions
 
 All XML elements returned will carry its type, except strings. So if there is no type, it means it is either a string or a single node with children.
 
-Available types are: array, integer and datetime
+Available types are: array, integer, datetime and document
 
 bc. <?xml version='1.0' encoding='utf-8' ?>
 <schedulings type='array'>
@@ -59,7 +59,9 @@ bc. <?xml version='1.0' encoding='utf-8' ?>
   </scheduling>
 </schedulings>
 
-There is always one level of depth within each resource (i.e. a 'scheduling'), so that you can always find its attributes directly underneath its node. Relationships with other resources are declared via the "link" tags, which enables...  
+There is always one level of depth within each resource (i.e. a 'scheduling'), so that you can always find its attributes directly underneath its node, except when the type is 'document' - in this case it can hold a free from XML, which may vary in its format and depth (see 'Movida Resource Metadata' for an example) 
+
+Relationships with other resources are declared via the "link" tags, which enables...  
 
 h2. Autodiscovery
 
