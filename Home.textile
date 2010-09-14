@@ -8,7 +8,7 @@ If you are new to our APIs, you should first read this page to learn about the p
 
 h2. REST APIs
 
-Both Movida and Sequence APIs are based on REST principles. For a quick introduction on REST check out the "Wikipedia article on REST":http://en.wikipedia.org/wiki/Representational_State_Transfer. You can find some more great resources on REST at the end of this page.
+Both Movida and Sequence APIs are based on REST principles. For a quick introduction on REST check out the "Wikipedia article on REST":http://en.wikipedia.org/wiki/Representational_State_Transfer. You can find some more great resources on REST on our [[REST Resources and Links]] page
 
 Basically, our APIs follow these principles:
 
