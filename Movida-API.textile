@@ -192,4 +192,8 @@ bc. <?xml version='1.0' encoding='utf-8' ?>
 
 Now you have expanded both the title and the title group.
 
-You might be asking yourself... and what exactly is a title_group? You can find out on the resources pages.
+You might be asking yourself... and what exactly is a title_group? You can find out on its resource page, but first have a look at the following diagram, which shows the currently API accessible resources and how you can navigate between them:
+
+!http://github.com/downloads/bebanjo/almodovar/movida_resources.png!
+
+As you can see, you can access the schedule of a platform, but also the schedule of a particular title or title_group, and each of those schedules can have a specific set of 'schedulings', which are essentially the period of time when a title is scheduled in a particular platform.
