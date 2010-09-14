@@ -1,1 +1,193 @@
-Welcome to the Almodovar wiki!
+h2. Introduction
+
+The Movida API will be implemented as XML over HTTP using all four verbs (GET/POST/PUT/DELETE). Each resource, like Series, Title or Scheduling, has its own URL and can be manipulated in isolation. Xml responses will carry the necessary URLs to access sub-resources, so that API clients can discover resources without having to store or concatenate URLs.
+
+In other words, we will try to make the API follow the REST principles as much as possible.
+
+A good introduction to many of the principles and ideas we follow when designing our APIs are outlined in these blog posts: 
+
+* "Your Web Service Might Not Be RESTful If…":http://www.theamazingrando.com/blog/?p=107
+* "Richardson Maturity Model: steps toward the glory of REST":http://martinfowler.com/articles/richardsonMaturityModel.html
+
+h2. Authentication
+
+This API uses digest authentication. In order to use the Movida API against a Movida account, a special 'API user' (we like to call it Robot user) needs to be created within that account. There can be as many robot users as required, so that different parties that need to access the account via the API can all have different logins and passwords.
+
+Note that robot users cannot login to the application via the browser, the same way that normal users will not be able to issue calls to the API. 
+
+Authentication will take place with the robot user's login and password.
+
+To try your new robot user credentials with the movida api, try this:
+
+bc. curl --digest -u robot_login <movida_url>/api
+
+where <movida_url> is the url of the movida environment you are using.
+
+You should be prompted for a password. Enter it, and if you authenticated correctly, the response should be a valid XML.
+
+h2. Conventions
+
+All XML elements returned will carry its type, except strings. So if there is no type, it means it is either a string or a single node with children.
+
+Available types are: array, integer and datetime
+
+bc. <?xml version='1.0' encoding='utf-8' ?>
+<schedulings type='array'>
+  <scheduling>
+    <id type='integer'>1</id>
+    <put-up type='datetime'>2009-12-15T06:00:00Z</put-up>
+    <take-down type='datetime'>2010-12-15T06:00:00Z</take-down>
+    <scheduling-type>catchup</scheduling-type>
+    <link href="http://localhost:3000/api/title_groups/1" rel="title_group"></link>
+    <link href="http://localhost:3000/api/titles/1" rel="title"></link>
+  </scheduling>
+  <scheduling>
+    ...
+  </scheduling>
+</schedulings>
+
+h2. Autodiscovery
+
+We have tried to make Movida's API auto-discoverable. This means that if you start from the root, you should be able to make your way through all of the available resources:
+
+bc. curl --digest -u robot_login <movida_url>/api
+
+Since the API is right now only dealing with Scheduling, it should return something like:
+
+bc. <?xml version='1.0' encoding='utf-8' ?>
+<movida>
+  <link href="<movida_url>/api/titles" rel="titles"></link>
+  <link href="<movida_url>/api/platforms" rel="platforms"></link>
+  <link href="<movida_url>/api/title_groups" rel="title_groups"></link>
+</movida>
+
+Oh, look! There are platforms. Let's see what that rel=platforms link tells us if we follow the href:
+
+bc. curl --digest -u robot_login <movida_url>/api/platforms
+
+bc. <?xml version='1.0' encoding='utf-8' ?>
+<platforms type='array'>
+  <platform>
+    <name>BeBanjo Movies</name>
+    <link href="<movida_url>/api/platforms/1/schedule" rel="schedule"></link>
+  </platform>
+  <platform>
+    <name>YouTube</name>
+    <link href="<movida_url>/api/platforms/2/schedule" rel="schedule"></link>
+  </platform>
+</platforms>
+
+How about that? A list of platforms! Lets now see what the schedule of YouTube looks like:
+
+bc. curl --digest -u robot_login <movida_url>/api/platforms/2/schedule
+
+bc. <?xml version='1.0' encoding='utf-8' ?>
+<schedule>
+  <link href="<movida_url>/api/platforms/2/schedule/schedulings" rel="schedulings"></link>
+  <link href="<movida_url>/api/platforms/2" rel="platform"></link>
+</schedule>
+
+Interesting... since it the schedule resource belongs to a platform, it also gives me the link to its parent resource. That could come in handy if I normally access the schedule directly and I need to access the platform for whatever reason. Lets look at the schedulings.
+
+bc. curl --digest -u robot_login <movida_url>/api/platforms/2/schedule/schedulings
+
+bc. <?xml version='1.0' encoding='utf-8' ?>
+<schedulings type='array'>
+  <scheduling>
+    <id type='integer'>1</id>
+    <put-up type='datetime'>2009-12-15T06:00:00Z</put-up>
+    <take-down type='datetime'>2010-12-15T06:00:00Z</take-down>
+    <scheduling-type>catchup</scheduling-type>
+    <link href="<movida_url>/api/title_groups/1" rel="title_group"></link>
+    <link href="<movida_url>/api/titles/1" rel="title"></link>
+  </scheduling>
+  <scheduling>
+    <id type='integer'>2</id>
+    <put-up type='datetime'>2009-12-15T11:45:00Z</put-up>
+    <take-down type='datetime'>2010-12-15T11:45:00Z</take-down>
+    <scheduling-type>catchup</scheduling-type>
+    <link href="<movida_url>/api/title_groups/18" rel="title_group"></link>
+    <link href="<movida_url>/api/titles/18" rel="title"></link>
+  </scheduling>
+</schedulings>
+
+Ta-daaa... The schedulings are all the items that compose a VoD schedule. You can see that you have the links to access both the title they belong to and the TitleGroup that they belong to. You can continue like this _ad-infinitum_. Of course, you don't have to start from the beginning every time. If you know you only need to access the schedulings of a particular platform, you can just go straight to that URL.
+
+h2. The 'expand me some nodes' trick
+
+If you get a long schedule and you then need to issue a call to each and every one of them to learn about the title or the series they belong to, it can become a bit cumbersome. That is why we use the 'expand' parameter. We were inspired by this very same trick (stole it) in the Netflix API, and we love it.
+
+Let's say that in the previous example you wanted to see, along with the schedulings, the information about the titles that they belong to.
+
+Instead of:
+
+bc. curl --digest -u robot_login <movida_url>/api/platforms/2/schedule/schedulings
+
+Try:
+
+bc. curl --digest -u robot_login <movida_url>/api/platforms/2/schedule/schedulings?expand=title
+
+Lo and behold!
+
+bc. <?xml version='1.0' encoding='utf-8' ?>
+<schedulings type='array'>
+<scheduling>
+  <id type='integer'>1</id>
+  <put-up type='datetime'>2009-12-15T06:00:00Z</put-up>
+  <take-down type='datetime'>2010-12-15T06:00:00Z</take-down>
+  <scheduling-type>catchup</scheduling-type>
+  <link href="<movida_url>/api/title_groups/1" rel="title_group"></link>
+  <link href="<movida_url>/api/titles/1" rel="title">
+    <title>
+      <id type='integer'>1</id>
+      <name>E01, No title</name>
+      <external-id>C5080530001</external-id>
+      <link href="<movida_url>/api/titles/1/schedule" rel="schedule"></link>
+      <link href="<movida_url>/api/title_groups/1" rel="series"></link>
+    </title>
+  </link>
+</scheduling>
+...
+</schedulings>
+
+See what it is doing? The API will look for all of the link elements that have a rel='title' (the parameter you passed), and return inside all of the link elements exactly what you would get if you were to call that title URL individually. This allows you to save some time and decide, depending on whether you want less or more information, whether you want to use expand or not.
+
+What if you wanted to get both the title and the title group information? Easy peasy:
+
+bc. curl --digest -u robot_login <movida_url>/api/platforms/2/schedule/schedulings?expand=title,title_group
+
+I insist, lo and behold!
+
+bc. <?xml version='1.0' encoding='utf-8' ?>
+<schedulings type='array'>
+  <scheduling>
+    <id type='integer'>1</id>
+    <put-up type='datetime'>2009-12-15T06:00:00Z</put-up>
+    <take-down type='datetime'>2010-12-15T06:00:00Z</take-down>
+    <scheduling-type>catchup</scheduling-type>
+    <link href="<movida_url>/api/title_groups/1" rel="title_group">
+      <title-group>
+        <id type='integer'>1</id>
+        <name>Sopranos, S01</name>
+        <external-id>08053</external-id>
+        <title-group-type>series</title-group-type>
+        <link href="<movida_url>/api/title_groups/1/titles" rel="titles"></link>
+        <link href="<movida_url>/api/title_groups/1/schedule" rel="schedule"></link>
+      </title-group>
+    </link>
+    <link href="<movida_url>/api/titles/1" rel="title">
+      <title>
+        <id type='integer'>1</id>
+        <name>E01, No title</name>
+        <external-id>C5080530001</external-id>
+        <link href="<movida_url>/api/titles/1/schedule" rel="schedule"></link>
+        <link href="<movida_url>/api/title_groups/1" rel="series"></link>
+      </title>
+    </link>
+  </scheduling>
+  ...
+</schedulings>
+
+Now you have expanded both the title and the title group.
+
+You might be asking yourself... and what exactly is a title_group? More on the resources pages.
