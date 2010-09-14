@@ -1,0 +1,113 @@
+h3. Introduction
+
+A title is an individual title, like a specific program or movie, or an episode of a series.
+
+It looks like this:
+
+bc. <?xml version='1.0' encoding='utf-8' ?>
+<title>
+  <id type='integer'>1</id>
+  <name>E01, No title</name>
+  <external-id>C5080530001</external-id>
+  <link href="http://localhost:3000/api/titles/1/schedule" rel="schedule"></link>
+  <link href="http://localhost:3000/api/title_groups/1" rel="series"></link>
+  <link href="http://localhost:3000/api/titles/1/metadata" rel="metadata"></link>
+</title>
+
+As you can see, a title has a schedule (which will contain all of the instances of that title in any of the available VoD platforms), and it also references its "series" and its "metadata".
+
+h3. GET A list of all titles
+
+To returns a list of all titles in your account (this can be a bit massive - note that at the moment there is no paging available), it would go like this:
+
+bc. $ curl --digest -u robot_user https://movida.example.com/api/titles
+
+And would yield something like:
+
+bc. <?xml version='1.0' encoding='utf-8' ?>
+<titles type='array'>
+  <title>
+    <id type='integer'>76</id>
+    <name>E04, Round 4</name>
+    <external-id>C5150370004</external-id>
+    <link href="https://movida.example.com/api/titles/76/schedule" rel="schedule"></link>
+    <link href="https://movida.example.com/api/title_groups/48" rel="series"></link>
+  </title>
+  <title>
+    <id type='integer'>103</id>
+    <name>E01, No title</name>
+    <external-id>C5150630001</external-id>
+    <link href="https://movida.example.com/api/titles/103/schedule" rel="schedule"></link>
+    <link href="https://movida.example.com/api/title_groups/51" rel="series"></link>
+  </title>
+</titles>
+
+h4. Accepted Parameters
+
+*external_id* - You can filter the list of titles by passing in an external_id. Because Movida was designed to integrate with external content management system, it has an attribute called 'external_id' for every series and every title. This attribute can be used to store the ID of that specific item in an external system.
+
+If you needed to access a title by external_id, you can do so by passing the parameter external_id to the list of titles, like this:
+
+bc. $ curl --digest -u robot_user https://movida.example.com/api/titles?external_id=C5150370004
+
+Which would filter by the passed external_id like:
+
+bc. <?xml version='1.0' encoding='utf-8' ?>
+<titles type='array'>
+  <title>
+    <id type='integer'>76</id>
+    <name>E04, Round 4</name>
+    <external-id>C5150370004</external-id>
+    <link href="https://movida.example.com/api/titles/76/schedule" rel="schedule"></link>
+    <link href="https://movida.example.com/api/title_groups/48" rel="series"></link>
+  </title>
+</titles>
+
+h3. GET a specific title
+
+This is a good way to recover information about a specific title. We recommend that you use its full URL as the ID that you store in your systems, if you ever need to re-access it. Following the previous example:
+
+bc. $ curl --digest -u robot_user https://movida.example.com/api/titles/76
+
+bc. <?xml version='1.0' encoding='utf-8' ?>
+<title>
+  <id type='integer'>76</id>
+  <name>E04, Round 4</name>
+  <external-id>C5150370004</external-id>
+  <link href="https://movida.example.com/api/titles/76/schedule" rel="schedule"></link>
+  <link href="https://movida.example.com/api/title_groups/48" rel="series"></link>
+</title>
+
+Remember you can use the 'expand me some nodes trick' if you want to, for instance, find out what is the schedule of a particular title
+
+bc. $ curl --digest -u robot_user https://movida.example.com/api/titles/76?expand=schedule,schedulings
+
+This would expand the 'rel=schedule' link, and then would also expand the 'rel=schedulings' link inside the schedule, yielding something like:
+
+bc. <?xml version='1.0' encoding='utf-8' ?>
+<title>
+  <id type='integer'>76</id>
+  <name>E04, Round 4</name>
+  <external-id>C5150370004</external-id>
+  <link href="https://movida.example.com/api/titles/76/schedule" rel="schedule">
+    <schedule>
+      <link href="https://movida.example.com/api/titles/76/schedule/schedulings" rel="schedulings">
+        <schedulings type='array'>
+          <scheduling>
+            <id type='integer'>40</id>
+            <put-up type='datetime'>2010-03-31T22:00:00Z</put-up>
+            <take-down type='datetime'>2010-06-01T21:59:59Z</take-down>
+            <scheduling-type>archive</scheduling-type>
+            <link href="https://movida.example.com/api/title_groups/2" rel="title_group"></link>
+            <link href="https://movida.example.com/api/titles/581" rel="title"></link>
+          </scheduling>
+        </schedulings>
+      </link>
+    <link href="https://movida.example.com/api/titles/76" rel="title"></link>
+  </schedule>
+  </link>
+  <link href="https://movida.example.com/api/title_groups/48" rel="series"></link>
+</title>
+
+
+And that's it for the title
