@@ -1,3 +1,7 @@
+h2. Introduction
+
+As explained in the [[Home]] page, the Sequence API follows the REST principles as much as possible. It is XML over HTTP using all four verbs (GET/POST/PUT/DELETE). Each resource, like Job, Task or Asset, has its own URL and can be manipulated in isolation. Xml responses will carry the necessary URLs to access sub-resources, so that API clients can discover resources without having to store or concatenate URLs.
+
 h2. Discovering Sequence resources
 
 Thanks to the fact that Sequence resources are linked to each other using their URLs, the API is *autodiscoverable*. As a side effect of this and of the conventions followed by this API, it can be accessed using the "Almodovar":http://github.com/bebanjo/almodovar generic REST client. 
