@@ -1,4 +1,5 @@
-Home of the Movida API and its faithful client, Almodovar.
+Home of the BeBanjo APIs and their faithful ruby client, Almodovar.
 
-* For more info on the API, start with the [[Movida API]] page
-* For more info on Almodovar, check our "Readme":http://github.com/bebanjo/almodovar or his "IMDB page":http://www.imdb.es/name/nm0000264/ :-)
+* Movida API, start with the [[Movida API]] page
+* Sequence API
+* For more info on Almodovar, check out our "Readme":http://github.com/bebanjo/almodovar or his "IMDB page":http://www.imdb.es/name/nm0000264/ :-)
