@@ -17,11 +17,11 @@ Note that robot users cannot login to the application via the browser, the same 
 
 Authentication will take place with the robot user's login and password.
 
-To try your new robot user credentials with the movida api, try this:
+If you have "curl":http://curl.haxx.se/ installed, you can try your new robot user credentials with the Movida api on a terminal:
 
-bc. curl --digest -u robot_login <movida_url>/api
+bc. $ curl --digest -u robot_login https://movida.example.com/api
 
-where <movida_url> is the url of the movida environment you are using.
+where https://movida.example.com is the url of the Movida environment you are using.
 
 You should be prompted for a password. Enter it, and if you authenticated correctly, the response should be a valid XML.
 
@@ -50,46 +50,46 @@ h2. Autodiscovery
 
 We have tried to make Movida's API auto-discoverable. This means that if you start from the root, you should be able to make your way through all of the available resources:
 
-bc. curl --digest -u robot_login <movida_url>/api
+bc. $ curl --digest -u robot_login https://movida.example.com/api
 
 Since the API is right now only dealing with Scheduling, it should return something like:
 
 bc. <?xml version='1.0' encoding='utf-8' ?>
 <movida>
-  <link href="<movida_url>/api/titles" rel="titles"></link>
-  <link href="<movida_url>/api/platforms" rel="platforms"></link>
-  <link href="<movida_url>/api/title_groups" rel="title_groups"></link>
+  <link href="https://movida.example.com/api/titles" rel="titles"></link>
+  <link href="https://movida.example.com/api/platforms" rel="platforms"></link>
+  <link href="https://movida.example.com/api/title_groups" rel="title_groups"></link>
 </movida>
 
 Oh, look! There are platforms. Let's see what that rel=platforms link tells us if we follow the href:
 
-bc. curl --digest -u robot_login <movida_url>/api/platforms
+bc. $ curl --digest -u robot_login https://movida.example.com/api/platforms
 
 bc. <?xml version='1.0' encoding='utf-8' ?>
 <platforms type='array'>
   <platform>
     <name>BeBanjo Movies</name>
-    <link href="<movida_url>/api/platforms/1/schedule" rel="schedule"></link>
+    <link href="https://movida.example.com/api/platforms/1/schedule" rel="schedule"></link>
   </platform>
   <platform>
     <name>YouTube</name>
-    <link href="<movida_url>/api/platforms/2/schedule" rel="schedule"></link>
+    <link href="https://movida.example.com/api/platforms/2/schedule" rel="schedule"></link>
   </platform>
 </platforms>
 
 How about that? A list of platforms! Lets now see what the schedule of YouTube looks like:
 
-bc. curl --digest -u robot_login <movida_url>/api/platforms/2/schedule
+bc. $ curl --digest -u robot_login https://movida.example.com/api/platforms/2/schedule
 
 bc. <?xml version='1.0' encoding='utf-8' ?>
 <schedule>
-  <link href="<movida_url>/api/platforms/2/schedule/schedulings" rel="schedulings"></link>
-  <link href="<movida_url>/api/platforms/2" rel="platform"></link>
+  <link href="https://movida.example.com/api/platforms/2/schedule/schedulings" rel="schedulings"></link>
+  <link href="https://movida.example.com/api/platforms/2" rel="platform"></link>
 </schedule>
 
 Interesting... since it the schedule resource belongs to a platform, it also gives me the link to its parent resource. That could come in handy if I normally access the schedule directly and I need to access the platform for whatever reason. Lets look at the schedulings.
 
-bc. curl --digest -u robot_login <movida_url>/api/platforms/2/schedule/schedulings
+bc. $ curl --digest -u robot_login https://movida.example.com/api/platforms/2/schedule/schedulings
 
 bc. <?xml version='1.0' encoding='utf-8' ?>
 <schedulings type='array'>
@@ -98,20 +98,22 @@ bc. <?xml version='1.0' encoding='utf-8' ?>
     <put-up type='datetime'>2009-12-15T06:00:00Z</put-up>
     <take-down type='datetime'>2010-12-15T06:00:00Z</take-down>
     <scheduling-type>catchup</scheduling-type>
-    <link href="<movida_url>/api/title_groups/1" rel="title_group"></link>
-    <link href="<movida_url>/api/titles/1" rel="title"></link>
+    <link href="https://movida.example.com/api/title_groups/1" rel="title_group"></link>
+    <link href="https://movida.example.com/api/titles/1" rel="title"></link>
   </scheduling>
   <scheduling>
     <id type='integer'>2</id>
     <put-up type='datetime'>2009-12-15T11:45:00Z</put-up>
     <take-down type='datetime'>2010-12-15T11:45:00Z</take-down>
     <scheduling-type>catchup</scheduling-type>
-    <link href="<movida_url>/api/title_groups/18" rel="title_group"></link>
-    <link href="<movida_url>/api/titles/18" rel="title"></link>
+    <link href="https://movida.example.com/api/title_groups/18" rel="title_group"></link>
+    <link href="https://movida.example.com/api/titles/18" rel="title"></link>
   </scheduling>
 </schedulings>
 
-Ta-daaa... The schedulings are all the items that compose a VoD schedule. You can see that you have the links to access both the title they belong to and the TitleGroup that they belong to. You can continue like this _ad-infinitum_. Of course, you don't have to start from the beginning every time. If you know you only need to access the schedulings of a particular platform, you can just go straight to that URL.
+Ta-daaa... The schedulings are all the items that compose a VoD schedule. You can see that you have the links to access both the title they belong to and the TitleGroup that they belong to. You can continue like this _ad-infinitum_, as long as there are related resources to dig into.
+ 
+Of course, you don't have to (in fact, you shouldn't) start from the beginning every time. If you know you only need to access the schedulings of a particular platform, you can just go straight to that URL. If you need to remember a specific resource (like a scheduling, or a platform), we encourage you to store its URL as its unique ID, rather than the ID itself.
 
 h2. The 'expand me some nodes' trick
 
@@ -121,11 +123,11 @@ Let's say that in the previous example you wanted to see, along with the schedul
 
 Instead of:
 
-bc. curl --digest -u robot_login <movida_url>/api/platforms/2/schedule/schedulings
+bc. $ curl --digest -u robot_login https://movida.example.com/api/platforms/2/schedule/schedulings
 
 Try:
 
-bc. curl --digest -u robot_login <movida_url>/api/platforms/2/schedule/schedulings?expand=title
+bc. $ curl --digest -u robot_login https://movida.example.com/api/platforms/2/schedule/schedulings?expand=title
 
 Lo and behold!
 
@@ -136,14 +138,14 @@ bc. <?xml version='1.0' encoding='utf-8' ?>
   <put-up type='datetime'>2009-12-15T06:00:00Z</put-up>
   <take-down type='datetime'>2010-12-15T06:00:00Z</take-down>
   <scheduling-type>catchup</scheduling-type>
-  <link href="<movida_url>/api/title_groups/1" rel="title_group"></link>
-  <link href="<movida_url>/api/titles/1" rel="title">
+  <link href="https://movida.example.com/api/title_groups/1" rel="title_group"></link>
+  <link href="https://movida.example.com/api/titles/1" rel="title">
     <title>
       <id type='integer'>1</id>
       <name>E01, No title</name>
       <external-id>C5080530001</external-id>
-      <link href="<movida_url>/api/titles/1/schedule" rel="schedule"></link>
-      <link href="<movida_url>/api/title_groups/1" rel="series"></link>
+      <link href="https://movida.example.com/api/titles/1/schedule" rel="schedule"></link>
+      <link href="https://movida.example.com/api/title_groups/1" rel="series"></link>
     </title>
   </link>
 </scheduling>
@@ -154,7 +156,7 @@ See what it is doing? The API will look for all of the link elements that have a
 
 What if you wanted to get both the title and the title group information? Easy peasy:
 
-bc. curl --digest -u robot_login <movida_url>/api/platforms/2/schedule/schedulings?expand=title,title_group
+bc. $ curl --digest -u robot_login https://movida.example.com/api/platforms/2/schedule/schedulings?expand=title,title_group
 
 I insist, lo and behold!
 
@@ -165,23 +167,23 @@ bc. <?xml version='1.0' encoding='utf-8' ?>
     <put-up type='datetime'>2009-12-15T06:00:00Z</put-up>
     <take-down type='datetime'>2010-12-15T06:00:00Z</take-down>
     <scheduling-type>catchup</scheduling-type>
-    <link href="<movida_url>/api/title_groups/1" rel="title_group">
+    <link href="https://movida.example.com/api/title_groups/1" rel="title_group">
       <title-group>
         <id type='integer'>1</id>
         <name>Sopranos, S01</name>
         <external-id>08053</external-id>
         <title-group-type>series</title-group-type>
-        <link href="<movida_url>/api/title_groups/1/titles" rel="titles"></link>
-        <link href="<movida_url>/api/title_groups/1/schedule" rel="schedule"></link>
+        <link href="https://movida.example.com/api/title_groups/1/titles" rel="titles"></link>
+        <link href="https://movida.example.com/api/title_groups/1/schedule" rel="schedule"></link>
       </title-group>
     </link>
-    <link href="<movida_url>/api/titles/1" rel="title">
+    <link href="https://movida.example.com/api/titles/1" rel="title">
       <title>
         <id type='integer'>1</id>
         <name>E01, No title</name>
         <external-id>C5080530001</external-id>
-        <link href="<movida_url>/api/titles/1/schedule" rel="schedule"></link>
-        <link href="<movida_url>/api/title_groups/1" rel="series"></link>
+        <link href="https://movida.example.com/api/titles/1/schedule" rel="schedule"></link>
+        <link href="https://movida.example.com/api/title_groups/1" rel="series"></link>
       </title>
     </link>
   </scheduling>
@@ -190,4 +192,4 @@ bc. <?xml version='1.0' encoding='utf-8' ?>
 
 Now you have expanded both the title and the title group.
 
-You might be asking yourself... and what exactly is a title_group? More on the resources pages.
+You might be asking yourself... and what exactly is a title_group? You can find out on the resources pages.
