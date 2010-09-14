@@ -1,1 +1,4 @@
-Home of the Movida API and its faithful client, Almodovar
+Home of the Movida API and its faithful client, Almodovar.
+
+* For more info on the API, start with the [[Movida API]] page
+* For more info on Almodovar, check our "Readme":http://github.com/bebanjo/almodovar or his "IMDB page":http://www.imdb.es/name/nm0000264/ :-)
