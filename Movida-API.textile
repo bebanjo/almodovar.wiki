@@ -56,6 +56,7 @@ bc. <?xml version='1.0' encoding='utf-8' ?>
     <scheduling-type>catchup</scheduling-type>
     <link href="https://movida.example.com/api/title_groups/1" rel="title_group"></link>
     <link href="https://movida.example.com/api/titles/1" rel="title"></link>
+    <link href="https://movida.example.com/api/schedulings/1/assets" rel="assets"></link>
   </scheduling>
   <scheduling>
     <id type='integer'>2</id>
@@ -64,6 +65,7 @@ bc. <?xml version='1.0' encoding='utf-8' ?>
     <scheduling-type>catchup</scheduling-type>
     <link href="https://movida.example.com/api/title_groups/18" rel="title_group"></link>
     <link href="https://movida.example.com/api/titles/18" rel="title"></link>
+    <link href="https://movida.example.com/api/schedulings/2/assets" rel="assets"></link>
   </scheduling>
 </schedulings>
 
@@ -102,6 +104,8 @@ bc. <?xml version='1.0' encoding='utf-8' ?>
       <external-id>C5080530001</external-id>
       <link href="https://movida.example.com/api/titles/1/schedule" rel="schedule"></link>
       <link href="https://movida.example.com/api/title_groups/1" rel="series"></link>
+      <link href="https://movida.example.com/api/licensors/103" rel="licensor"></link>
+      <link href="https://movida.example.com/api/titles/1/metadata" rel="metadata"></link>
     </title>
   </link>
 </scheduling>
@@ -131,6 +135,7 @@ bc. <?xml version='1.0' encoding='utf-8' ?>
         <title-group-type>series</title-group-type>
         <link href="https://movida.example.com/api/title_groups/1/titles" rel="titles"></link>
         <link href="https://movida.example.com/api/title_groups/1/schedule" rel="schedule"></link>
+        <link href="https://movida.example.com/api/title_groups/1/metadata" rel="metadata"></link>
       </title-group>
     </link>
     <link href="https://movida.example.com/api/titles/1" rel="title">
@@ -140,6 +145,8 @@ bc. <?xml version='1.0' encoding='utf-8' ?>
         <external-id>C5080530001</external-id>
         <link href="https://movida.example.com/api/titles/1/schedule" rel="schedule"></link>
         <link href="https://movida.example.com/api/title_groups/1" rel="series"></link>
+        <link href="https://movida.example.com/api/licensors/103" rel="licensor"></link>
+      <link href="https://movida.example.com/api/titles/1/metadata" rel="metadata"></link>
       </title>
     </link>
   </scheduling>
