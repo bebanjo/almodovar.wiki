@@ -1,12 +1,10 @@
 Home of the BeBanjo APIs and their faithful ruby client, Almodovar.
 
-If you know about our APIs and conventions already, you can jump straight to: 
+If you are new to our APIs, you should first read this page to learn about the principles and conventions behind our APIs. If you know about these already, you can jump straight to: 
 
 * The [[Movida API]] page
 * The [[Sequence API]] page 
 * Or for more info on Almodovar, check out our "Readme":http://github.com/bebanjo/almodovar or his "IMDB page":http://www.imdb.es/name/nm0000264/ :-)
-
-Otherwise, you should first read the following:
 
 h2. REST APIs
 
@@ -66,15 +64,3 @@ There is always one level of depth within each resource (i.e. a 'scheduling'), s
 h2. Autodiscovery
 
 Our APIs are auto-discoverable. This means that if you start from the root of either Sequence or Movida, you should be able to make your way through all of the available resources via the urls held in the link nodes
-
-h2. More on Rest
-
-If you are looking for a deeper understanding, try the the canonical references which are: 
-* Fielding's paper "Architectural Styles and
-the Design of Network-based Software Architectures":http://www.ics.uci.edu/~fielding/pubs/dissertation/top.htm 
-* Richardson's book "Restful Web Services":http://www.amazon.com/Restful-Web-Services-Leonard-Richardson/dp/0596529260/ref=sr_1_1?ie=UTF8&s=books&qid=1273075029&sr=1-1
-
-A good introduction to many of the principles and ideas we follow when designing our APIs are outlined in these blog posts: 
-
-* "Your Web Service Might Not Be RESTful If…":http://www.theamazingrando.com/blog/?p=107
-* "Richardson Maturity Model: steps toward the glory of REST":http://martinfowler.com/articles/richardsonMaturityModel.html
