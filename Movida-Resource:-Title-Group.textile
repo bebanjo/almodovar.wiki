@@ -1,0 +1,141 @@
+h2. Introduction
+
+A title_group is exactly that, a group of titles. Currently in Movida there are two types:
+
+h3. series 
+
+This is generally a "season", and a title can only belong to one series. An example would be "Season 1 of CSI: Crime Scene Investigation". A specific episode (say, where Grissom, through a long shot extrapolation discovers who the killer was), can only belong to one season at a time. Hmmm... Ok, bad example. 
+
+It looks like this (notice the title-group-type):
+
+bc. <title-group>
+  <id type='integer'>180</id>
+  <name>CSI: Crime Scene Investigation</name>
+  <external-id>14320</external-id>
+  <title-group-type>series</title-group-type>
+  <link href="https://movida.example.com/api/title_groups/180/titles" rel="titles"></link>
+  <link href="https://movida.example.com/api/title_groups/180/schedule" rel="schedule"></link>
+  <link href="https://movida.example.com/api/title_groups/180/metadata" rel="metadata"></link>
+</title-group>
+
+h3. title_group 
+
+This is a generic group of titles, and a title can belong or not to one or many title groups. Like this, Movida enables its users to package titles of different series together so that they can be scheduled on VoD. An example would be "CSI: Trilogy", an special that contains three episodes, one from each strand (Vegas, Miami and New York). Those episodes belong to their specific series, but they can be packaged in various ways.
+
+It looks like this:
+
+bc. <title-group>
+  <id type='integer'>215</id>
+  <name>CSI: Trilogies</name>
+  <external-id></external-id>
+  <title-group-type>title_group</title-group-type>
+  <link href="https://movida.example.com/api/title_groups/215/titles" rel="titles"></link>
+  <link href="https://movida.example.com/api/title_groups/215/schedule" rel="schedule"></link>
+  <link href="https://movida.example.com/api/title_groups/215/metadata" rel="metadata"></link>
+</title-group>
+
+h2. Accessing Title Groups
+
+Title groups can be accessed always by navigating the corresponding nodes, and the current options are:
+
+h3. GET A list of all title groups
+
+To returns a list of all title groups in your account (this can be a bit massive - note that at the moment there is no paging available), it would go like this:
+
+bc. $ curl --digest -u robot_user https://movida.example.com/api/title_groups
+
+And would yield something like:
+
+bc. <?xml version='1.0' encoding='utf-8' ?>
+<title-groups type='array'>
+  <title-group>
+    <id type='integer'>1</id>
+    <name>Sunrise</name>
+    <external-id>23450</external-id>
+    <title-group-type>series</title-group-type>
+    <link href="https://movida.example.com/api/title_groups/1/titles" rel="titles"></link>
+    <link href="https://movida.example.com/api/title_groups/1/schedule" rel="schedule"></link>
+    <link href="https://movida.example.com/api/title_groups/1/metadata" rel="metadata"></link>
+  </title-group>
+  <title-group>
+    <id type='integer'>2</id>
+    <name>Peppa Pig: S02</name>
+    <external-id>11512</external-id>
+    <title-group-type>series</title-group-type>
+    <link href="https://movida.example.com/api/title_groups/2/titles" rel="titles"></link>
+    <link href="https://movida.example.com/api/title_groups/2/schedule" rel="schedule"></link>
+    <link href="https://movida.example.com/api/title_groups/2/metadata" rel="metadata"></link>
+  </title-group>
+</title-groups>
+
+h4. Accepted Parameters
+
+*external_id* - You can filter the list of title groups by passing in an external_id. Because Movida was designed to integrate with external content management systems, it has an attribute called 'external_id' for every series and every title. This attribute can be used to store the ID of that specific item in an external system.
+
+If you needed to access a title_group by external_id, you can do so by passing the parameter external_id to the list of title_groups, like this:
+
+bc. $ curl --digest -u robot_user https://movida.example.com/api/title_groups?external_id=11523
+
+Which would filter by the passed external_id like:
+
+bc. <?xml version='1.0' encoding='utf-8' ?>
+<title-groups type='array'>
+  <title-group>
+    <id type='integer'>2</id>
+    <name>Peppa Pig: S02</name>
+    <external-id>11512</external-id>
+    <title-group-type>series</title-group-type>
+    <link href="https://movida.example.com/api/title_groups/2/titles" rel="titles"></link>
+    <link href="https://movida.example.com/api/title_groups/2/schedule" rel="schedule"></link>
+    <link href="https://movida.example.com/api/title_groups/2/metadata" rel="metadata"></link>
+  </title-group>
+</title_groups>
+
+h3. GET a specific title group
+
+This is a good way to recover information about a specific title_group. We recommend that you use its full URL as the ID that you store in your systems, if you ever need to re-access it. Following the previous example:
+
+bc. $ curl --digest -u robot_user https://movida.example.com/api/title_groups/2
+
+bc. <?xml version='1.0' encoding='utf-8' ?>
+<title-group>
+  <id type='integer'>2</id>
+  <name>Peppa Pig: S02</name>
+  <external-id>11512</external-id>
+  <title-group-type>series</title-group-type>
+  <link href="https://movida.example.com/api/title_groups/2/titles" rel="titles"></link>
+  <link href="https://movida.example.com/api/title_groups/2/schedule" rel="schedule"></link>
+  <link href="https://movida.example.com/api/title_groups/2/metadata" rel="metadata"></link>
+</title-group>
+
+Remember you can use the 'expand me some nodes trick' if you want to, for instance, find out what is the schedule of a particular title_group
+
+bc. $ curl --digest -u robot_user https://movida.example.com/api/title_groups/2?expand=schedule,schedulings
+
+This would expand the 'rel=schedule' link, and then would also expand the 'rel=schedulings' link inside the schedule, yielding something like:
+
+bc. <?xml version='1.0' encoding='utf-8' ?>
+<title-group>
+  <id type='integer'>2</id>
+  <name>Peppa Pig: S02</name>
+  <external-id>11523</external-id>
+  <title-group-type>series</title-group-type>
+  <link href="https://movida.example.com/api/title_groups/2/titles" rel="titles"></link>
+  <link href="https://movida.example.com/api/title_groups/2/metadata" rel="metadata"></link>
+  <link href="https://movida.example.com/api/title_groups/2/schedule" rel="schedule">
+    <link href="https://movida.example.com/api/title_groups/2/schedule/schedulings" rel="schedulings">
+      <schedulings type='array'>
+        <scheduling>
+          <id type='integer'>40</id>
+          <put-up type='datetime'>2010-03-31T22:00:00Z</put-up>
+          <take-down type='datetime'>2010-06-01T21:59:59Z</take-down>
+          <scheduling-type>archive</scheduling-type>
+          <link href="https://movida.example.com/api/title_groups/2" rel="title_group"></link>
+          <link href="https://movida.example.com/api/titles/581" rel="title"></link>
+        </scheduling>
+      </schedulings>
+    </link>
+  </link>
+</title-group>
+
+And that's it for the Title Group
