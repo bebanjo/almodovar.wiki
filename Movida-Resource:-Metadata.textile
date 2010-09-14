@@ -1,0 +1,21 @@
+h3. Introduction
+
+The Metadata resource represents all of the text fields associated to a title or title group, like synopsis, descriptions, compliance information, etc.
+
+One very important thing to note is that each account in Movida may have a different set of Metadata fields. These are defined in a template within each account in Movida, so the output when calling this API may vary depending on the account. In fact, if the template changes, the API will also change automatically. This is very important to note when performing an integration; you should not assume the Metadata nodes will always be there or that their name will never change!
+
+An example of a Metadata information could look like the following:
+
+bc. <?xml version='1.0' encoding='utf-8' ?>
+<metadata type='document'>
+  <episode-name>Episode 6</episode-name>
+  <episode-number>6</episode-number>
+  <episode-sort-name>Episode 6</episode-sort-name>
+  <genre>documentary</genre>
+  <slot-length>00:58:00</slot-length>
+  <running-time>00:45:00</running-time>
+  <episode-short-description>Lorem ipsum dolor sit amet</episode-short-description>
+  <episode-detail>Lorem ipsum dolor sit amet, consectetur adipisicing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</episode-detail>
+  <source>File</source>
+  <rating>PG</rating>
+</metadata>
