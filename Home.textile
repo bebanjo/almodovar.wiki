@@ -20,7 +20,7 @@ Basically, our APIs follow these principles:
 ** PUT for updating resources
 ** DELETE for deleting resources
 * The format used is XML, following some conventions (more on these later)
-* Each resource is linked with related resources using the `<link>` tag and its URLs
+* Each resource is linked with related resources using the @<link>@ tag and its URLs
 
 h2. Authentication
 
