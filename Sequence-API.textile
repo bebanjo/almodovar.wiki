@@ -21,7 +21,9 @@ Enter host password for user 'api_user':
 
 h3. Work areas
 
-Each of the areas in which your work is divided. You can fetch either your list of working areas, or a single one. Note that this list is linked from the previous API root example.
+Each of the areas in which your work is divided. For instance, lets say that you are a service provider doing encoding operations for 2 different customers. Normally, you would create one work area for each customer, so that you can separate their work completely, but all the users in your account can still have access to both work areas so that the whole team can be assigned to any piece of work, independently of where it comes from.
+
+You can fetch either your list of working areas, or a single one. Note that this list is linked from the previous API root example.
 
 bc. $ curl --digest -u api_user http://sequence.local/api/work_areas
 Enter host password for user 'api_user':
