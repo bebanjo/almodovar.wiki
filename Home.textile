@@ -61,7 +61,13 @@ bc. <?xml version='1.0' encoding='utf-8' ?>
 
 There is always one level of depth within each resource (i.e. a 'scheduling'), so that you can always find its attributes directly underneath its node, except when the type is 'document' - in this case it can hold a free from XML, which may vary in its format and depth (see 'Movida Resource Metadata' for an example) 
 
-Relationships with other resources are declared via the "link" tags, which enables...  
+Relationships with other resources are declared via the "link" tags, which enables...
+
+h3. Operations
+
+Each resource has its own URL, which you use to interact with it. There are 4 operations that you can use for a given URL: GET, POST, PUT and DELETE which semantics are, unsurprisingly, fetching, creating, updating or deleting the given resource. Keep in mind that some operations might not be available for some resources. Refer to the specific application API documentation in order to know which are the available operations.
+
+For PUT and POST operations the resquest must include in its body a XML representation of the resource that follows the same conventions as described above (i.e. the same XML that you fetch with a GET should work with a PUT). It's also required for these operations the inclusion of a @Content-Type@ header with value @application/xml@
 
 h2. Autodiscovery
 
