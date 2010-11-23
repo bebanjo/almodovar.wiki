@@ -21,6 +21,8 @@ Enter host password for user 'api_user':
 
 h3. Work areas
 
+_Available Operations: GET_
+
 Each of the areas in which your work is divided. For instance, lets say that you are a service provider doing encoding operations for 2 different customers. Normally, you would create one work area for each customer, so that you can separate their work completely, but all the users in your account can still have access to both work areas so that the whole team can be assigned to any piece of work, independently of where it comes from.
 
 You can fetch either your list of working areas, or a single one. Note that this list is linked from the previous API root example.
@@ -52,6 +54,8 @@ Enter host password for user 'api_user':
 </work_area>
 
 h3. Jobs
+
+_Available Operations: GET, POST, PUT, DELETE_
 
 These represent each of the work orders in the system. You access them through their work area and you can filter them by status. Valid filters are:
 
@@ -144,6 +148,8 @@ Enter host password for user 'api_user':
     
 h3. Assets
 
+_Available Operations: GET, POST, PUT, DELETE_
+
 Each of the assets that must be received to complete a job.
 
 bc. $ curl --digest -u api_user http://sequence.local/api/work_areas/52/jobs/12875/assets
@@ -171,6 +177,8 @@ Enter host password for user 'api_user':
 </asset>
 
 h3. Tasks
+
+_Available Operations: GET, POST, PUT, DELETE_
 
 Each of the tasks that must be completed to complete a job.
 
@@ -200,6 +208,8 @@ Enter host password for user 'api_user':
 
 h3. Notes
 
+_Available Operations: GET, POST, PUT, DELETE_
+
 Notes related to each job.
 
 bc. $ curl --digest -u api_user http://sequence.local/api/work_areas/52/jobs/12875/notes
@@ -228,6 +238,8 @@ Enter host password for user 'api_user':
 </note>
     
 h3. Problems
+
+_Available Operations: GET, POST, PUT, DELETE_
 
 Reported problems related to a job.
 
