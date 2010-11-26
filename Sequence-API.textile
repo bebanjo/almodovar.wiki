@@ -239,7 +239,7 @@ Enter host password for user 'api_user':
     
 h3. Problems
 
-_Available Operations: GET, POST, PUT, DELETE_
+_Available Operations: GET, POST, PUT_
 
 Reported problems related to a job.
 
