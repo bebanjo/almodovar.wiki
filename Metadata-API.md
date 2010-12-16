@@ -2,4 +2,4 @@ h2. Introduction
 
 h3. Profiles.
 
-* [[Metadata API - Logiways Spec]] 
+* [[Metadata API: Logiways profile]] 
