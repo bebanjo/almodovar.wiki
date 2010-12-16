@@ -6,16 +6,22 @@ h3. How to tell if your account uses Movida's Metadata or the New Metadata produ
 
 When accessing a Title or Series through the API, one of the related link nodes you will see is the metadata node, identified by the "rel=metadata" attribute. Like here:
 
-EXAMPLE
+bc. curl --digest -u metadata_testing "https://movida.example.com/api/titles/19430"
 
-Notice the URL, which points to Movida. Accessing that URL will show you Movida's Metadata (example at the end of this page)
+bc. <?xml version='1.0' encoding='utf-8' ?>
+<title>
+  <id type='integer'>19430</id>
+  <title>E01, Les Exilés</title>
+  <name>Les Exilés</name>
+  <episode-number type='integer'>1</episode-number>
+  <external-id>SLOSTS5E1</external-id>
+  <link href="https://movida.example.com/api/titles/19430/schedule" rel="schedule"></link>
+  <link href="https://movida.example.com/api/title_groups/3561" rel="series"></link>
+  <link href="https://movida.example.com/api/licensors/214" rel="licensor"></link>
+  <link href="https://movida.example.com/api/titles/19430/metadata" rel="metadata" />
+</title>
 
-The following example shows how a Title would look like when using BeBanjo's new metadata product.
-
-EXAMPLE
-
-More about the new Metadata product in the [[Metadata API]] page
-
+Notice the URL, which points to Movida. Accessing that URL will show you Movida's Metadata (example at the end of this page). For an example of the how it would look like when using BeBanjo's new metadata product, go to the [[Metadata API]] page
 
 h3. Movida Resource: Metadata
 
