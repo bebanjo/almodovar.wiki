@@ -1,5 +1,5 @@
-
 h2. Introduction
+In this page we describe the fields and resources available through the Metadata API for those customers using Logiways' PushVod profile within BeBanjo's Metadata product.
 
 h3. Resources
 
@@ -158,3 +158,111 @@ bc. <?xml version="1.0" encoding="UTF-8"?>
   </link>
 </film>
 
+h3. Accessing Series
+
+bc. curl --digest -u metadata_testing "https://metadata.example.com/api/logiways/series/12"
+
+Would yield.
+
+bc. <?xml version="1.0" encoding="UTF-8"?>
+<series>
+  <title>Lost, Les Disparus S4</title>
+  <description>Apr&#232;s le crash de leur avion sur une &#238;le perdue, les survivants doivent apprendre &#224; cohabiter et survivre dans cet environnement hostile. Bien vite, ils se rendent compte qu'une menace semble planer sur l'&#238;le...</description>
+  <country>Etats Unis</country>
+  <genre>Action / Thriller</genre>
+  <age type="integer"></age>
+  <production_date>2005-01-01</production_date>
+  <original_title>Lost, Season 4</original_title>
+  <keywords></keywords>
+  <actors>Mathew Fox, Evangeline Lilly, Naveen Andrews, Josh Holloway</actors>
+  <directors>Damon Lindelof,J.J. Abrams</directors>
+  <producers></producers>
+  <generic_fields type="document">
+    <document_genre>Series</document_genre>
+    <format>SD</format>
+    <production_company>Disney</production_company>
+    <show_name>Lost</show_name>
+    <season_number>4</season_number>
+    <document_category>Drama</document_category>
+    <version>VF</version>
+  </generic_fields>
+  <link href="https://metadata.example.com/api/logiways/series/12" rel="self"/>
+  <link href="https://metadata.example.com/api/logiways/series/12/episodes" rel="episodes"></link>  
+  <link href="https://metadata.example.com/api/logiways/series/12/poster" rel="poster"></link>
+  <link href="https://metadata.example.com/api/logiways/series/12/thumbnail" rel="thumbnail"></link>
+</series>
+
+h3. Accessing an Individual Episode
+
+As with any other resource, the episodes can be accessed individually:
+
+bc. $ curl --digest -u metadata_testing "https://metadata.example.com/api/logiways/series/12/episodes/85"
+
+Would yield:
+
+<?xml version="1.0" encoding="UTF-8"?>
+<episode>
+  <episode_number type="integer">1</episode_number>
+  <title>Le D&#233;but de la Fin</title>
+  <description>Avec l'arriv&#233;e imminente des secours...</description>
+  <country>Etats Unis</country>
+  <genre>Action / Thriller</genre>
+  <age type="integer"></age>
+  <production_date>2005-01-01</production_date>
+  <original_title></original_title>
+  <keywords></keywords>
+  <actors>Mathew Fox, Evangeline Lilly, Naveen Andrews, Josh Holloway</actors>
+  <directors>Damon Lindelof,J.J. Abrams</directors>
+  <producers></producers>
+  <input_file>content-85.ts</input_file>
+  <output_file>asset-85.ts</output_file>
+  <status_file>status-85.xml</status_file>
+  <generic_fields type="document">
+    <document_genre>Series</document_genre>
+    <format>SD</format>
+    <production_company>Disney</production_company>
+    <show_name>Lost</show_name>
+    <season_number>4</season_number>
+    <document_category>Drama</document_category>
+    <version>VF</version>
+    <file_size></file_size>
+  </generic_fields>
+  <put_up type="datetime">2011-01-31T23:00:00Z</put_up>
+  <take_down type="datetime">2011-03-01T22:59:59Z</take_down>
+  <expiration type="datetime">2011-03-03T22:59:59Z</expiration>
+  <deletion type="datetime">2011-03-03T22:59:59Z</deletion>
+  <link href="https://metadata.example.com/api/logiways/series/12/episodes/85" rel="self"/>
+  <link href="https://metadata.example.com/api/logiways/series/12" rel="series"></link>
+  <link href="https://metadata.example.com/api/logiways/series/12/episodes/85/poster" rel="poster"></link>
+  <link href="https://metadata.example.com/api/logiways/series/12/episodes/85/thumbnail" rel="thumbnail"></link>
+</episode>
+
+h3. Expanding the Episodes of a Series
+
+It is possible to access a Series and all its episodes in one call using the expand parameter: 
+
+bc. $ curl --digest -u metadata_testing "https://metadata.example.com/api/logiways/series/12?expand=episodes"
+
+Which would yield something like the following (some nodes removed for simplicity)
+
+bc. <?xml version="1.0" encoding="UTF-8"?>
+<series>
+  <title>Lost, Les Disparus S4</title>
+  <description>Apr&#232;s le crash de leur avion sur une...</description>
+  ...
+  <link href="https://metadata.example.com/api/logiways/series/12/episodes" rel="episodes">
+    <episodes type="array">
+      <episode>
+        <episode_number type="integer">1</episode_number>
+        <title>Le D&#233;but de la Fin</title>
+        ...
+      </episode>
+      <episode>
+      ...
+      </episode>
+    </episodes>
+  </link>  
+  <link href="https://metadata.example.com/api/logiways/series/12" rel="self"/>
+  <link href="https://metadata.example.com/api/logiways/series/12/poster" rel="poster"></link>
+<link href="https://metadata.example.com/api/logiways/series/12/thumbnail" rel="thumbnail"></link>
+</series>
