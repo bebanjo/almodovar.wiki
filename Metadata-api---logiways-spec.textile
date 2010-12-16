@@ -1,0 +1,160 @@
+
+h2. Introduction
+
+h3. Resources
+
+In the Logiways Spec, every piece of content is in  "Asset", whether it is a Film, a Series, their episodes, etc. We, for simplicity's sake and in order to stick to the conventions used in our APIs, have separated out the Assets into the following four type elements: 
+
+* _Film_. Any title not part of a Series, whether it is a Film or a Documentary.
+* _Series_. A series could be any grouping of episodes, such as a "Dexter Season 2", or a multi-episodic Documentary. Series will not have video assets related to them, but will have _Episodes_ and may have _Trailers_ associated to them. 
+* _Episode_. A title that is part of a Series.
+* _Trailer_. A promotional asset for a Film, Series or Episode.
+
+h3. Common Fields
+
+Since the underlying structure of a _Film_, a _Series_, an _Episode_ and a _Trailer_ is the same, they share many fields. The following table shows all of the fields and whether they are accessible via the API or not for each of the resources
+
+|_. &nbsp;                                    |_.Type&nbsp; |_. Film&nbsp;&nbsp;  |_. Series&nbsp;&nbsp; |_. Episode&nbsp;&nbsp; |_. Trailer&nbsp;&nbsp; |
+|<. title&nbsp;                               | string    | Yes | Yes | Yes | Yes |
+|<. original_title&nbsp;                      | string    | Yes | Yes | Yes | No  |
+|<. description&nbsp;                         | string    | Yes | Yes | Yes | No  |
+|<. country&nbsp;                             | string    | Yes | Yes | Yes | No  |
+|<. genre&nbsp;                               | string    | Yes | Yes | Yes | No  |
+|<. age&nbsp;                                 | integer   | Yes | Yes | Yes | No  |
+|<. production_date&nbsp;                     | string    | Yes | Yes | Yes | No  |
+|<. keywords&nbsp;                            | string    | Yes | Yes | Yes | No  |
+|<. actors&nbsp;                              | string    | Yes | Yes | Yes | No  |
+|<. directors&nbsp;                           | string    | Yes | Yes | Yes | No  |
+|<. producers&nbsp;                           | string    | Yes | Yes | Yes | No  |
+|<. input_file&nbsp;                          | string    | Yes | No  | Yes | Yes |
+|<. output_file&nbsp;                         | string    | Yes | No  | Yes | Yes |
+|<. status_file&nbsp;                         | string    | Yes | No  | Yes | Yes |
+|<. put_up&nbsp;                              | datetime  | Yes | Yes | Yes | No  |
+|<. take_down&nbsp;                           | datetime  | Yes | Yes | Yes | No  |
+|<. expiration&nbsp;                          | datetime  | Yes | Yes | Yes | No  |
+|<. deletion&nbsp;                            | datetime  | Yes | Yes | Yes | No  |
+|<. purchase_code&nbsp;                       | string    | Yes | No  | No  | No  |
+|<. purchase_order_code&nbsp;                 | string    | Yes | No  | No  | No  |
+|<. price&nbsp;                               | integer   | Yes | No  | No  | No  |
+|<. generic_fields&nbsp;                      | document  | Yes | No  | Yes | Yes |
+|<. generic_fields - document_genre&nbsp;     | string    | Yes | Yes | Yes | No  |
+|<. generic_fields - document_category&nbsp;  | string    | Yes | Yes | Yes | No  |
+|<. generic_fields - version&nbsp;            | string    | Yes | Yes | Yes | No  |
+|<. generic_fields - format&nbsp;             | string    | Yes | Yes | Yes | No  |
+|<. generic_fields - show_name&nbsp;          | string    | No  | Yes | Yes | No  |
+|<. generic_fields - season_number&nbsp;      | string    | No  | Yes | Yes | No  |
+|<. generic_fields - filesize&nbsp;           | string    | No  | Yes | Yes | No  |
+|<. poster&nbsp;                              | resource  | Yes | Yes | Yes | No  |
+|<. thumbnail&nbsp;                           | resource  | Yes | Yes | Yes | No  |
+|<. episodes&nbsp;                            | resource  | Yes | No  | No  | No  |
+|<. trailer&nbsp;                             | resource  | Yes | Yes | Yes | No  |
+
+Note that some of the fields marked with "NO" might appear as empty nodes when requesting these resources, but should never have content.
+
+h3. Accessing a Film
+
+The following is an example of a request to a single film using "curl", the HTTP client.
+
+bc. curl --digest -u metadata_testing "https://metadata.example.com/api/logiways/films/3"
+
+After entering the password, it should return something like this:
+
+bc. <?xml version="1.0" encoding="UTF-8"?>
+<film>
+  <title>Blue Velvet</title>
+  <description>After finding a severed human ear in a field, a young man soon discovers a sinister underworld lying just beneath his idyllic suburban home town.</description>
+  <country>United States</country>
+  <genre>Passion / Drame</genre>
+  <age type="integer">18</age>
+  <production_date>1986</production_date>
+  <original_title>Blue Velvet</original_title>
+  <keywords>David Lynch, Surreal</keywords>
+  <actors>Isabella Rosellini, Kyle MacLachlan, Dennis Hopper, Laura Dern</actors>
+  <directors>David Lynch</directors>
+  <producers>Fred C. Caruso</producers>
+  <generic_fields type="document">
+    <document_genre>Film</document_genre>
+    <format>SD</format>
+    <production_company>De Laurentiis Entertainment Group</production_company>
+    <file_size>100093876</file_size>
+    <version>VO</version>
+    <document_category>Drama</document_category>
+  </generic_fields>
+  <put_up type="datetime">2011-01-31T23:00:00Z</put_up>
+  <take_down type="datetime">2011-03-01T22:59:59Z</take_down>
+  <expiration type="datetime">2011-03-03T22:59:59Z</expiration>
+  <deletion type="datetime">2011-03-03T22:59:59Z</deletion>
+  <purchase_code>847</purchase_code>
+  <purchase_order_code>8474</purchase_order_code>
+  <price type="integer"></price>
+  <discount_code></discount_code>
+  <link href="https://metadata.example.com/api/logiways/films/3" rel="self"/>
+  <link href="https://metadata.example.com/api/logiways/films/3/trailer" rel="trailer"></link>
+  <link href="https://metadata.example.com/api/logiways/films/3/poster" rel="poster"></link>
+  <link href="https://metadata.example.com/api/logiways/films/3/thumbnail" rel="thumbnail"></link>
+</film>
+
+Notice how the result shows "link" nodes to all its related issues.
+
+h3. Accessing a Trailer
+
+To access the trailer of a film directly, we can issue a "GET" request to the Trailer URL directly
+
+bc. curl --digest -u metadata_testing "https://metadata.example.com/api/logiways/films/3/trailer"
+
+Should yield something like:
+
+bc. <?xml version="1.0" encoding="UTF-8"?>
+  <trailer>
+  <title>Blue Velvet Trailer</title>
+  <input_file>content-826.ts</input_file>
+  <output_file>asset-826.ts</output_file>
+  <status_file>status-826.xml</status_file>
+  <generic_fields type="document">
+    <file_size>10900129</file_size>
+  </generic_fields>
+  <link href="https://metadata.example.com/api/logiways/films/3/trailer" rel="self"/>
+  <link href="https://metadata.example.com/api/logiways/films/3" rel="asset"/>
+</trailer>
+
+h3. Accessing the Trailer and the Images of a film in one request
+
+It is not necessary to recover all the related resources of a film in separate requests; it can be done all in one request using the "expand" parameter like so:
+
+bc. curl --digest -u metadata_testing "https://metadata.example.com/api/logiways/films/3?expand=trailer,poster,thumbnail"
+
+This will request the film and automatically expand the "link" nodes with its related information, which would look similar to this (some nodes removed for simplicity):
+
+bc. <?xml version="1.0" encoding="UTF-8"?>
+<film>
+  <title>Blue Velvet</title>
+  ...
+  <link href="https://metadata.example.com/api/logiways/films/3/trailer" rel="trailer">
+    <trailer>
+      <title>Blue Velvet Trailer</title>
+      <input_file>content-826.ts</input_file>
+      <output_file>asset-826.ts</output_file>
+      <status_file>status-826.xml</status_file>
+      <generic_fields type="document">
+        <file_size>10900129</file_size>
+      </generic_fields>
+      <link href="https://metadata.example.com/api/logiways/films/3/trailer" rel="self"/>
+      <link href="https://metadata.example.com/api/logiways/films/3" rel="asset"/>
+    </trailer>
+  </link>
+  <link href="https://metadata.example.com/api/logiways/films/3/poster" rel="poster">
+    <image>
+      <url>https://metadata.example.com/system/films_posters/3/normal.jpg?1292428052</url>
+      <link href="https://metadata.example.com/api/logiways/films/3" rel="asset"></link>  
+      <link href="https://metadata.example.com/api/logiways/films/3/poster" rel="self"/>
+    </image>
+  </link>
+  <link href="https://metadata.example.com/api/logiways/films/3/thumbnail" rel="thumbnail">
+    <image>
+      <url>https://metadata.example.com/system/films_thumbnails/3/normal.jpg?1292428052</url>    
+      <link href="https://metadata.example.com/api/logiways/films/3" rel="asset"></link>  
+      <link href="https://metadata.example.com/api/logiways/films/3/thumbnail" rel="self"/>
+    </image>
+  </link>
+</film>
+
