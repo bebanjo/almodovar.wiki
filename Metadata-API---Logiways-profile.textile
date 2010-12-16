@@ -1,4 +1,5 @@
 h2. Introduction
+
 In this page we describe the fields and resources available through the Metadata API for those customers using Logiways' PushVod profile within BeBanjo's Metadata product.
 
 h3. Resources
