@@ -201,7 +201,7 @@ bc. $ curl --digest -u metadata_testing "https://metadata.example.com/api/logiwa
 
 Would yield:
 
-<?xml version="1.0" encoding="UTF-8"?>
+bc. <?xml version="1.0" encoding="UTF-8"?>
 <episode>
   <episode_number type="integer">1</episode_number>
   <title>Le D&#233;but de la Fin</title>
