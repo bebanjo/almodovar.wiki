@@ -30,7 +30,7 @@ _Read/Write String_
 
 The Job Name. Normally a Movie or an episode
 
-h3. Due Date (due_date) 
+h3. Due Date (due-date) 
 
 _Read/Write "ISO-8601":http://www.w3.org/TR/NOTE-datetime Date_
 
@@ -54,7 +54,7 @@ _Read/Write String_
 
 This is the name of the Licensor or Production Company associated to this Job. It is used to request Materials and for filtering purposes.
 
-h3. Tags List (tag_list)
+h3. Tags List (tag-list)
 
 _Optional for Job Creation_
 
@@ -110,20 +110,44 @@ The required attributes to create a Job are the following (see above for descrip
 * licensor-name
 * template
 
+*IMPORTANT!*: Setting the "Content-Type: application/xm" header is required for any POST, PUT or DELETE requests.
+
 The optional attributes are:
 
-* ends_at  (If not specified, the job will by default have and end date of 2 months after its due date)
-* tag_list
+* ends-at  (If not specified, the job will by default have and end date of 2 months after its due date)
+* tag-list
 
-This is what the body of an example POST request should look like:
+Here is an example with curl:
+
+bc. curl --digest -u robot_user -H "Content-Type: application/xml" -d @job.xml https://sequence.example/api/work_areas/10/jobs
+
+This line would issue a POST request to the URL specified at the end using digest authentication. It is also setting the HTTP header "Content-Type: application/xml" (required) and is sending the contents of the file "job.xml" as the body of the request. This is what the body of the POST request should look like:
 
 bc. <job>
   <name>Mulholland Drive</name>
   <due-date>2010-12-31</due-date>
-  <ends-at>2011-01-31</ends_at>
+  <ends-at>2011-01-31</ends-at>
   <template>Ingest</template>
   <licensor-name>Miramax</licensor-name>
-  <tag_list>Drama, Surreal</tag_list>
+  <tag-list>Drama, Surreal</tag-list>
+</job>
+
+If successfully created, the request will return the complete XML of the new job:
+
+bc. <job>
+<name>Mulholland Drive</name>
+<due-date type='date'>2010-12-31T00:00:00+00:00</due-date>
+<licensor-name>Miramax</licensor-name>
+<status>pending</status>
+<tasks-status>pending</tasks-status>
+<assets-status>not_received</assets-status>
+<link href="https://sequence.example/api/work_areas/40/jobs/27187" rel="self"></link>
+<link href="https://sequence.example/api/work_areas/40" rel="work_area"></link>
+<link href="https://sequence.example/api/work_areas/40/jobs/27187/assets" rel="assets"></link>
+<link href="https://sequence.example/api/work_areas/40/jobs/27187/tasks" rel="tasks"></link>
+<link href="https://sequence.example/api/work_areas/40/jobs/27187/notes" rel="notes"></link>
+<link href="https://sequence.example/api/work_areas/40/jobs/27187/problems" rel="problems"></link>
+<link href="https://sequence.example/api/work_areas/40/jobs/27187/hooks" rel="hooks"></link>
 </job>
 
 
