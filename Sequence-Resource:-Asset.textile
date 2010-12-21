@@ -7,8 +7,8 @@ h2. Introduction
 bc. <asset>
   <type-name>feature_film</type-name>
   <status>pending</status>
-  <link href="https://sequence.bebanjo.net/api/work_areas/40/jobs/27188/assets/44804" rel="self"></link>
-  <link href="https://sequence.bebanjo.net/api/work_areas/40/jobs/27188" rel="job"></link>
+  <link href="https://sequence.example/api/work_areas/10/jobs/27188/assets/44804" rel="self"></link>
+  <link href="https://sequence.example/api/work_areas/10/jobs/27188" rel="job"></link>
 </asset>
 
 h2. Available Attributes
