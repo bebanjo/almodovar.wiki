@@ -145,7 +145,9 @@ Enter host password for user 'api_user':
   <link href="http://sequence.local/api/work_areas/52/jobs/12875/notes" rel="notes"></link>
   <link href="http://sequence.local/api/work_areas/52/jobs/12875/problems" rel="problems"></link>
 </job>
-    
+
+Learn how you can create, delete or update jobs in the [[Sequence Resource: Job]] page
+   
 h3. Assets
 
 _Available Operations: GET, POST, PUT, DELETE_
@@ -175,6 +177,8 @@ Enter host password for user 'api_user':
   <link href="http://sequence.local/api/work_areas/52/jobs/12875/assets/21747" rel="self"></link>
   <link href="http://sequence.local/api/work_areas/52/jobs/12875" rel="job"></link>
 </asset>
+
+Learn how you can create, delete or update assets in the [[Sequence Resource: Asset]] page
 
 h3. Tasks
 
@@ -206,6 +210,8 @@ Enter host password for user 'api_user':
   <link href="http://sequence.local/api/work_areas/52/jobs/12875" rel="job"></link>
 </task>
 
+Learn how you can create, delete or update tasks in the [[Sequence Resource: Task]] page
+
 h3. Notes
 
 _Available Operations: GET, POST, PUT, DELETE_
@@ -236,6 +242,8 @@ Enter host password for user 'api_user':
   <link href="http://sequence.local/api/work_areas/52/jobs/12875/notes/19716" rel="self"></link>
   <link href="http://sequence.local/api/work_areas/52/jobs/12875" rel="job"></link>
 </note>
+
+Learn how you can create, delete or update notes in the [[Sequence Resource: Note]] page
     
 h3. Problems
 
@@ -263,7 +271,7 @@ Enter host password for user 'api_user':
   </problem>
 </problems>
 
-Checking out a single problem
+Accessing a single problem
 
 bc. $ curl --digest -u api_user http://sequence.local/api/work_areas/52/jobs/12875/problems/213
 Enter host password for user 'api_user':
@@ -276,6 +284,9 @@ Enter host password for user 'api_user':
   <link href="http://sequence.local/api/work_areas/52/jobs/12875" rel="job"></link>
 </problem>
 
+Problems cannot be deleted, but they can be dismissed. When they are dismissed, they remain associated to the job they belong to for reference purposes. 
+
+Learn how you can create or update problems in the [[Sequence Resource: Problem]] page
 
 h2. Link expansion
 
