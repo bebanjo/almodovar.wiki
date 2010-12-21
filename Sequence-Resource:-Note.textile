@@ -1,0 +1,80 @@
+h1. Sequence Resource: Note
+
+h2. Introduction
+
+"Notes" are generic pieces of information associated to a given job. Here is what its XML looks like:
+
+bc. <?xml version='1.0' encoding='utf-8' ?>
+<note>
+  <body>Expecting more information</body>
+  <creator>bebanjo_sfanytime</creator>
+  <created-at type='datetime'>2010-12-21T19:31:16+00:00</created-at>
+  <link href="http://sequence.example/api/work_areas/10/jobs/12875/notes/69837" rel="self"></link>
+  <link href="http://sequence.example/api/work_areas/10/jobs/12875" rel="job"></link>
+</note>
+
+h2. Available Attributes
+
+h3. Body (body)
+
+_Text: Read/Write_
+
+This is the body of the note. It can be any text.
+
+h3. Creator (creator)
+
+_String: Read Only_
+
+This is the login ID for the user who created the note.
+
+h3. Created At (created-at)
+
+_DateTime: Read Only_
+
+This is the timestamp when the date was created
+
+h2. Resources of a Note
+
+A Note belongs to a [[Sequence Resource: Job]]. It has no child resources.
+
+h2. Creating a Note
+
+In order to add a Note to a specific Job, it is necessary to issue a POST request to the notes list of a Job. The URL for the request would look something like this:
+
+bc. https://sequence.example/api/work_areas/10/jobs/27188/notes
+
+The attributes that can be used to create a Note are:
+
+* body (required)
+
+Here is an example using curl:
+
+bc. curl --digest -u robot_user -H "Content-Type: application/xml" -d @note.xml https://sequence.example/api/work_areas/10/jobs/27188/notes
+
+This line would issue a POST request to the URL specified at the end using digest authentication. It is also setting the HTTP header “Content-Type: application/xml” (required) and is sending the contents of the file “note.xml” as the body of the request. This is what the body of the POST request should look like:
+
+bc. <note>
+  <body>Original Title: 'Mujeres al Borde de un Ataque de Nervios'</body>
+</note>
+
+If successfully created, the response will be the complete XML of the new Note with an HTTP status code of 200:
+
+bc. <note>
+  <body>Original Title: 'Mujeres al Borde de un Ataque de Nervios'</body>
+  <creator>robot_user</creator>
+  <created-at type='datetime'>2010-12-21T19:36:15+00:00</created-at>  
+  <link href="https://sequence.example/api/work_areas/10/jobs/27188/notes/69388" rel="self"></link>
+  <link href="https://sequence.example/api/work_areas/10/jobs/27188" rel="job"></link>
+</note>
+
+h2. Updating a Note
+
+It is currently not possible to update a Note.
+
+h2. Deleting a Note
+
+In order to Delete a Note, it is only necessary to issue a DELETE request to the Note URL, like so:
+
+bc. curl --digest -u robot_user -H "Content-Type: application/xml" -X DELETE https://sequence.example/api/work_areas/10/jobs/27188/notes/69388
+
+The response should be a 204 (No content) HTTP Status code, with no body.
