@@ -102,6 +102,6 @@ h2. Deleting an Asset
 
 In order to Delete an Asset, it is only necessary to issue a DELETE request to the Asset URL, like so:
 
-bc. curl --digest -u robot_user -H "Content-Type: application/xml" -X DELETE https://sequence.bebanjo.net/api/work_areas/40/jobs/27188/assets/44809
+bc. curl --digest -u robot_user -H "Content-Type: application/xml" -X DELETE https://sequence.example/api/work_areas/40/jobs/27188/assets/44809
 
 The response should be a 204 (No content) HTTP Status code, with no body.
