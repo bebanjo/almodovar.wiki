@@ -132,7 +132,7 @@ bc. <job>
   <tag-list>Drama, Surreal</tag-list>
 </job>
 
-If successfully created, the request will return the complete XML of the new job:
+If successfully created, the response will be the complete XML of the new job with an HTTP status code of 200:
 
 bc. <job>
 <name>Mulholland Drive</name>
@@ -141,13 +141,53 @@ bc. <job>
 <status>pending</status>
 <tasks-status>pending</tasks-status>
 <assets-status>not_received</assets-status>
-<link href="https://sequence.example/api/work_areas/40/jobs/27187" rel="self"></link>
-<link href="https://sequence.example/api/work_areas/40" rel="work_area"></link>
-<link href="https://sequence.example/api/work_areas/40/jobs/27187/assets" rel="assets"></link>
-<link href="https://sequence.example/api/work_areas/40/jobs/27187/tasks" rel="tasks"></link>
-<link href="https://sequence.example/api/work_areas/40/jobs/27187/notes" rel="notes"></link>
-<link href="https://sequence.example/api/work_areas/40/jobs/27187/problems" rel="problems"></link>
-<link href="https://sequence.example/api/work_areas/40/jobs/27187/hooks" rel="hooks"></link>
+<link href="https://sequence.example/api/work_areas/10/jobs/27187" rel="self"></link>
+<link href="https://sequence.example/api/work_areas/10" rel="work_area"></link>
+<link href="https://sequence.example/api/work_areas/10/jobs/27187/assets" rel="assets"></link>
+<link href="https://sequence.example/api/work_areas/10/jobs/27187/tasks" rel="tasks"></link>
+<link href="https://sequence.example/api/work_areas/10/jobs/27187/notes" rel="notes"></link>
+<link href="https://sequence.example/api/work_areas/10/jobs/27187/problems" rel="problems"></link>
+<link href="https://sequence.example/api/work_areas/10/jobs/27187/hooks" rel="hooks"></link>
 </job>
 
+h2. Updating a Job
+
+To update a Job, it is necessary to issue a PUT request to the URL of a given Job. The body of the request should contain the XML of the Job with the changed attributes. Note that not all attributes must be included - it would be enough to include the attributes that we wish to update.
+
+The following example updates the name and due-date of the previous job. Note how the URL used now is the one that uniquely identifies the Job:
+
+bc. curl --digest -u robot_user -H "Content-Type: application/xml" -X PUT -d @job_update.xml https://sequence.example/api/work_areas/10/jobs/27187
+
+This is what the body of the request would contain:
+
+bc. <job>
+  <name>Mulholland Dr.</name>
+  <due-date>2011-01-01</due-date>
+</job>
+
+If the request is successful, it should return the updated Job XML and a status code of 200:
+
+bc. <job>
+<name>Mulholland Dr.</name>
+<due-date type='date'>2011-01-01T00:00:00+00:00</due-date>
+<licensor-name>Miramax</licensor-name>
+<status>pending</status>
+<tasks-status>pending</tasks-status>
+<assets-status>not_received</assets-status>
+<link href="https://sequence.example/api/work_areas/10/jobs/27187" rel="self"></link>
+<link href="https://sequence.example/api/work_areas/10" rel="work_area"></link>
+<link href="https://sequence.example/api/work_areas/10/jobs/27187/assets" rel="assets"></link>
+<link href="https://sequence.example/api/work_areas/10/jobs/27187/tasks" rel="tasks"></link>
+<link href="https://sequence.example/api/work_areas/10/jobs/27187/notes" rel="notes"></link>
+<link href="https://sequence.example/api/work_areas/10/jobs/27187/problems" rel="problems"></link>
+<link href="https://sequence.example/api/work_areas/10/jobs/27187/hooks" rel="hooks"></link>
+</job>
+
+h2. Deleting a Job
+
+In order to Delete a Job, it is only necessary to issue a DELETE request to the Job URL, like so:
+
+bc. curl --digest -u robot_user -H "Content-Type: application/xml" -X DELETE https://sequence.example/api/work_areas/10/jobs/27187
+
+The response should be a 204 (No content) HTTP Status code, with no body.
 
