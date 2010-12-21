@@ -9,6 +9,10 @@ If you are new to our APIs, you should first read the [[Introduction and Convent
 h2. Resources Index
 
 * [[Introduction and Conventions]]
+* [[REST Resources and Links]]
+
+h3. Movida
+
 * [[Movida API]]
 * [[Movida Resource: Metadata]]
 * [[Movida Resource: Platform]]
@@ -16,6 +20,17 @@ h2. Resources Index
 * [[Movida Resource: Scheduling]]
 * [[Movida Resource: Title]]
 * [[Movida Resource: Title Group]]
+
+h3. Sequence
+
 * [[Sequence API]]
+* [[Sequence Resource: Job]]
+* [[Sequence Resource: Asset]]
+* [[Sequence Resource: Task]]
+* [[Sequence Resource: Note]]
+* [[Sequence Resource: Problem]]
+
+h3. Metadata
+
 * [[Metadata API]]
-* [[REST Resources and Links]]
+
