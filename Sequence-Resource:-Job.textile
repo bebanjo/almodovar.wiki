@@ -20,6 +20,8 @@ bc. <?xml version='1.0' encoding='utf-8' ?>
 
 h3. Available attributes:
 
+&nbsp;
+
 h4. Name (name) 
 
 _Read/Write String_
@@ -28,19 +30,19 @@ The Job Name. Normally a Movie or an episode
 
 h4. Due Date (due_date) 
 
-_Read/Write "ISO-8601":http://www.w3.org/TR/NOTE-datetime Date)_
+_Read/Write "ISO-8601":http://www.w3.org/TR/NOTE-datetime Date_
 
 This is the date by which the Job should be completed. 
 
 h4. Ends At (ends-at)
 
--String: Optional for Job Creation_
+_String: Optional for Job Creation_
 
 This is the end date for a given Job. Normally corresponds with the end date of a Video On Demand availability/license window.
 
 h4. Template (template)
 
--String: Required for Job Creation_
+_String: Required for Job Creation_
 
 This identifies the name of the workflow template that needs to be used when creating the job. The tasks and assets defined on that template would be the ones that would get associated to the new Job. A template with that name must exist in the account of the Job creation will fail
 
