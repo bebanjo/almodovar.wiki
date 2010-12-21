@@ -1,4 +1,6 @@
-h1. Introduction
+h1. Sequence Resource: Job
+
+h2. Introduction
 
 A *Job* represents a work order in the system, and it is essentially a set of tasks that need to be accomplished before a specific due date. This is how it looks like:
 
@@ -18,47 +20,47 @@ bc. <?xml version='1.0' encoding='utf-8' ?>
   <link href="http://sequence.local/api/work_areas/52/jobs/12875/problems" rel="problems"></link>
 </job>
 
-h3. Available attributes:
+h2. Available attributes:
 
 &nbsp;
 
-h4. Name (name) 
+h3. Name (name) 
 
 _Read/Write String_
 
 The Job Name. Normally a Movie or an episode
 
-h4. Due Date (due_date) 
+h3. Due Date (due_date) 
 
 _Read/Write "ISO-8601":http://www.w3.org/TR/NOTE-datetime Date_
 
 This is the date by which the Job should be completed. 
 
-h4. Ends At (ends-at)
+h3. Ends At (ends-at)
 
 _String: Optional for Job Creation_
 
 This is the end date for a given Job. Normally corresponds with the end date of a Video On Demand availability/license window.
 
-h4. Template (template)
+h3. Template (template)
 
 _String: Required for Job Creation_
 
 This identifies the name of the workflow template that needs to be used when creating the job. The tasks and assets defined on that template would be the ones that would get associated to the new Job. A template with that name must exist in the account of the Job creation will fail
 
-h4. Licensor Name (licensor-name)
+h3. Licensor Name (licensor-name)
 
 _Read/Write String_
 
 This is the name of the Licensor or Production Company associated to this Job. It is used to request Materials and for filtering purposes.
 
-h4. Tags List (tag_list)
+h3. Tags List (tag_list)
 
 _Optional for Job Creation_
 
 This is a comma separated list of tags that can be used to describe the job. They can be then used in Sequence for filtering.
 
-h4. Status (status) 
+h3. Status (status) 
 
 _Read Only String_ 
 
@@ -68,7 +70,7 @@ late: A Job will be "late" if at least one asset or task is pending and the *Due
 pending: A Job will be "pending" if at least one asset or task is pending and the *Due Date* is in the future
 done: A Job will be "done" when all tasks and assets have been completed.
 
-h4. Assets Status (assets-status)
+h3. Assets Status (assets-status)
 
 _Read Only String_ 
 
@@ -78,7 +80,7 @@ not_received: When none of the Assets of the Job have been completed.
 partly_received: When at least one Asset has been marked as received and there is at least one asset still to be received for that given Job.
 received: When all Assets of the Job have been marked as received.
 
-h4. Tasks Status (tasks-status)
+h3. Tasks Status (tasks-status)
 
 _Read Only String_ 
 
@@ -88,14 +90,14 @@ pending: When none of the tasks of the Job have been completed.
 in_progress: When at least one task has been completed and there is at least one task still pending for that given Job.
 completed: When all tasks of the Job have been completed.
 
-h3. Resources of a Job
+h2. Resources of a Job
 
 A Job can expect many Assets. More at [[Sequence Resource: Asset]]
 A Job can have many Tasks. More at [[Sequence Resource: Task]]
 A Job can have many Problems. More at [[Sequence Resource: Problem]]
 A Job can have many Notes. More at [[Sequence Resource: Note]]
 
-h4. Creating a Job
+h2. Creating a Job
 
 In order to create a Job, it is necessary to POST a Job XML to the Jobs URL of a given "Work Area". Let's say we want to create a JOB in a Work Area with id 10, we would post to a URL like the following:
 
