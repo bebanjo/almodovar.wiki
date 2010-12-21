@@ -1,0 +1,95 @@
+h1. Sequence Resource: Task
+
+h2. Introduction
+
+"Tasks" are each of the steps that need to be completed in order for a job to be processed. Here is what its XML looks like:
+
+bc. <?xml version='1.0' encoding='utf-8' ?>
+<task>
+  <name>Encoding</name>
+  <status>pending</status>
+  <link href="http://sequence.example/api/work_areas/10/jobs/12875/tasks/55999" rel="self"></link>
+  <link href="http://sequence.example/api/work_areas/10/jobs/12875" rel="job"></link>
+</task>
+
+h2. Available Attributes
+
+h3. Name (name)
+
+_String: Read/Write_
+
+This is the name of the task. It can be any string. Normally, the name of the tasks for a given job will be derived on the job creation from those defined in a workflow template
+
+h3. Status (status)
+
+_String: Read/Write_
+
+This is the status of a specific task. It can be in one of these 2 states:
+
+* *pending*: This is the initial state of a task, when it has not been completed yet.
+* *completed*: When a task has been deemed complete
+
+h2. Resources of a Task
+
+A Task belongs to a [[Sequence Resource: Job]]. It has no child resources.
+
+h2. Creating a Task
+
+In order to add a Task to a specific Job, it is necessary to issue a POST request to the tasks list of a Job. The URL for the request would look something like this:
+
+bc. https://sequence.example/api/work_areas/10/jobs/27188/tasks
+
+The attributes that can be used to create a Task are:
+
+* name (required)
+* status (optional)
+
+Here is an example using curl:
+
+bc. curl --digest -u robot_user -H "Content-Type: application/xml" -d @task.xml https://sequence.example/api/work_areas/10/jobs/27188/tasks
+
+This line would issue a POST request to the URL specified at the end using digest authentication. It is also setting the HTTP header “Content-Type: application/xml” (required) and is sending the contents of the file “task.xml” as the body of the request. This is what the body of the POST request should look like:
+
+bc. <task>
+  <name>Encoding</name>
+</task>
+
+If successfully created, the response will be the complete XML of the new job with an HTTP status code of 200:
+
+bc. <task>
+  <name>Encoding</name>
+  <status>pending</status>
+  <link href="https://sequence.example/api/work_areas/10/jobs/27188/tasks/123941" rel="self"></link>
+  <link href="https://sequence.example/api/work_areas/10/jobs/27188" rel="job"></link>
+</task>
+
+h2. Updating a Task
+
+To update a Task, it is necessary to issue a PUT request to the URL of a given Task. The body of the request should contain the XML of the Task with the changed attributes. Note that not all attributes must be included – it would be enough to include the attributes that we wish to update.
+
+The following example updates the status of the previous Task. Note how the URL used now is the one that uniquely identifies the Task:
+
+bc. curl --digest -u robot_user -H "Content-Type: application/xml" -X PUT -d @task_update.xml https://sequence.example/api/work_areas/10/jobs/27188/tasks/123941
+
+This is what the body of the request would contain:
+
+bc. <task>
+  <status>completed</status>
+</task>
+
+If the request is successful, it should return the updated task XML and a status code of 200:
+
+bc. bc. <task>
+  <name>Encoding</name>
+  <status>completed</status>
+  <link href="https://sequence.example/api/work_areas/10/jobs/27188/tasks/123941" rel="self"></link>
+  <link href="https://sequence.example/api/work_areas/10/jobs/27188" rel="job"></link>
+</task>
+
+h2. Deleting a Task
+
+In order to Delete a Task, it is only necessary to issue a DELETE request to the Task URL, like so:
+
+bc. curl --digest -u robot_user -H "Content-Type: application/xml" -X DELETE https://sequence.example/api/work_areas/10/jobs/27188/tasks/123941
+
+The response should be a 204 (No content) HTTP Status code, with no body.
