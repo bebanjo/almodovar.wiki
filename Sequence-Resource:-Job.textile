@@ -66,9 +66,9 @@ _Read Only String_
 
 This is a summary of the possible statuses of a Job, which is derived from the statuses of its tasks and assets. The status cannot be changed directly in the Job, it will change according to the status of its tasks and assets. The possible values are the following:
 
-late: A Job will be "late" if at least one asset or task is pending and the *Due Date* is in the past
-pending: A Job will be "pending" if at least one asset or task is pending and the *Due Date* is in the future
-done: A Job will be "done" when all tasks and assets have been completed.
+* *late*: A Job will be "late" if at least one asset or task is pending and the *Due Date* is in the past
+* *pending*: A Job will be "pending" if at least one asset or task is pending and the *Due Date* is in the future
+* *done*: A Job will be "done" when all tasks and assets have been completed.
 
 h3. Assets Status (assets-status)
 
@@ -76,9 +76,9 @@ _Read Only String_
 
 This is a summary of the statuses of the Assets of a given Job. As it is derived from the status of its Assets, it cannot be updated directly. The possible values are the following:
 
-not_received: When none of the Assets of the Job have been completed.
-partly_received: When at least one Asset has been marked as received and there is at least one asset still to be received for that given Job.
-received: When all Assets of the Job have been marked as received.
+* *not_received*: When none of the Assets of the Job have been completed.
+* *partly_received*: When at least one Asset has been marked as received and there is at least one asset still to be received for that given Job.
+* *received*: When all Assets of the Job have been marked as received.
 
 h3. Tasks Status (tasks-status)
 
@@ -86,9 +86,9 @@ _Read Only String_
 
 This is a summary of the statuses of the Tasks of a given Job, and it is derived from the status of its tasks. It will only change as the status of its tasks change, so it cannot be changed directly. The possible values are the following:
 
-pending: When none of the tasks of the Job have been completed.
-in_progress: When at least one task has been completed and there is at least one task still pending for that given Job.
-completed: When all tasks of the Job have been completed.
+* *pending*: When none of the tasks of the Job have been completed.
+* *in_progress*: When at least one task has been completed and there is at least one task still pending for that given Job.
+* *completed*: When all tasks of the Job have been completed.
 
 h2. Resources of a Job
 
@@ -109,8 +109,6 @@ The required attributes to create a Job are the following (see above for descrip
 * due-date
 * licensor-name
 * template
-
-*IMPORTANT!*: Setting the "Content-Type: application/xm" header is required for any POST, PUT or DELETE requests.
 
 The optional attributes are:
 
