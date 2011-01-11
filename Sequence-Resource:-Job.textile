@@ -50,7 +50,7 @@ This identifies the name of the workflow template that needs to be used when cre
 
 h3. Licensor Name (licensor-name)
 
-_Read/Write String_
+_Read/Write String: Required for Job Creation_
 
 This is the name of the Licensor or Production Company associated to this Job. It is used to request Materials and for filtering purposes.
 
