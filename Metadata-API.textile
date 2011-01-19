@@ -21,13 +21,13 @@ bc. <?xml version='1.0' encoding='utf-8' ?>
 
 Notice how the URL for the metadata node is pointing to a different hostname. If we request that URL:
 
-bc. $ curl --digest -u metadata_testing "https://staging-metadata.bebanjo.net/api?episode=19430"
+bc. $ curl --digest -u metadata_testing "https://metadata.example.com/api?episode=19430"
 
 Returns the list of available metadata representations or profiles. In this example, only one metadata profile is included, but depending on how the account is configured, multiple representations of the Metadata might be available
 
 bc. <?xml version="1.0" encoding="UTF-8"?>
 <metadata>
-  <link href="https://staging-metadata.bebanjo.net/api/logiways/series/13/episodes/99" rel="logiways"/>
+  <link href="https://metadata.example.com/api/logiways/series/13/episodes/99" rel="logiways"/>
 </metadata>
 
 To learn about each of the profiles, follow the links below.
