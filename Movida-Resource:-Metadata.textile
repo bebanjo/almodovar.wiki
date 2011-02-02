@@ -40,7 +40,7 @@ bc. <?xml version='1.0' encoding='utf-8' ?>
   <slot-length>00:58:00</slot-length>
   <running-time>00:45:00</running-time>
   <episode-short-description>Lorem ipsum dolor sit amet</episode-short-description>
-  <episode-detail>Lorem ipsum dolor sit amet, consectetur adipisicing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</episode-detail>
+  <episode-detail>Lorem ipsum dolor sit amet, consectetur adipisicing elit...</episode-detail>
   <source>File</source>
   <rating>PG</rating>
 </metadata>
