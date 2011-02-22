@@ -32,6 +32,10 @@ bc. <?xml version="1.0" encoding="UTF-8"?>
 
 To learn about each of the profiles, follow the links below.
 
+If you know which profile you want to fetch without querying that list and you know the ID of the platform in Movida, you can query it directly:
+
+bc. $ curl --digest -u metadata_testing "https://metadata.example.com/api?episode=19430&platform=54"
+
 h3. Profiles.
 
 * [[Metadata API: Logiways profile]] 
