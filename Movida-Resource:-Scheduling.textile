@@ -61,7 +61,7 @@ Any of these would return the schedulings array for that platform, with the appl
 
 h3. Accessing schedulings directly
 
-If you look carefully at the previous examples, you'll notice each scheduling has a *self* link, whose url you can use to access it directly:
+If you look carefully at the previous example, you'll notice each scheduling has a *self* link, whose url you can use to access it directly:
 
 bc. $ curl --digest -u robot_user "https://movida.example.com/api/schedulings/23816"
 <scheduling>
