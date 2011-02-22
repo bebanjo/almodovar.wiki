@@ -146,6 +146,7 @@ bc. <?xml version="1.0" encoding="UTF-8"?>
   <link href="https://metadata.example.com/api/logiways/films/3/poster" rel="poster">
     <image>
       <url>https://metadata.example.com/system/films_posters/3/normal.jpg?1292428052</url>
+      <original-url>https://metadata.example.com/system/films_posters/3/original.jpg?1292428052</original-url>
       <link href="https://metadata.example.com/api/logiways/films/3" rel="asset"></link>  
       <link href="https://metadata.example.com/api/logiways/films/3/poster" rel="self"/>
     </image>
@@ -153,11 +154,14 @@ bc. <?xml version="1.0" encoding="UTF-8"?>
   <link href="https://metadata.example.com/api/logiways/films/3/thumbnail" rel="thumbnail">
     <image>
       <url>https://metadata.example.com/system/films_thumbnails/3/normal.jpg?1292428052</url>    
+      <original-url>https://metadata.example.com/system/films_thumbnails/3/original.jpg?1292428052</original-url>    
       <link href="https://metadata.example.com/api/logiways/films/3" rel="asset"></link>  
       <link href="https://metadata.example.com/api/logiways/films/3/thumbnail" rel="self"/>
     </image>
   </link>
 </film>
+
+(All image resources include a _url_ with the URL of the image scaled to fit the spec and a _original-url_ with the original file).
 
 h3. Accessing Series
 
