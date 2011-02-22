@@ -73,3 +73,14 @@ bc. $ curl --digest -u robot_user "https://movida.example.com/api/schedulings/23
   <link href="https://movida.example.com/api/title_groups/190" rel="title_group"></link>
   <link href="https://movida.example.com/api/titles/613" rel="title"></link>
 </scheduling>
+
+h3. Link to external metadata
+
+In case your company is using BeBanjo's Metadata product, in each scheduling you'll find a link to that metadata:
+
+bc. <scheduling>
+  ...
+  <link href='https://metadata.example.com/api?episode=613&amp;platform=42' rel='metadata' />
+</scheduling>
+
+Please refer to [[Metadata API]] for more details about that link.
