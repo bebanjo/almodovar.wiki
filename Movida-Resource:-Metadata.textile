@@ -44,3 +44,25 @@ bc. <?xml version='1.0' encoding='utf-8' ?>
   <source>File</source>
   <rating>PG</rating>
 </metadata>
+
+h3. Updating Metadata
+
+When you issue a GET request to a title's Metadata URL (i.e: https://movida.example.com/api/titles/11824/metadata), you get something like:
+
+<metadata type="document">
+ <episode-name>Tuesday 25 May</episode-name>
+ <episode-sort-name>Tuesday 25 May</episode-sort-name>
+ <episode-number>92</episode-number>
+ <genre>entertainment</genre>
+ <slot-length>01:00:00</slot-length>
+ <running-time>00:45:00</running-time>
+ <episode-short-description>Daily chat show with Jenna James.</episode-short-description>
+ <episode-detail>Daily chat show with Jenna James.</episode-detail>
+</metadata>
+
+All you have to do to update the Metadata is to send a similar XML to the same URL via a PUT request. You can send the whole document or part of it. Let's say that you wanted to change the "episode number" only, then you would issue a PUT request to the same URL with an XML like the following as the body:
+
+bc. <metadata type="document">
+ <episode-number>99</episode-number>
+</metadata>
+
