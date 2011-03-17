@@ -298,3 +298,5 @@ bc. <trailer>
 </trailer>
 
 The same goes for Series and Episodes, each with a "series" and "episode" root node respectively.
+
+Note that some fields are not updatable! Check out the table under "common fields" to make sure which ones are and which ones aren't
