@@ -15,40 +15,40 @@ h3. Common Fields
 
 Since the underlying structure of a _Film_, a _Series_, an _Episode_ and a _Trailer_ is the same, they share many fields. The following table shows all of the fields and whether they are accessible via the API or not for each of the resources
 
-|_. &nbsp;                                    |_.Type&nbsp; |_. Film&nbsp;&nbsp;  |_. Series&nbsp;&nbsp; |_. Episode&nbsp;&nbsp; |_. Trailer&nbsp;&nbsp; |
-|<. title&nbsp;                               | string    | Yes | Yes | Yes | Yes |
-|<. original_title&nbsp;                      | string    | Yes | Yes | Yes | No  |
-|<. description&nbsp;                         | string    | Yes | Yes | Yes | No  |
-|<. country&nbsp;                             | string    | Yes | Yes | Yes | No  |
-|<. genre&nbsp;                               | string    | Yes | Yes | Yes | No  |
-|<. age&nbsp;                                 | integer   | Yes | Yes | Yes | No  |
-|<. production_date&nbsp;                     | string    | Yes | Yes | Yes | No  |
-|<. keywords&nbsp;                            | string    | Yes | Yes | Yes | No  |
-|<. actors&nbsp;                              | string    | Yes | Yes | Yes | No  |
-|<. directors&nbsp;                           | string    | Yes | Yes | Yes | No  |
-|<. producers&nbsp;                           | string    | Yes | Yes | Yes | No  |
-|<. input_file&nbsp;                          | string    | Yes | No  | Yes | Yes |
-|<. output_file&nbsp;                         | string    | Yes | No  | Yes | Yes |
-|<. status_file&nbsp;                         | string    | Yes | No  | Yes | Yes |
-|<. put_up&nbsp;                              | datetime  | Yes | Yes | Yes | No  |
-|<. take_down&nbsp;                           | datetime  | Yes | Yes | Yes | No  |
-|<. expiration&nbsp;                          | datetime  | Yes | Yes | Yes | No  |
-|<. deletion&nbsp;                            | datetime  | Yes | Yes | Yes | No  |
-|<. purchase_code&nbsp;                       | string    | Yes | No  | No  | No  |
-|<. purchase_order_code&nbsp;                 | string    | Yes | No  | No  | No  |
-|<. price&nbsp;                               | integer   | Yes | No  | No  | No  |
-|<. generic_fields&nbsp;                      | document  | Yes | No  | Yes | Yes |
-|<. generic_fields - document_genre&nbsp;     | string    | Yes | Yes | Yes | No  |
-|<. generic_fields - document_category&nbsp;  | string    | Yes | Yes | Yes | No  |
-|<. generic_fields - version&nbsp;            | string    | Yes | Yes | Yes | No  |
-|<. generic_fields - format&nbsp;             | string    | Yes | Yes | Yes | No  |
-|<. generic_fields - show_name&nbsp;          | string    | No  | Yes | Yes | No  |
-|<. generic_fields - season_number&nbsp;      | string    | No  | Yes | Yes | No  |
-|<. generic_fields - filesize&nbsp;           | string    | No  | Yes | Yes | No  |
-|<. poster&nbsp;                              | resource  | Yes | Yes | Yes | No  |
-|<. thumbnail&nbsp;                           | resource  | Yes | Yes | Yes | No  |
-|<. episodes&nbsp;                            | resource  | Yes | No  | No  | No  |
-|<. trailer&nbsp;                             | resource  | Yes | Yes | Yes | No  |
+|_. &nbsp;                                    |_.Type&nbsp; |_.Updatable&nbsp; |_. Film&nbsp;&nbsp;  |_. Series&nbsp;&nbsp; |_. Episode&nbsp;&nbsp; |_. Trailer&nbsp;&nbsp; |
+|<. title&nbsp;                               | string      | Yes | Yes | Yes | Yes | Yes |
+|<. original_title&nbsp;                      | string      | Yes | Yes | Yes | Yes | No  |
+|<. description&nbsp;                         | string      | Yes | Yes | Yes | Yes | No  |
+|<. country&nbsp;                             | string      | Yes | Yes | Yes | Yes | No  |
+|<. genre&nbsp;                               | string      | Yes | Yes | Yes | Yes | No  |
+|<. age&nbsp;                                 | integer     | Yes | Yes | Yes | Yes | No  |
+|<. production_date&nbsp;                     | string      | Yes | Yes | Yes | Yes | No  |
+|<. keywords&nbsp;                            | string      | Yes | Yes | Yes | Yes | No  |
+|<. actors&nbsp;                              | string      | Yes | Yes | Yes | Yes | No  |
+|<. directors&nbsp;                           | string      | Yes | Yes | Yes | Yes | No  |
+|<. producers&nbsp;                           | string      | Yes | Yes | Yes | Yes | No  |
+|<. input_file&nbsp;                          | string      | Yes | Yes | No  | Yes | Yes |
+|<. output_file&nbsp;                         | string      | Yes | Yes | No  | Yes | Yes |
+|<. status_file&nbsp;                         | string      | Yes | Yes | No  | Yes | Yes |
+|<. put_up&nbsp;                              | datetime    | No  | Yes | Yes | Yes | No  |
+|<. take_down&nbsp;                           | datetime    | No  | Yes | Yes | Yes | No  |
+|<. expiration&nbsp;                          | datetime    | Yes | Yes | Yes | Yes | No  |
+|<. deletion&nbsp;                            | datetime    | Yes | Yes | Yes | Yes | No  |
+|<. purchase_code&nbsp;                       | string      | No  | Yes | No  | No  | No  |
+|<. purchase_order_code&nbsp;                 | string      | No  | Yes | No  | No  | No  |
+|<. price&nbsp;                               | integer     | Yes | Yes | No  | No  | No  |
+|<. generic_fields&nbsp;                      | document    | -   | Yes | No  | Yes | Yes |
+|<. generic_fields - document_genre&nbsp;     | string      | Yes | Yes | Yes | Yes | No  |
+|<. generic_fields - document_category&nbsp;  | string      | Yes | Yes | Yes | Yes | No  |
+|<. generic_fields - version&nbsp;            | string      | Yes | Yes | Yes | Yes | No  |
+|<. generic_fields - format&nbsp;             | string      | Yes | Yes | Yes | Yes | No  |
+|<. generic_fields - show_name&nbsp;          | string      | Yes | No  | Yes | Yes | No  |
+|<. generic_fields - season_number&nbsp;      | string      | Yes | No  | Yes | Yes | No  |
+|<. generic_fields - filesize&nbsp;           | string      | Yes | No  | Yes | Yes | No  |
+|<. poster&nbsp;                              | resource    | -   | Yes | Yes | Yes | No  |
+|<. thumbnail&nbsp;                           | resource    | -   | Yes | Yes | Yes | No  |
+|<. episodes&nbsp;                            | resource    | -   | Yes | No  | No  | No  |
+|<. trailer&nbsp;                             | resource    | -   | Yes | Yes | Yes | No  |
 
 Note that some of the fields marked with "NO" might appear as empty nodes when requesting these resources, but should never have content.
 
