@@ -52,6 +52,8 @@ Since the underlying structure of a _Film_, a _Series_, an _Episode_ and a _Trai
 
 Note that some of the fields marked with "NO" might appear as empty nodes when requesting these resources, but should never have content.
 
+h2. Reading content
+
 h3. Accessing a Film
 
 The following is an example of a request to a single film using "curl", the HTTP client.
@@ -271,3 +273,28 @@ bc. <?xml version="1.0" encoding="UTF-8"?>
   <link href="https://metadata.example.com/api/logiways/series/12/poster" rel="poster"></link>
 <link href="https://metadata.example.com/api/logiways/series/12/thumbnail" rel="thumbnail"></link>
 </series>
+
+h2. Updating content
+
+To update a resource, issue an HTTP PUT request to the URL of that resource with an XML that contains the fields you wish to update. The XML should have the same format as the one you receive when making a "GET" request. You might want to include only the nodes you wish to update, as in the example below.
+
+Let's say that you would want to update the title and input_file of a film with URL: https://metadata.example.com/api/logiways/films/3
+
+The body of the PUT request should look like this:
+
+bc. <film>
+  <title>The Royal Tenenbaums</title>
+  <input_url>content_file_x.ts</input_url>
+</film>
+
+Similarly, if you'd want to update some fields of the trailer of that film, the PUT request should go to: https://metadata.example.com/api/logiways/films/3/trailer
+
+The body of the request should look like this:
+
+bc. <trailer>
+  <description>Don't miss this film!</description>
+  <input_url>trailer_file_x.ts</input_url>
+  <output_url>trailer_file_x.ts</output_url>
+</trailer>
+
+The same goes for Series and Episodes, each with a "series" and "episode" root node respectively.
