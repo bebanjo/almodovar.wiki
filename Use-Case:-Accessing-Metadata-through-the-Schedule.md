@@ -5,11 +5,12 @@ Note: This example is for Movida accounts that use our Metadata product as well,
 The following explains how to access all the schedules of a given Movida account to extract the Metadata of all the titles scheduled.
 
 ## 1) Recover the list of platforms.
-This is the first step to work out how many schedules there are in place. From the console, the command would be as follows:
+
+This is the first step to work out how many schedules there are in place for your accoutn. From the console, the command would be as follows:
 
     curl --digest -u robot_user https://movida.example.com/api/platforms
 
-This will return an XML with a list of all the current platforms, like the following:
+This will return an XML with a list of all the current [platforms](https://github.com/bebanjo/almodovar/wiki/Movida-Resource:-Platform), like the following:
 
     <?xml version="1.0" encoding="utf-8"?>
     <platforms type="array">
@@ -66,7 +67,7 @@ Which would return:
 
 ## 2) Iterate through the schedules
 
-In order to access the schedules, you would then iterate through each of the schedule nodes, querying all of the links marked as rel=schedulings. Each of those would return another XML that refers to the actual "schedulings" (instances of the titles on the schedule). Note that you must provide a scope - in the example, we are getting everything that is scheduled to go online from the 15th to the 31st of January 2010:
+In order to access the schedules, you would then iterate through each of the schedule nodes, querying all of the links marked as rel=schedulings. Each of those would return another XML that refers to the actual [schedulings](https://github.com/bebanjo/almodovar/wiki/Movida-Resource:-Scheduling) (instances of the titles on the schedule). Note that you must provide a scope - in the example, we are getting everything that is scheduled to go online from the 15th to the 31st of January 2010:
 
     curl --digest -u robot_user "https://movida.example.com/api/platforms/120/schedule/schedulings?scope=going_online&from=2010-01-15&to=2010-01-31"
 
