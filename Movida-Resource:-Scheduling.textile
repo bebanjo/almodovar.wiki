@@ -15,6 +15,8 @@ bc. <scheduling>
   <put-up type='datetime'>2010-04-01T00:00:00Z</put-up>
   <take-down type='datetime'>2010-06-01T21:59:59Z</take-down>
   <scheduling-type>archive</scheduling-type>
+  <rights-status>cleared</rights-status>
+  <tags>Drama,Action</tags>
   <link href="https://movida.example.com/api/schedulings/23816" rel="self"></link>
   <link href="https://movida.example.com/api/title_groups/190" rel="title_group"></link>
   <link href="https://movida.example.com/api/titles/613" rel="title"></link>
