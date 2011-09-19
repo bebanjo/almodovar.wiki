@@ -138,4 +138,57 @@ bc. <?xml version='1.0' encoding='utf-8' ?>
   </link>
 </title-group>
 
-And that's it for the Title Group
+h2. Creating title groups
+
+Creating new title groups is easy, you just have to post a title group resource (like the ones you get when retrieving title groups) to the URL of a @link@ whose @rel@ is @title_groups@, like the one you'll find in the API root:
+
+bc. $ curl -u robot:yourpassword --digest "http://localhost:3000/api"
+<?xml version="1.0" encoding="UTF-8"?>
+<movida>
+  <link rel="titles" href="http://localhost:3000/api/titles"/>
+  <link rel="platforms" href="http://localhost:3000/api/platforms"/>
+  <link rel="title_groups" href="http://localhost:3000/api/title_groups"/>
+  <link rel="schedule" href="http://localhost:3000/api/schedule"/>
+</movida>
+
+The only mandatory field is the name of the title group, all the rest of the fields are optional (but remember that @type@ defaults to @title_group@).
+
+So we can create a new empty title group just like this (we'll be using curl's @@@ option, which reads data to be posted from a file):
+
+bc. $ cat title_group.xml 
+<title-group>
+  <name>The Best War Movies</name>
+</title-group>
+$ curl -u robot:yourpassword --digest -H "Content-Type: application/xml" -X POST -d @title_group.xml "http://movida.example.com/api/title_groups"
+<?xml version="1.0" encoding="UTF-8"?>
+<title-group>
+  <id type="integer">4</id>
+  <name>The Best War Movies</name>
+  <external-id nil="true"></external-id>
+  <title-group-type>title_group</title-group-type>
+  <link rel="titles" href="http://movida.example.com/api/title_groups/4/titles"/>
+  <link rel="schedule" href="http://movida.example.com/api/title_groups/4/schedule"/>
+  <link rel="self" href="http://movida.example.com/api/title_groups/4"/>
+  <link rel="metadata" href="http://movida.example.com/api/title_groups/4/metadata"/>
+</title-group>
+
+In the case of a series, we just need to add the proper @type@:
+
+bc. $ cat series.xml 
+<title-group>
+  <name>IT Crowd</name>
+  <type>series</type>
+</title-group>
+$ curl -u robot:yourpassword --digest -H "Content-Type: application/xml" -X POST -d @series.xml "http://movida.example.com/api/title_groups"
+<?xml version="1.0" encoding="UTF-8"?>
+<title-group>
+  <id type="integer">6</id>
+  <name>IT Crowd</name>
+  <external-id nil="true"></external-id>
+  <title-group-type>series</title-group-type>
+  <link rel="titles" href="http://movida.example.com/api/title_groups/6/titles"/>
+  <link rel="schedule" href="http://movida.example.com/api/title_groups/6/schedule"/>
+  <link rel="self" href="http://movida.example.com/api/title_groups/6"/>
+  <link rel="metadata" href="http://movida.example.com/api/title_groups/6/metadata"/>
+</title-group>
+
