@@ -192,3 +192,82 @@ $ curl -u robot:yourpassword --digest -H "Content-Type: application/xml" -X POST
   <link rel="metadata" href="http://movida.example.com/api/title_groups/6/metadata"/>
 </title-group>
 
+h3. Creating series with episodes
+
+In the case of a series, you can include the episodes and create them all together with the series. It can be done in a similar fashion to expanding the @titles@ link when fetching a series:
+
+bc. $ cat series.xml <title-group>
+  <name>IT Crowd</name>
+  <type>series</type>
+  <external-id>12300000</external-id>
+  <link rel="titles">
+    <titles type="array">
+      <title>
+        <name>Episode 1</name>
+        <episode-number>1</episode-number>
+        <external-id>12300001</external-id>
+      </title>
+      <title>
+        <name>Episode 2</name>
+        <episode-number>2</episode-number>
+        <external-id>12300002</external-id>
+      </title>
+      <title>
+        <name>Episode 3</name>
+        <episode-number>3</episode-number>
+        <external-id>12300003</external-id>
+      </title>
+    </titles>
+  </link>
+</title-group>
+$ curl -u robot:yourpassword --digest -H "Content-Type: application/xml" -X POST -d @series.xml "http://movida.example.com/api/title_groups?expand=titles"
+<?xml version="1.0" encoding="UTF-8"?>
+<title-group>
+  <id type="integer">9</id>
+  <name>IT Crowd</name>
+  <external-id>12300000</external-id>
+  <title-group-type>series</title-group-type>
+  <link rel="titles" href="http://movida.example.com/api/title_groups/9/titles">
+    <titles type="array">
+      <title>
+        <id type="integer">13</id>
+        <title>E01, Episode 1</title>
+        <name>Episode 1</name>
+        <episode-number type="integer">1</episode-number>
+        <external-id>12300001</external-id>
+        <link rel="schedule" href="http://movida.example.com/api/titles/13/schedule"/>
+        <link rel="series" href="http://movida.example.com/api/title_groups/9"/>
+        <link rel="licensor" href="http://movida.example.com/api/licensors/3"/>
+        <link rel="self" href="http://movida.example.com/api/titles/13"/>
+        <link rel="metadata" href="http://movida.example.com/api/titles/13/metadata"/>
+      </title>
+      <title>
+        <id type="integer">14</id>
+        <title>E02, Episode 2</title>
+        <name>Episode 2</name>
+        <episode-number type="integer">2</episode-number>
+        <external-id>12300002</external-id>
+        <link rel="schedule" href="http://movida.example.com/api/titles/14/schedule"/>
+        <link rel="series" href="http://movida.example.com/api/title_groups/9"/>
+        <link rel="licensor" href="http://movida.example.com/api/licensors/3"/>
+        <link rel="self" href="http://movida.example.com/api/titles/14"/>
+        <link rel="metadata" href="http://movida.example.com/api/titles/14/metadata"/>
+      </title>
+      <title>
+        <id type="integer">15</id>
+        <title>E03, Episode 3</title>
+        <name>Episode 3</name>
+        <episode-number type="integer">3</episode-number>
+        <external-id>12300003</external-id>
+        <link rel="schedule" href="http://movida.example.com/api/titles/15/schedule"/>
+        <link rel="series" href="http://movida.example.com/api/title_groups/9"/>
+        <link rel="licensor" href="http://movida.example.com/api/licensors/3"/>
+        <link rel="self" href="http://movida.example.com/api/titles/15"/>
+        <link rel="metadata" href="http://movida.example.com/api/titles/15/metadata"/>
+      </title>
+    </titles>
+  </link>
+  <link rel="schedule" href="http://movida.example.com/api/title_groups/9/schedule"/>
+  <link rel="self" href="http://movida.example.com/api/title_groups/9"/>
+  <link rel="metadata" href="http://movida.example.com/api/title_groups/9/metadata"/>
+</title-group>
