@@ -109,5 +109,49 @@ bc. <?xml version='1.0' encoding='utf-8' ?>
   <link href="https://movida.example.com/api/title_groups/48" rel="series"></link>
 </title>
 
+h3. Creating titles
 
-And that's it for the title
+For creating titles, you just need to POST a proper XML title representation (similar to the ones you get when fetching a title) to the proper URL. That URLS can be @/api/titles@ for a standalone title (film), or @<series-url>/titles@ for an episode in a series. The only mandatory field is the name, the rest are optional.
+
+For example, this POST would create a film (we'll use curl's @@@ option, which reads data to be posted from a file):
+
+bc. $ cat title.xml 
+<title>
+  <name>13 Assassins</name>
+  <external-id>123456</external-id>
+</title>
+$ curl -u robot:yourpassword --digest -H "Content-Type: application/xml" -X POST -d @title.xml "http://movida.example.com/api/titles"
+<?xml version="1.0" encoding="UTF-8"?>
+<title>
+  <id type="integer">4</id>
+  <title>13 Assassins</title>
+  <name>13 Assassins</name>
+  <external-id>123456</external-id>
+  <link rel="schedule" href="http://movida.example.com/api/titles/4/schedule"/>
+  <link rel="licensor" href="http://movida.example.com/api/licensors/3"/>
+  <link rel="self" href="http://movida.example.com/api/titles/4"/>
+  <link rel="metadata" href="http://movida.example.com/api/titles/4/metadata"/>
+</title>
+
+And, in the case of a series (assuming the URL for it is @http://localhost:3000/api/title_groups/1@):
+
+bc. $ cat episode.xml 
+<title>
+  <name>Episode 1</name>
+  <external-id>123456</external-id>
+  <episode-number>1</episode-number>
+</title>
+$ curl -u robot:yourpassword --digest -H "Content-Type: application/xml" -X POST -d @episode.xml "http://movida.example.com/api/title_groups/1/titles"
+<?xml version="1.0" encoding="UTF-8"?>
+<title>
+  <id type="integer">6</id>
+  <title>E01, Episode 1</title>
+  <name>Episode 1</name>
+  <episode-number type="integer">1</episode-number>
+  <external-id>123456</external-id>
+  <link rel="schedule" href="http://movida.example.com/api/titles/6/schedule"/>
+  <link rel="series" href="http://movida.example.com/api/title_groups/1"/>
+  <link rel="licensor" href="http://movida.example.com/api/licensors/3"/>
+  <link rel="self" href="http://movida.example.com/api/titles/6"/>
+  <link rel="metadata" href="http://movida.example.com/api/titles/6/metadata"/>
+</title>
