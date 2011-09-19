@@ -271,3 +271,27 @@ $ curl -u robot:yourpassword --digest -H "Content-Type: application/xml" -X POST
   <link rel="self" href="http://movida.example.com/api/title_groups/9"/>
   <link rel="metadata" href="http://movida.example.com/api/title_groups/9/metadata"/>
 </title-group>
+
+h2. Updating and deleting title groups
+
+As our [[Introduction and Conventions]] suggests, you can update and delete title groups issuing PUT and DELETE requests to each title groups URL:
+
+bc. $ cat series.xml 
+<title-group>
+  <name>IT Crowd Season 1</name>
+</title-group>
+$ curl -u robot:yourpassword --digest -H "Content-Type: application/xml" -X PUT -d @series.xml "http://movida.example.com/api/title_groups/9"
+<?xml version="1.0" encoding="UTF-8"?>
+<title-group>
+  <id type="integer">9</id>
+  <name>IT Crowd Season 1</name>
+  <external-id>12300000</external-id>
+  <title-group-type>series</title-group-type>
+  <link rel="titles" href="http://movida.example.com/api/title_groups/9/titles"/>
+  <link rel="schedule" href="http://movida.example.com/api/title_groups/9/schedule"/>
+  <link rel="self" href="http://movida.example.com/api/title_groups/9"/>
+  <link rel="metadata" href="http://movida.example.com/api/title_groups/9/metadata"/>
+</title-group>
+
+bc. $ curl -u robot:yourpassword --digest -H "Content-Type: application/xml" -X DELETE "http://movida.example.com/api/title_groups/9"
+$
