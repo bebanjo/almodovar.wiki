@@ -196,7 +196,8 @@ h3. Creating series with episodes
 
 In the case of a series, you can include the episodes and create them all together with the series. It can be done in a similar fashion to expanding the @titles@ link when fetching a series:
 
-bc. $ cat series.xml <title-group>
+bc. $ cat series.xml
+<title-group>
   <name>IT Crowd</name>
   <type>series</type>
   <external-id>12300000</external-id>
@@ -294,4 +295,3 @@ $ curl -u robot:yourpassword --digest -H "Content-Type: application/xml" -X PUT 
 </title-group>
 
 bc. $ curl -u robot:yourpassword --digest -H "Content-Type: application/xml" -X DELETE "http://movida.example.com/api/title_groups/9"
-$
