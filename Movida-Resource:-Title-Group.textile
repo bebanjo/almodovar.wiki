@@ -151,7 +151,7 @@ bc. $ curl -u robot:yourpassword --digest "http://localhost:3000/api"
   <link rel="schedule" href="http://localhost:3000/api/schedule"/>
 </movida>
 
-The only mandatory field is the name of the title group, all the rest of the fields are optional (but remember that @type@ defaults to @title_group@).
+The only mandatory field is the name of the title group, all the rest of the fields are optional (but remember that @title-group-type@ defaults to @title_group@).
 
 So we can create a new empty title group just like this (we'll be using curl's @@@ option, which reads data to be posted from a file):
 
@@ -177,7 +177,7 @@ In the case of a series, we just need to add the proper @type@:
 bc. $ cat series.xml 
 <title-group>
   <name>IT Crowd</name>
-  <type>series</type>
+  <title-group-type>series</title-group-type>
 </title-group>
 $ curl -u robot:yourpassword --digest -H "Content-Type: application/xml" -X POST -d @series.xml "http://movida.example.com/api/title_groups"
 <?xml version="1.0" encoding="UTF-8"?>
@@ -199,7 +199,7 @@ In the case of a series, you can include the episodes and create them all togeth
 bc. $ cat series.xml
 <title-group>
   <name>IT Crowd</name>
-  <type>series</type>
+  <title-group-type>series</title-group-type>
   <external-id>12300000</external-id>
   <link rel="titles">
     <titles type="array">
