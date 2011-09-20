@@ -111,7 +111,7 @@ bc. <?xml version='1.0' encoding='utf-8' ?>
 
 h3. Creating titles
 
-For creating titles, you just need to POST a proper XML title representation (similar to the ones you get when fetching a title) to the proper URL. That URL can be found in a link whose @rel@ is @titles@, like the one found in the API root (for creating titles which don't belong to any series), which is @/api/titles@, or in any series (for creating titles belonging to that series), which will be like @<series-url>/titles@. The only mandatory field is the name, the rest are optional.
+For creating titles, you just need to POST a proper XML title representation (similar to the ones you get when fetching a title) to the proper URL. That URL can be found in a link whose @rel@ is @titles@, like the one found in the API root (for creating titles which don't belong to any series) or in any series (for creating titles belonging to that series). The only mandatory field is the name, the rest are optional.
 
 For example, this POST would create a film (we'll use curl's @@@ option, which reads data to be posted from a file):
 
@@ -133,7 +133,7 @@ $ curl -u robot:yourpassword --digest -H "Content-Type: application/xml" -X POST
   <link rel="metadata" href="http://movida.example.com/api/titles/4/metadata"/>
 </title>
 
-And, in the case of a series (assuming the URL for it is @http://localhost:3000/api/title_groups/1@):
+And, in the case of the titles of a series (assuming the URL for them is @http://localhost:3000/api/title_groups/1/titles@):
 
 bc. $ cat episode.xml 
 <title>
