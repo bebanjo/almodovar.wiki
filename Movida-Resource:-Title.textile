@@ -121,7 +121,10 @@ bc. $ cat title.xml
   <external-id>123456</external-id>
 </title>
 $ curl -u robot:yourpassword --digest -H "Content-Type: application/xml" -X POST -d @title.xml "http://movida.example.com/api/titles"
-<?xml version="1.0" encoding="UTF-8"?>
+
+Movida will return the full XML of the title just created:
+
+bc. <?xml version="1.0" encoding="UTF-8"?>
 <title>
   <id type="integer">4</id>
   <title>13 Assassins</title>
@@ -142,7 +145,10 @@ bc. $ cat episode.xml
   <episode-number>1</episode-number>
 </title>
 $ curl -u robot:yourpassword --digest -H "Content-Type: application/xml" -X POST -d @episode.xml "http://movida.example.com/api/title_groups/1/titles"
-<?xml version="1.0" encoding="UTF-8"?>
+
+This would return the XML of the new episode:
+
+bc. <?xml version="1.0" encoding="UTF-8"?>
 <title>
   <id type="integer">6</id>
   <title>E01, Episode 1</title>
@@ -165,7 +171,10 @@ bc. $ cat title.xml
   <name>13 Assassins (English version)</name>
 </title>
 $ curl -u robot:yourpassword --digest -H "Content-Type: application/xml" -X PUT -d @title.xml "http://movida.example.com/api/titles/4"
-<?xml version="1.0" encoding="UTF-8"?>
+
+The PUT request would return the updated XML of the title:
+
+bc. <?xml version="1.0" encoding="UTF-8"?>
 <title>
   <id type="integer">4</id>
   <title>13 Assassins (English version)</title>
@@ -178,3 +187,5 @@ $ curl -u robot:yourpassword --digest -H "Content-Type: application/xml" -X PUT 
 </title>
 
 bc. $ curl -u robot:yourpassword --digest -H "Content-Type: application/xml" -X DELETE "http://movida.example.com/api/titles/4"
+
+The DELETE request doesn't return anything, as that title is now gone
