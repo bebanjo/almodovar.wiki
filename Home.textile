@@ -20,6 +20,7 @@ h3. Movida
 * [[Movida Resource: Scheduling]]
 * [[Movida Resource: Title]]
 * [[Movida Resource: Title Group]]
+* [[Movida Resource: Licensor]]
 
 h3. Sequence
 
