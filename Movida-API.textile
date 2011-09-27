@@ -15,6 +15,7 @@ bc. <?xml version='1.0' encoding='utf-8' ?>
   <link href="https://movida.example.com/api/titles" rel="titles"></link>
   <link href="https://movida.example.com/api/platforms" rel="platforms"></link>
   <link href="https://movida.example.com/api/title_groups" rel="title_groups"></link>
+  <link href="https://movida.example.com/api/licensors" rel="licensors"></link>
 </movida>
 
 Oh, look! There are platforms. Let's see what that rel=platforms link tells us if we follow the href:
