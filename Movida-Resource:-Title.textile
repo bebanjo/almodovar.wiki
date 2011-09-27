@@ -9,12 +9,14 @@ bc. <?xml version='1.0' encoding='utf-8' ?>
   <id type='integer'>1</id>
   <name>E01, No title</name>
   <external-id>C5080530001</external-id>
-  <link href="http://localhost:3000/api/titles/1/schedule" rel="schedule"></link>
-  <link href="http://localhost:3000/api/title_groups/1" rel="series"></link>
-  <link href="http://localhost:3000/api/titles/1/metadata" rel="metadata"></link>
+  <link href="http://movida.example.com/api/titles/1" rel="self"/>
+  <link href="http://movida.example.com/api/titles/1/schedule" rel="schedule"/>
+  <link href="http://movida.example.com/api/title_groups/1" rel="series"/>
+  <link href="http://movida.example.com/api/titles/1/metadata" rel="metadata"/>
+  <link href="http://movida.example.com/api/licensors/1" rel="licensor"/>
 </title>
 
-As you can see, a title has a schedule (which will contain all of the instances of that title in any of the available VoD platforms), and it also references its "series" and its "metadata".
+As you can see, a title has a schedule (which will contain all of the instances of that title in any of the available VoD platforms), and it also references its "series", its "licensor" and its "metadata". The "self" link is pointing to the title itself, and it is a unique URL that will not change overtime.
 
 h3. GET A list of all titles
 
@@ -30,15 +32,20 @@ bc. <?xml version='1.0' encoding='utf-8' ?>
     <id type='integer'>76</id>
     <name>E04, Round 4</name>
     <external-id>C5150370004</external-id>
+    <link href="https://movida.example.com/api/titles/76" rel="self"></link>
     <link href="https://movida.example.com/api/titles/76/schedule" rel="schedule"></link>
     <link href="https://movida.example.com/api/title_groups/48" rel="series"></link>
+    <link href="https://movida.example.com/api/titles/76/metadata" rel="metadata"></link>
+    <link href="https://movida.example.com/api/licensors/1" rel="licensor"></link>
   </title>
   <title>
     <id type='integer'>103</id>
-    <name>E01, No title</name>
+    <name>The Green Lantern</name>
     <external-id>C5150630001</external-id>
+    <link href="https://movida.example.com/api/titles/103" rel="self"></link>
     <link href="https://movida.example.com/api/titles/103/schedule" rel="schedule"></link>
-    <link href="https://movida.example.com/api/title_groups/51" rel="series"></link>
+    <link href="https://movida.example.com/api/titles/103/metadata" rel="metadata"></link>
+    <link href="https://movida.example.com/api/licensors/2" rel="licensor"></link>
   </title>
 </titles>
 
@@ -58,8 +65,11 @@ bc. <?xml version='1.0' encoding='utf-8' ?>
     <id type='integer'>76</id>
     <name>E04, Round 4</name>
     <external-id>C5150370004</external-id>
+    <link href="https://movida.example.com/api/titles/76" rel="self"></link>
     <link href="https://movida.example.com/api/titles/76/schedule" rel="schedule"></link>
     <link href="https://movida.example.com/api/title_groups/48" rel="series"></link>
+    <link href="https://movida.example.com/api/titles/76/metadata" rel="metadata"></link>
+    <link href="https://movida.example.com/api/licensors/1" rel="licensor"></link>
   </title>
 </titles>
 
@@ -74,8 +84,11 @@ bc. <?xml version='1.0' encoding='utf-8' ?>
   <id type='integer'>76</id>
   <name>E04, Round 4</name>
   <external-id>C5150370004</external-id>
+  <link href="https://movida.example.com/api/titles/76" rel="self"></link>
   <link href="https://movida.example.com/api/titles/76/schedule" rel="schedule"></link>
   <link href="https://movida.example.com/api/title_groups/48" rel="series"></link>
+  <link href="https://movida.example.com/api/titles/76/metadata" rel="metadata"></link>
+  <link href="https://movida.example.com/api/licensors/1" rel="licensor"></link>
 </title>
 
 Remember you can use the 'expand me some nodes trick' if you want to, for instance, find out what is the schedule of a particular title
@@ -119,8 +132,12 @@ bc. $ cat title.xml
 <title>
   <name>13 Assassins</name>
   <external-id>123456</external-id>
+  <link rel="licensor" href="https://movida.example.com/api/licensors/4"/>
 </title>
-$ curl -u robot:yourpassword --digest -H "Content-Type: application/xml" -X POST -d @title.xml "http://movida.example.com/api/titles"
+
+Note that the licensor URL must be of one licensor that already exists in the system, otherwise it will default to "No Licensor", since it is optional. See how to create licensors in the Licensor resource page.
+
+bc. $ curl -u robot:yourpassword --digest -H "Content-Type: application/xml" -X POST -d @title.xml "http://movida.example.com/api/titles"
 
 Movida will return the full XML of the title just created:
 
@@ -131,12 +148,12 @@ bc. <?xml version="1.0" encoding="UTF-8"?>
   <name>13 Assassins</name>
   <external-id>123456</external-id>
   <link rel="schedule" href="http://movida.example.com/api/titles/4/schedule"/>
-  <link rel="licensor" href="http://movida.example.com/api/licensors/3"/>
+  <link rel="licensor" href="http://movida.example.com/api/licensors/4"/>
   <link rel="self" href="http://movida.example.com/api/titles/4"/>
   <link rel="metadata" href="http://movida.example.com/api/titles/4/metadata"/>
 </title>
 
-And, in the case of the titles of a series (assuming the URL for them is @http://localhost:3000/api/title_groups/1/titles@):
+And, to create an episode of a series, you only need to POST the title XML to the "titles" URL for a given series. Assuming the URL for the episodes of a series is @http://localhost:3000/api/title_groups/1/titles@) and the following XML:
 
 bc. $ cat episode.xml 
 <title>
@@ -144,9 +161,12 @@ bc. $ cat episode.xml
   <external-id>123456</external-id>
   <episode-number>1</episode-number>
 </title>
-$ curl -u robot:yourpassword --digest -H "Content-Type: application/xml" -X POST -d @episode.xml "http://movida.example.com/api/title_groups/1/titles"
 
-This would return the XML of the new episode:
+The following command would create it as part of the series' episodes:
+
+bc. $ curl -u robot:yourpassword --digest -H "Content-Type: application/xml" -X POST -d @episode.xml "http://movida.example.com/api/title_groups/1/titles"
+
+This would return the XML of the new episode - note how it references the series we've just associated it to:
 
 bc. <?xml version="1.0" encoding="UTF-8"?>
 <title>
@@ -162,15 +182,18 @@ bc. <?xml version="1.0" encoding="UTF-8"?>
   <link rel="metadata" href="http://movida.example.com/api/titles/6/metadata"/>
 </title>
 
-h3. Updating and deleting titles
+h3. Updating titles
 
-You can update and delete titles issuing a PUT or DELETE request to the URL of a given title. Just check out these two examples:
+You can update titles issuing a PUT request to the URL of a given title, as the following example illustrates. This example only updates the title's name, but also the external-id, the licensor and the episode number can be updated.
 
 bc. $ cat title.xml 
 <title>
   <name>13 Assassins (English version)</name>
 </title>
-$ curl -u robot:yourpassword --digest -H "Content-Type: application/xml" -X PUT -d @title.xml "http://movida.example.com/api/titles/4"
+
+Now we send the XML as the body of a PUT request to the title's URL
+
+bc. $ curl -u robot:yourpassword --digest -H "Content-Type: application/xml" -X PUT -d @title.xml "http://movida.example.com/api/titles/4"
 
 The PUT request would return the updated XML of the title:
 
@@ -186,6 +209,11 @@ bc. <?xml version="1.0" encoding="UTF-8"?>
   <link rel="metadata" href="http://movida.example.com/api/titles/4/metadata"/>
 </title>
 
+h4. Deleting titles
+
+The following example shows how to destroy a particular title. Only a DELETE HTTP request to its URL is required:
+
 bc. $ curl -u robot:yourpassword --digest -H "Content-Type: application/xml" -X DELETE "http://movida.example.com/api/titles/4"
 
-The DELETE request doesn't return anything, as that title is now gone
+The DELETE request doesn't return anything, as that title is now gone.
+
