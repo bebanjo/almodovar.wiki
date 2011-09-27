@@ -135,7 +135,7 @@ bc. $ cat title.xml
   <link rel="licensor" href="https://movida.example.com/api/licensors/4"/>
 </title>
 
-Note that the licensor URL must be of one licensor that already exists in the system, otherwise it will default to "No Licensor", since it is optional. See how to create licensors in the Licensor resource page.
+Note that the licensor URL must be of one licensor that already exists in the system, otherwise it will default to "No Licensor", since it is optional. See how to create licensors in the [[Movida Resource: Licensor]] page
 
 bc. $ curl -u robot:yourpassword --digest -H "Content-Type: application/xml" -X POST -d @title.xml "http://movida.example.com/api/titles"
 
