@@ -67,7 +67,7 @@ bc. curl --digest -u robot:secret -H "Content-Type: application/xml" -X POST -d 
 
 Which will return the XML of the newly created licensor:
 
-<?xml version="1.0" encoding="UTF-8"?>
+bc. <?xml version="1.0" encoding="UTF-8"?>
 <licensor>
   <id type="integer">6</id>
   <name>Paramount</name>
