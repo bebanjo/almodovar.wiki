@@ -21,6 +21,7 @@ h3. Movida
 * [[Movida Resource: Title]]
 * [[Movida Resource: Title Group]]
 * [[Movida Resource: Licensor]]
+* [[Movida Resource: Availability Window]]
 
 h3. Sequence
 
