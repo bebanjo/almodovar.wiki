@@ -24,7 +24,7 @@ bc. <scheduling>
 
 h3. Accessing Schedulings
 
-Schedulings are accessed via the Schedule of a Platform, Title Group or Title. Refer to the [[Resource: Schedule]] page to find out how to access the Schedule.
+Schedulings are accessed via the Schedule of a Platform, Title Group or Title. Refer to the [[Movida Resource: Schedule]] page to find out how to access the Schedule.
 
 h4. Accepted parameters
 
