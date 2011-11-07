@@ -22,8 +22,6 @@ bc. <?xml version='1.0' encoding='utf-8' ?>
 
 h2. Available attributes:
 
-&nbsp;
-
 h3. Name (name) 
 
 _Read/Write String_
