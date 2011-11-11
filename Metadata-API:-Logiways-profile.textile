@@ -88,7 +88,7 @@ bc. <?xml version="1.0" encoding="UTF-8"?>
   <take_down type="datetime">2011-03-01T22:59:59Z</take_down>
   <expiration type="datetime">2011-03-03T22:59:59Z</expiration>
   <deletion type="datetime">2011-03-03T22:59:59Z</deletion>
-  <max_viewing_duration_in_seconds type="integer">2011-03-03T22:59:59Z</max_viewing_duration_in_seconds>
+  <max_viewing_duration_in_seconds type="integer">86400</max_viewing_duration_in_seconds>
   <purchase_code>847</purchase_code>
   <purchase_order_code>8474</purchase_order_code>
   <price type="integer"></price>
