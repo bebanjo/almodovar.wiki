@@ -32,6 +32,7 @@ Since the underlying structure of a _Film_, a _Series_, an _Episode_ and a _Trai
 |<. status_file&nbsp;                         | string      | Yes | Yes | No  | Yes | Yes |
 |<. put_up&nbsp;                              | datetime    | No  | Yes | Yes | Yes | No  |
 |<. take_down&nbsp;                           | datetime    | No  | Yes | Yes | Yes | No  |
+|<. max_viewing_duration_in_seconds&nbsp;     | datetime    | Yes | Yes | No  | Yes | No  |
 |<. expiration&nbsp;                          | datetime    | Yes | Yes | Yes | Yes | No  |
 |<. deletion&nbsp;                            | datetime    | Yes | Yes | Yes | Yes | No  |
 |<. purchase_code&nbsp;                       | string      | No  | Yes | No  | No  | No  |
@@ -87,6 +88,7 @@ bc. <?xml version="1.0" encoding="UTF-8"?>
   <take_down type="datetime">2011-03-01T22:59:59Z</take_down>
   <expiration type="datetime">2011-03-03T22:59:59Z</expiration>
   <deletion type="datetime">2011-03-03T22:59:59Z</deletion>
+  <max_viewing_duration_in_seconds type="integer">2011-03-03T22:59:59Z</max_viewing_duration_in_seconds>
   <purchase_code>847</purchase_code>
   <purchase_order_code>8474</purchase_order_code>
   <price type="integer"></price>
