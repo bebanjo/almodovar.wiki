@@ -5,5 +5,5 @@ the Design of Network-based Software Architectures":http://www.ics.uci.edu/~fiel
 
 A good introduction to many of the principles and ideas we follow when designing our APIs are outlined in these blog posts: 
 
-* "Your Web Service Might Not Be RESTful If…":http://www.theamazingrando.com/blog/?p=107
+* "Your Web Service Might Not Be RESTful If…":http://blog.theamazingrando.com/your-web-service-might-not-be-restful-if
 * "Richardson Maturity Model: steps toward the glory of REST":http://martinfowler.com/articles/richardsonMaturityModel.html
