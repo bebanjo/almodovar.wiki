@@ -16,6 +16,7 @@ bc. <title-group>
   <link href="https://movida.example.com/api/title_groups/180/titles" rel="titles"></link>
   <link href="https://movida.example.com/api/title_groups/180/schedule" rel="schedule"></link>
   <link href="https://movida.example.com/api/title_groups/180/metadata" rel="metadata"></link>
+  <link href="https://movida.example.com/api/title_groups/180/images" rel="images"></link>
 </title-group>
 
 h3. title_group 
@@ -32,6 +33,7 @@ bc. <title-group>
   <link href="https://movida.example.com/api/title_groups/215/titles" rel="titles"></link>
   <link href="https://movida.example.com/api/title_groups/215/schedule" rel="schedule"></link>
   <link href="https://movida.example.com/api/title_groups/215/metadata" rel="metadata"></link>
+  <link href="https://movida.example.com/api/title_groups/215/images" rel="images"></link>
 </title-group>
 
 h2. Accessing Title Groups
@@ -56,6 +58,7 @@ bc. <?xml version='1.0' encoding='utf-8' ?>
     <link href="https://movida.example.com/api/title_groups/1/titles" rel="titles"></link>
     <link href="https://movida.example.com/api/title_groups/1/schedule" rel="schedule"></link>
     <link href="https://movida.example.com/api/title_groups/1/metadata" rel="metadata"></link>
+    <link href="https://movida.example.com/api/title_groups/1/images" rel="images"></link>
   </title-group>
   <title-group>
     <id type='integer'>2</id>
@@ -65,6 +68,7 @@ bc. <?xml version='1.0' encoding='utf-8' ?>
     <link href="https://movida.example.com/api/title_groups/2/titles" rel="titles"></link>
     <link href="https://movida.example.com/api/title_groups/2/schedule" rel="schedule"></link>
     <link href="https://movida.example.com/api/title_groups/2/metadata" rel="metadata"></link>
+    <link href="https://movida.example.com/api/title_groups/2/images" rel="images"></link>
   </title-group>
 </title-groups>
 
@@ -88,6 +92,7 @@ bc. <?xml version='1.0' encoding='utf-8' ?>
     <link href="https://movida.example.com/api/title_groups/2/titles" rel="titles"></link>
     <link href="https://movida.example.com/api/title_groups/2/schedule" rel="schedule"></link>
     <link href="https://movida.example.com/api/title_groups/2/metadata" rel="metadata"></link>
+    <link href="https://movida.example.com/api/title_groups/2/images" rel="images"></link> 
   </title-group>
 </title_groups>
 
@@ -106,6 +111,7 @@ bc. <?xml version='1.0' encoding='utf-8' ?>
   <link href="https://movida.example.com/api/title_groups/2/titles" rel="titles"></link>
   <link href="https://movida.example.com/api/title_groups/2/schedule" rel="schedule"></link>
   <link href="https://movida.example.com/api/title_groups/2/metadata" rel="metadata"></link>
+  <link href="https://movida.example.com/api/title_groups/2/images" rel="images"></link>
 </title-group>
 
 Remember you can use the 'expand me some nodes trick' if you want to, for instance, find out what is the schedule of a particular title_group
@@ -122,6 +128,7 @@ bc. <?xml version='1.0' encoding='utf-8' ?>
   <title-group-type>series</title-group-type>
   <link href="https://movida.example.com/api/title_groups/2/titles" rel="titles"></link>
   <link href="https://movida.example.com/api/title_groups/2/metadata" rel="metadata"></link>
+  <link href="https://movida.example.com/api/title_groups/2/images" rel="images"></link>
   <link href="https://movida.example.com/api/title_groups/2/schedule" rel="schedule">
     <link href="https://movida.example.com/api/title_groups/2/schedule/schedulings" rel="schedulings">
       <schedulings type='array'>
@@ -170,6 +177,7 @@ $ curl -u robot:yourpassword --digest -H "Content-Type: application/xml" -X POST
   <link rel="schedule" href="http://movida.example.com/api/title_groups/4/schedule"/>
   <link rel="self" href="http://movida.example.com/api/title_groups/4"/>
   <link rel="metadata" href="http://movida.example.com/api/title_groups/4/metadata"/>
+  <link rel="images" href="https://movida.example.com/api/title_groups/4/images"/>
 </title-group>
 
 In the case of a series, we just need to add the proper @type@:
@@ -190,6 +198,7 @@ $ curl -u robot:yourpassword --digest -H "Content-Type: application/xml" -X POST
   <link rel="schedule" href="http://movida.example.com/api/title_groups/6/schedule"/>
   <link rel="self" href="http://movida.example.com/api/title_groups/6"/>
   <link rel="metadata" href="http://movida.example.com/api/title_groups/6/metadata"/>
+  <link rel="images" href="http://movida.example.com/api/title_groups/6/images"/>
 </title-group>
 
 h3. Creating series with episodes
@@ -240,6 +249,7 @@ $ curl -u robot:yourpassword --digest -H "Content-Type: application/xml" -X POST
         <link rel="series" href="http://movida.example.com/api/title_groups/9"/>
         <link rel="licensor" href="http://movida.example.com/api/licensors/3"/>
         <link rel="self" href="http://movida.example.com/api/titles/13"/>
+        <link rel="images" href="http://movida.example.com/api/titles/13/images"/>
         <link rel="metadata" href="http://movida.example.com/api/titles/13/metadata"/>
       </title>
       <title>
@@ -252,6 +262,7 @@ $ curl -u robot:yourpassword --digest -H "Content-Type: application/xml" -X POST
         <link rel="series" href="http://movida.example.com/api/title_groups/9"/>
         <link rel="licensor" href="http://movida.example.com/api/licensors/3"/>
         <link rel="self" href="http://movida.example.com/api/titles/14"/>
+        <link rel="images" href="http://movida.example.com/api/titles/14/images"/>
         <link rel="metadata" href="http://movida.example.com/api/titles/14/metadata"/>
       </title>
       <title>
@@ -264,6 +275,7 @@ $ curl -u robot:yourpassword --digest -H "Content-Type: application/xml" -X POST
         <link rel="series" href="http://movida.example.com/api/title_groups/9"/>
         <link rel="licensor" href="http://movida.example.com/api/licensors/3"/>
         <link rel="self" href="http://movida.example.com/api/titles/15"/>
+        <link rel="images" href="http://movida.example.com/api/titles/15/images"/>
         <link rel="metadata" href="http://movida.example.com/api/titles/15/metadata"/>
       </title>
     </titles>
@@ -271,6 +283,7 @@ $ curl -u robot:yourpassword --digest -H "Content-Type: application/xml" -X POST
   <link rel="schedule" href="http://movida.example.com/api/title_groups/9/schedule"/>
   <link rel="self" href="http://movida.example.com/api/title_groups/9"/>
   <link rel="metadata" href="http://movida.example.com/api/title_groups/9/metadata"/>
+  <link rel="images" href="http://movida.example.com/api/title_groups/9/images"/>
 </title-group>
 
 h2. Updating and deleting title groups
@@ -292,6 +305,7 @@ $ curl -u robot:yourpassword --digest -H "Content-Type: application/xml" -X PUT 
   <link rel="schedule" href="http://movida.example.com/api/title_groups/9/schedule"/>
   <link rel="self" href="http://movida.example.com/api/title_groups/9"/>
   <link rel="metadata" href="http://movida.example.com/api/title_groups/9/metadata"/>
+  <link rel="images" href="http://movida.example.com/api/title_groups/9/images"/>
 </title-group>
 
 bc. $ curl -u robot:yourpassword --digest -H "Content-Type: application/xml" -X DELETE "http://movida.example.com/api/title_groups/9"
