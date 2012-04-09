@@ -2,7 +2,7 @@
 
 The Image resource represents all of the images associated to a title or title group, like posters, box covers, thumbnails, etc.
 
-We're going to show how to manipulate images associated with a title but you can do the same with images associated with title groups
+We're going to explain how to manipulate images associated with a title but you can do the same with images associated with title groups
 
 In Movida land, an image looks like this:
 
