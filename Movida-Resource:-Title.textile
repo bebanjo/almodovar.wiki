@@ -14,6 +14,7 @@ bc. <?xml version="1.0" encoding="UTF-8"?>
   <link href="http://movida.example.com/api/titles/1/schedule" rel="schedule"/>
   <link href="http://movida.example.com/api/titles/1/availability_windows" rel="availability_windows"/>
   <link href="http://movida.example.com/api/licensors/114" rel="licensor"/>
+  <link href="http://movida.example.com/api/titles/1/images" rel="images"/>
   <link href="http://movida.example.com/api/titles/1/metadata" rel="metadata"/>
 </title>
 
@@ -40,6 +41,7 @@ bc. <?xml version='1.0' encoding='utf-8' ?>
     <link href="http://movida.example.com/api/titles/73/availability_windows" rel="availability_windows"/>
     <link href="http://movida.example.com/api/title_groups/41" rel="series"/>
     <link href="http://movida.example.com/api/licensors/29" rel="licensor"/>
+    <link href="http://movida.example.com/api/titles/73/images" rel="images"/>
     <link href="http://movida.example.com/api/titles/73/metadata" rel="metadata"/>
   </title>
   <title>
@@ -51,6 +53,7 @@ bc. <?xml version='1.0' encoding='utf-8' ?>
     <link href="http://movida.example.com/api/titles/30391/schedule" rel="schedule"/>
     <link href="http://movida.example.com/api/titles/30391/availability_windows" rel="availability_windows"/>
     <link href="http://movida.example.com/api/licensors/207" rel="licensor"/>
+    <link href="http://movida.example.com/api/titles/30391/images" rel="images"/>
     <link href="http://movida.example.com/api/titles/30391/metadata" rel="metadata"/>
   </title>
 </titles>
@@ -78,6 +81,7 @@ bc. <?xml version="1.0" encoding="UTF-8"?>
     <link href="http://movida.example.com/api/titles/73/availability_windows" rel="availability_windows"/>
     <link href="http://movida.example.com/api/title_groups/41" rel="series"/>
     <link href="http://movida.example.com/api/licensors/29" rel="licensor"/>
+    <link href="http://movida.example.com/api/titles/73/images" rel="images"/>
     <link href="http://movida.example.com/api/titles/73/metadata" rel="metadata"/>
   </title>
 </titles>
@@ -100,6 +104,7 @@ bc. <?xml version='1.0' encoding='utf-8' ?>
   <link href="http://movida.example.com/api/titles/73/availability_windows" rel="availability_windows"/>
   <link href="http://movida.example.com/api/title_groups/41" rel="series"/>
   <link href="http://movida.example.com/api/licensors/29" rel="licensor"/>
+  <link href="http://movida.example.com/api/titles/73/images" rel="images"/>
   <link href="http://movida.example.com/api/titles/73/metadata" rel="metadata"/>
 </title>
 
@@ -142,6 +147,7 @@ bc. <?xml version="1.0" encoding="UTF-8"?>
   <link href="http://movida.example.com/api/titles/73/availability_windows" rel="availability_windows"/>
   <link href="http://movida.example.com/api/title_groups/41" rel="series"/>
   <link href="http://movida.example.com/api/licensors/29" rel="licensor"/>
+  <link href="http://movida.example.com/api/titles/73/images" rel="images"/>
   <link href="http://movida.example.com/api/titles/73/metadata" rel="metadata"/>
 </title>
 
@@ -173,6 +179,7 @@ bc. <?xml version="1.0" encoding="UTF-8"?>
   <link rel="self" href="http://movida.example.com/api/titles/4"/>
   <link rel="schedule" href="http://movida.example.com/api/titles/4/schedule"/>
   <link rel="licensor" href="http://movida.example.com/api/licensors/4"/>
+  <link rel="images"   href="http://movida.example.com/api/titles/4/images"/>
   <link rel="metadata" href="http://movida.example.com/api/titles/4/metadata"/>
 </title>
 
@@ -203,6 +210,7 @@ bc. <?xml version="1.0" encoding="UTF-8"?>
   <link href="http://movida.example.com/api/titles/30392/availability_windows" rel="availability_windows"/>
   <link href="http://movida.example.com/api/title_groups/1" rel="series"/>
   <link href="http://movida.example.com/api/licensors/114" rel="licensor"/>
+  <link href="http://movida.example.com/api/titles/30392/images" rel="images"/>
   <link href="http://movida.example.com/api/titles/30392/metadata" rel="metadata"/>
 </title>
 
@@ -232,6 +240,7 @@ bc. <?xml version="1.0" encoding="UTF-8"?>
   <link href="http://movida.example.com/api/titles/4/schedule" rel="schedule"/>
   <link href="http://movida.example.com/api/titles/4/availability_windows" rel="availability_windows"/>
   <link href="http://movida.example.com/api/licensors/4" rel="licensor"/>
+  <link href="http://movida.example.com/api/titles/4/images" rel="images"/>
   <link href="http://movida.example.com/api/titles/4/metadata" rel="metadata"/>
 </title>
 
@@ -242,4 +251,3 @@ The following example shows how to destroy a particular title. Only a DELETE HTT
 bc. $ curl -u robot:yourpassword --digest -H "Content-Type: application/xml" -X DELETE "http://movida.example.com/api/titles/4"
 
 The DELETE request doesn't return anything, as that title is now gone.
-
