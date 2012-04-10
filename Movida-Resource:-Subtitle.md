@@ -28,7 +28,6 @@ Subtitles are accessed via a Rendition. Refer to the [Movida Resource: Rendition
 <rendition>
  <!-- ... —>
  <link rel="subtitles" href="http://movida.example.com/api/renditions/39/subtitles"/>
- <!-- ... —>
 </rendition>
 ```
 
