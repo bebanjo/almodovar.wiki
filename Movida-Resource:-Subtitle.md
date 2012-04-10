@@ -17,6 +17,7 @@ In Movida land, a subtitle looks like this:
   <link rel="self" href="http://movida.example.com/api/subtitles/13"/>
   <link rel="file" href="http://wadus.bebanjo.net/subtitle.srt"/>
 </subtitle>
+```
 
 ### GET a List for all subtitles for a rendition
 
