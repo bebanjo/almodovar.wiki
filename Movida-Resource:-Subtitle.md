@@ -68,3 +68,5 @@ $ curl —digest -u roboot_user:password https://movida.example.com/api/renditio
 ### Creating subtitles for a rendition
 
 For create subtitle, you just need to POST a proper XML subtitle representation (similar to the ones you get when fetching an subtitle) to the proper URL. That URL can be found in a link whose rel is subtitles. 
+
+TODO
