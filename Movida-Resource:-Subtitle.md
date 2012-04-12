@@ -19,7 +19,7 @@ This is how an Subtitle looks through the API:
 </subtitle>
 ```
 
-### GET a List for all subtitles for a rendition
+### GET a list for all subtitles for a rendition
 
 Subtitle are accessed via a Rendition. Refer to the [Movida Resource: Rendition page](https://github.com/bebanjo/almodovar/wiki/Movida-Resource:-Rendition) to find out how to access a Rendition. Inside a Rendition, one of the related link nodes identified by the rel attribute: Like here: 
 
