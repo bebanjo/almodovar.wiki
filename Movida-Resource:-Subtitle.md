@@ -129,3 +129,23 @@ Movida will return the full XML of the subtitle just created:
  <link rel="file" href="http://wadus.bebanjo.net/subtitle.srt"/>
 </subtitle>
 ```
+
+### Updating a subtitle
+
+As our [[Introduction and Conventions]] suggests, you can update a subtitle issuing PUT request to each subtitle URI:
+
+```bash
+cat subtitle_update.xml
+```
+
+```xml
+<subtitle>
+ <language>spa</language>
+ <burnt-in>true</burnt-in>
+ <link rel="file" href="http://wadus.bebanjo.net/subtitle.spa.srt"/>
+</subtitle>
+```
+
+```bash
+curl —digest -u robot_user:password -H "Content-Type: application/xml" -X POST -d @subtitle_update.xml "https://movida.example.com/api/subtitles/13"
+```
