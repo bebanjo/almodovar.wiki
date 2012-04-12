@@ -62,7 +62,7 @@ $ curl —digest -u roboot_user:password https://movida.example.com/api/renditio
 
 ### Get a specific audio track
 
-This a good way to recover information about a specific subtitle. 
+This a good way to recover information about a specific audio track. 
  
 ```bash
 $ curl —digest -u roboot_user:password https://movida.example.com/api/audio_tracks/17
@@ -103,7 +103,7 @@ cat audio_track.xml
 ```bash
 $ curl —digest -u robot_user:password -H "Content-Type: application/xml" -X POST -d @audio_track.xml "https://movida.example.com/api/renditions/39/audio_tracks"
 ```
-Movida will return the full XML of the subtitle just created:
+Movida will return the full XML of the audio track just created:
 
 ```xml
 <?xml version="1.0" encoding="UTF-8"?>
@@ -120,7 +120,7 @@ Movida will return the full XML of the subtitle just created:
 
 ### Updating an audio track
 
-As our [[Introduction and Conventions]] suggests, you can update an audio track using PUT request to each subtitle URI:
+As our [[Introduction and Conventions]] suggests, you can update an audio track using PUT request to each audio track URI:
 
 ```bash
 cat audio_track_update.xml
@@ -137,7 +137,7 @@ cat audio_track_update.xml
 ```bash
 curl —digest -u robot_user:password -H "Content-Type: application/xml" -X PUT -d @audio_track_update.xml "https://movida.example.com/api/audio_tracks/17"
 ```
-As always Movida will return the full XML of the subtitle just updated:
+As always Movida will return the full XML of the audio track just updated:
 
 ```xml
 <?xml version="1.0" encoding="UTF-8"?>
