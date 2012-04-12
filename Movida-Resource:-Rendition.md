@@ -20,10 +20,10 @@ This is how a Rendition looks through the API:
   <file-name>wadus.mp4</file-name>
   <file-size type="integer">1073741824</file-size>
   <file-md5>1bbc4c41ea7c9d3a7dc1509727f698b7</file-md5>
-  <link rel="self" href="http://www.example.com/api/renditions/73"/>
+  <link rel="self" href="http://movida.example.com/api/renditions/73"/>
   <link rel="file" href="http://example.com/wadus.mp4"/>
-  <link rel="audio_tracks" href="http://www.example.com/api/renditions/73/audio_tracks"/>
-  <link rel="subtitles" href="http://www.example.com/api/renditions/73/subtitles"/>
+  <link rel="audio_tracks" href="http://movida.example.com/api/renditions/73/audio_tracks"/>
+  <link rel="subtitles" href="http://movida.example.com/api/renditions/73/subtitles"/>
 </rendition>
 ```
 
@@ -65,10 +65,10 @@ $ curl —digest -u roboot_user:password http://movida.example.com/api/assets/46
     <file-name>wadus.mp4</file-name>
     <file-size type="integer">1073741824</file-size>
     <file-md5>1bbc4c41ea7c9d3a7dc1509727f698b7</file-md5>
-    <link rel="self" href="http://www.example.com/api/renditions/73"/>
+    <link rel="self" href="http://movida.example.com/api/renditions/73"/>
     <link rel="file" href="http://example.com/wadus.mp4"/>
-    <link rel="audio_tracks" href="http://www.example.com/api/renditions/73/audio_tracks"/>
-    <link rel="subtitles" href="http://www.example.com/api/renditions/73/subtitles"/>
+    <link rel="audio_tracks" href="http://movida.example.com/api/renditions/73/audio_tracks"/>
+    <link rel="subtitles" href="http://movida.example.com/api/renditions/73/subtitles"/>
   </rendition>
   <rendition>
     <id type="integer">74</id>
@@ -84,10 +84,10 @@ $ curl —digest -u roboot_user:password http://movida.example.com/api/assets/46
     <file-name>wadus.mp4</file-name>
     <file-size type="integer">1073741824</file-size>
     <file-md5>1bbc4c41ea7c9d3a7dc1509727f698b7</file-md5>
-    <link rel="self" href="http://www.example.com/api/renditions/74"/>
+    <link rel="self" href="http://movida.example.com/api/renditions/74"/>
     <link rel="file" href="http://example.com/wadus.mp4"/>
-    <link rel="audio_tracks" href="http://www.example.com/api/renditions/74/audio_tracks"/>
-    <link rel="subtitles" href="http://www.example.com/api/renditions/74/subtitles"/>
+    <link rel="audio_tracks" href="http://movida.example.com/api/renditions/74/audio_tracks"/>
+    <link rel="subtitles" href="http://movida.example.com/api/renditions/74/subtitles"/>
   </rendition>
 </renditions>
 ```
@@ -116,10 +116,10 @@ $ curl —digest -u roboot_user:password https://movida.example.com/api/renditio
   <file-name>wadus.mp4</file-name>
   <file-size type="integer">1073741824</file-size>
   <file-md5>1bbc4c41ea7c9d3a7dc1509727f698b7</file-md5>
-  <link rel="self" href="http://www.example.com/api/renditions/73"/>
+  <link rel="self" href="http://movida.example.com/api/renditions/73"/>
   <link rel="file" href="http://example.com/wadus.mp4"/>
-  <link rel="audio_tracks" href="http://www.example.com/api/renditions/73/audio_tracks"/>
-  <link rel="subtitles" href="http://www.example.com/api/renditions/73/subtitles"/>
+  <link rel="audio_tracks" href="http://movida.example.com/api/renditions/73/audio_tracks"/>
+  <link rel="subtitles" href="http://movida.example.com/api/renditions/73/subtitles"/>
 </rendition>
 ```
 
@@ -146,9 +146,9 @@ This would expand the ‘rel=audio_tracks’ link, and then would also expand th
   <file-name>wadus.mp4</file-name>
   <file-size type="integer">1073741824</file-size>
   <file-md5>1bbc4c41ea7c9d3a7dc1509727f698b7</file-md5>
-  <link rel="self" href="http://www.example.com/api/renditions/77"/>
+  <link rel="self" href="http://movida.example.com/api/renditions/77"/>
   <link rel="file" href="http://example.com/wadus.mp4"/>
-  <link rel="audio_tracks" href="http://www.example.com/api/renditions/77/audio_tracks">
+  <link rel="audio_tracks" href="http://movida.example.com/api/renditions/77/audio_tracks">
     <audio-tracks type="array">
       <audio-track>
         <id type="integer">27</id>
@@ -157,11 +157,11 @@ This would expand the ‘rel=audio_tracks’ link, and then would also expand th
         <encoding>WMA9</encoding>
         <mix-type>Dolby Digital</mix-type>
         <channels>5.1</channels>
-        <link rel="self" href="http://www.example.com/api/audio_tracks/27"/>
+        <link rel="self" href="http://movida.example.com/api/audio_tracks/27"/>
       </audio-track>
     </audio-tracks>
   </link>
-  <link rel="subtitles" href="http://www.example.com/api/renditions/77/subtitles">
+  <link rel="subtitles" href="http://movida.example.com/api/renditions/77/subtitles">
     <subtitles type="array">
       <subtitle>
         <id type="integer">16</id>
@@ -171,7 +171,7 @@ This would expand the ‘rel=audio_tracks’ link, and then would also expand th
         <file-name>subtitle.srt</file-name>
         <file-size type="integer">1024</file-size>
         <file-md5>1bbc4c41ea7c9d3a7dc1509727f698b7</file-md5>
-        <link rel="self" href="http://www.example.com/api/subtitles/16"/>
+        <link rel="self" href="http://movida.example.com/api/subtitles/16"/>
         <link rel="file" href="http://example.com/subtitle.srt"/>
       </subtitle>
     </subtitles>
@@ -227,10 +227,10 @@ Movida will return the full XML of the rendition just created:
   <file-name>wadus.mp4</file-name>
   <file-size type="integer">1073741824</file-size>
   <file-md5>1bbc4c41ea7c9d3a7dc1509727f698b7</file-md5>
-  <link rel="self" href="http://www.example.com/api/renditions/73"/>
+  <link rel="self" href="http://movida.example.com/api/renditions/73"/>
   <link rel="file" href="http://example.com/wadus.mp4"/>
-  <link rel="audio_tracks" href="http://www.example.com/api/renditions/73/audio_tracks"/>
-  <link rel="subtitles" href="http://www.example.com/api/renditions/73/subtitles"/>
+  <link rel="audio_tracks" href="http://movida.example.com/api/renditions/73/audio_tracks"/>
+  <link rel="subtitles" href="http://movida.example.com/api/renditions/73/subtitles"/>
 </rendition>
 ```
 
@@ -256,7 +256,7 @@ cat rendition_update.xml
 ```bash
 curl —digest -u robot_user:password -H "Content-Type: application/xml" -X PUT -d @rendition_update.xml "https://movida.example.com/api/renditions/73"
 ```
-As always Movida will return the full XML of the subtitle just updated:
+As always Movida will return the full XML of the rendition just updated:
 
 ```xml
 <rendition>
@@ -273,10 +273,10 @@ As always Movida will return the full XML of the subtitle just updated:
   <file-name>wadus.mp4</file-name>
   <file-size type="integer">1073741824</file-size>
   <file-md5>1bbc4c41ea7c9d3a7dc1509727f698b7</file-md5>
-  <link rel="self" href="http://www.example.com/api/renditions/73"/>
+  <link rel="self" href="http://movida.example.com/api/renditions/73"/>
   <link rel="file" href="http://example.com/wadus_color.mp4"/>
-  <link rel="audio_tracks" href="http://www.example.com/api/renditions/73/audio_tracks"/>
-  <link rel="subtitles" href="http://www.example.com/api/renditions/73/subtitles"/>
+  <link rel="audio_tracks" href="http://movida.example.com/api/renditions/73/audio_tracks"/>
+  <link rel="subtitles" href="http://movida.example.com/api/renditions/73/subtitles"/>
 </rendition>
 ```
 
