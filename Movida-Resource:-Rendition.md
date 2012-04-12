@@ -27,7 +27,7 @@ This is how a Rendition looks through the API:
 </rendition>
 ```
 
-### GET a List for all Renditions for an Asset
+### GET a list for all Renditions for an Asset
 
 Rendition are accessed via an Asset. Inside an Asset, one of the related link nodes identified by the rel attribute: Like here: 
 
@@ -120,6 +120,62 @@ $ curl —digest -u roboot_user:password https://movida.example.com/api/renditio
   <link rel="file" href="http://example.com/wadus.mp4"/>
   <link rel="audio_tracks" href="http://www.example.com/api/renditions/73/audio_tracks"/>
   <link rel="subtitles" href="http://www.example.com/api/renditions/73/subtitles"/>
+</rendition>
+```
+
+Remember you can use the ‘expand me some nodes trick’ if you want to, for instance, find out what is the subtitles and audio_tracks of a particular rendition
+
+```bash
+$ curl —digest -u roboot_user:password https://movida.example.com/api/renditions/73?expand=audio_tracks,subtitles
+```
+This would expand the ‘rel=audio_tracks’ link, and then would also expand the ‘rel=subtitles’ link inside the rendition, yielding something like:
+
+```xml
+<?xml version="1.0" encoding="UTF-8"?>
+<rendition>
+  <id type="integer">77</id>
+  <width type="integer">1280</width>
+  <height type="integer">720</height>
+  <encoding nil="true"/>
+  <color>black_and_white_and_color</color>
+  <scan>interlaced</scan>
+  <bit-rate-minimun>600</bit-rate-minimun>
+  <bit-rate-maximum>1200</bit-rate-maximum>
+  <bit-rate-average>1000</bit-rate-average>
+  <bit-rate-variable type="boolean">false</bit-rate-variable>
+  <file-name>wadus.mp4</file-name>
+  <file-size type="integer">1073741824</file-size>
+  <file-md5>1bbc4c41ea7c9d3a7dc1509727f698b7</file-md5>
+  <link rel="self" href="http://www.example.com/api/renditions/77"/>
+  <link rel="file" href="http://example.com/wadus.mp4"/>
+  <link rel="audio_tracks" href="http://www.example.com/api/renditions/77/audio_tracks">
+    <audio-tracks type="array">
+      <audio-track>
+        <id type="integer">27</id>
+        <language>eng</language>
+        <original-version type="boolean">true</original-version>
+        <encoding>WMA9</encoding>
+        <mix-type>Dolby Digital</mix-type>
+        <channels>5.1</channels>
+        <link rel="self" href="http://www.example.com/api/audio_tracks/27"/>
+      </audio-track>
+    </audio-tracks>
+  </link>
+  <link rel="subtitles" href="http://www.example.com/api/renditions/77/subtitles">
+    <subtitles type="array">
+      <subtitle>
+        <id type="integer">16</id>
+        <language>eng</language>
+        <burnt-in type="boolean">false</burnt-in>
+        <for-the-hearing-impaired type="boolean">false</for-the-hearing-impaired>
+        <file-name>subtitle.srt</file-name>
+        <file-size type="integer">1024</file-size>
+        <file-md5>1bbc4c41ea7c9d3a7dc1509727f698b7</file-md5>
+        <link rel="self" href="http://www.example.com/api/subtitles/16"/>
+        <link rel="file" href="http://example.com/subtitle.srt"/>
+      </subtitle>
+    </subtitles>
+  </link>
 </rendition>
 ```
 
