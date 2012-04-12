@@ -132,7 +132,7 @@ Movida will return the full XML of the subtitle just created:
 
 ### Updating a subtitle
 
-As our [[Introduction and Conventions]] suggests, you can update a subtitle issuing PUT request to each subtitle URI:
+As our [[Introduction and Conventions]] suggests, you can update a subtitle using PUT request to each subtitle URI:
 
 ```bash
 cat subtitle_update.xml
@@ -147,5 +147,30 @@ cat subtitle_update.xml
 ```
 
 ```bash
-curl —digest -u robot_user:password -H "Content-Type: application/xml" -X POST -d @subtitle_update.xml "https://movida.example.com/api/subtitles/13"
+curl —digest -u robot_user:password -H "Content-Type: application/xml" -X PUT -d @subtitle_update.xml "https://movida.example.com/api/subtitles/13"
 ```
+As always Movida will return the full XML of the subtitle just updated:
+
+```xml
+<?xml version="1.0" encoding="UTF-8"?>
+<subtitle>
+ <id type="integer">13</id>
+ <language>spa</language>
+ <burnt-in type="boolean">true</burnt-in>
+ <for-the-hearing-impaired type="boolean">false</for-the-hearing-impaired>
+ <file-name>subtitle.srt</file-name>
+ <file-size type="integer">2345569434</file-size>
+ <file-md5>1bbc4c41ea7c9d3a7dc1509727f698b7</file-md5>
+ <link rel="self" href="http://movida.example.com/api/subtitles/13"/>
+ <link rel="file" href="http://wadus.bebanjo.net/subtitle.spa.srt"/>
+</subtitle>
+```
+
+### Deleting a subtitle
+
+Also you can delete a subtitle using DELETE request to each subtitle URI:
+
+```bash
+curl —digest -u robot_user:password -X DELETE "https://movida.example.com/api/subtitles/13"
+```
+
