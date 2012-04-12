@@ -17,7 +17,7 @@ This is how an Audio Track looks through the API:
  </audio-track>
 ```
 
-### GET a List for all audio tracks for a rendition
+### GET a list for all audio tracks for a rendition
 
 Audio Track are accessed via a Rendition. Refer to the [Movida Resource: Rendition page](https://github.com/bebanjo/almodovar/wiki/Movida-Resource:-Rendition) to find out how to access a Rendition. Inside a Rendition, one of the related link nodes identified by the rel attribute: Like here: 
 
