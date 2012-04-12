@@ -176,9 +176,8 @@ curl —digest -u robot_user:password -X DELETE "https://movida.example.com/api/
 
 ### Valid Attributes 
 
-* **Field language** The field language is validated and mandatory. List of possible languages as per ISO ISO 639-2/T codes by name. 
-  See [http://en.wikipedia.org/wiki/List_of_ISO_639-2_codes](http://en.wikipedia.org/wiki/List_of_ISO_639-2_codes).
+* **Field language.** The field language is validated and mandatory. List of possible languages as per ISO ISO 639-2/T codes by name. See [http://en.wikipedia.org/wiki/List_of_ISO_639-2_codes](http://en.wikipedia.org/wiki/List_of_ISO_639-2_codes).
 
-* **Field file-name** The field file-name is validated when it's specified. It's should be a valid filename without spaces and other special characters like #, $, [], {}, @...
+* **Field file-name.** The field file-name is validated when it's specified. It's should be a valid filename without spaces and other special characters like #, $, [], {}, @...
 
-* **Field rel='file'** This field should be a valid url. 
+* **Field rel='file'.** This field should be a valid [URI](http://es.wikipedia.org/wiki/Uniform_Resource_Identifier) 
