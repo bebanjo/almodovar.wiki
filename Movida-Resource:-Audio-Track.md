@@ -162,4 +162,5 @@ curl —digest -u robot_user:password -X DELETE "https://movida.example.com/api/
 
 ### Valid Attributes 
 
-The field language is validated. List of possible languages as per ISO ISO 639-2/T codes by name. See http://en.wikipedia.org/wiki/List_of_ISO_639-2_codes.
+The field language is validated. List of possible languages as per ISO ISO 639-2/T codes by name. 
+See [http://en.wikipedia.org/wiki/List_of_ISO_639-2_codes](http://en.wikipedia.org/wiki/List_of_ISO_639-2_codes).
