@@ -174,3 +174,8 @@ Also you can delete a subtitle using DELETE request to each subtitle URI:
 curl —digest -u robot_user:password -X DELETE "https://movida.example.com/api/subtitles/13"
 ```
 
+### Valid Attributes 
+
+* Field language
+  The field language is validated. List of possible languages as per ISO ISO 639-2/T codes by name. 
+  See [http://en.wikipedia.org/wiki/List_of_ISO_639-2_codes](http://en.wikipedia.org/wiki/List_of_ISO_639-2_codes).
