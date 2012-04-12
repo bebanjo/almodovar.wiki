@@ -76,34 +76,22 @@ $ curl —digest -u roboot_user:password https://movida.example.com/api/subtitle
 
 ```xml
 <?xml version="1.0" encoding="UTF-8"?>
-<subtitles type="array">
- <subtitle>
-  <id type="integer">13</id>
-  <language>eng</language>
-  <burnt-in type="boolean">false</burnt-in>
-  <for-the-hearing-impaired type="boolean">false</for-the-hearing-impaired>
-  <file-name>subtitle.srt</file-name>
-  <file-size type="integer">2345569434</file-size>
-  <file-md5>1bbc4c41ea7c9d3a7dc1509727f698b7</file-md5>
-  <link rel="self" href="http://movida.example.com/api/subtitles/13"/>
-  <link rel="file" href="http://wadus.bebanjo.net/subtitle.srt"/>
- </subtitle>
- <subtitle>
-  <id type="integer">14</id>
-  <language>spa</language>
-  <burnt-in type="boolean">false</burnt-in>
-  <for-the-hearing-impaired type="boolean">false</for-the-hearing-impaired>
-  <file-name>subtitle.srt</file-name>
-  <file-size type="integer">2345569433</file-size>
-  <file-md5>1bbc4c41ea7c9d3a7dc1509727f698b8</file-md5>
-  <link rel="self" href="http://movida.example.com/api/subtitles/14"/>
-  <link rel="file" href="http://wadus.bebanjo.net/subtitle.srt"/>
- </subtitle>
-</subtitles>
+<subtitle>
+ <id type="integer">13</id>
+ <language>eng</language>
+ <burnt-in type="boolean">false</burnt-in>
+ <for-the-hearing-impaired type="boolean">false</for-the-hearing-impaired>
+ <file-name>subtitle.srt</file-name>
+ <file-size type="integer">2345569434</file-size>
+ <file-md5>1bbc4c41ea7c9d3a7dc1509727f698b7</file-md5>
+ <link rel="self" href="http://movida.example.com/api/subtitles/13"/>
+ <link rel="file" href="http://wadus.bebanjo.net/subtitle.srt"/>
+</subtitle>
 ```
+
 ### Creating subtitles for a rendition
 
-For create subtitle, you just need to POST a proper XML subtitle representation (similar to the ones you get when fetching an subtitle) to the proper URL. That URL can be found in a link whose rel is subtitles. 
+For create subtitle, you just need to POST a proper XML Subtitle representation (similar to the ones you get when fetching an subtitle) to the proper URL. That URL can be found in a link whose rel is subtitles. 
 
 For example, this POST would create a subtitle (we’ll use curl’s @ option, which reads data to be posted from a file):
 
@@ -119,7 +107,7 @@ cat subtitle.xml
   <file-size type="integer">2345569434</file-size>
   <file-md5>1bbc4c41ea7c9d3a7dc1509727f698b7</file-md5>
   <link rel="file" href="http://wadus.bebanjo.net/subtitle.srt"/>
- </subtitle>
+</subtitle>
 ```
 
 ```bash
@@ -128,5 +116,16 @@ $ curl —digest -u robot_user:password -H "Content-Type: application/xml" -X PO
 Movida will return the full XML of the subtitle just created:
 
 ```xml
-
+<?xml version="1.0" encoding="UTF-8"?>
+<subtitle>
+ <id type="integer">13</id>
+ <language>eng</language>
+ <burnt-in type="boolean">false</burnt-in>
+ <for-the-hearing-impaired type="boolean">false</for-the-hearing-impaired>
+ <file-name>subtitle.srt</file-name>
+ <file-size type="integer">2345569434</file-size>
+ <file-md5>1bbc4c41ea7c9d3a7dc1509727f698b7</file-md5>
+ <link rel="self" href="http://movida.example.com/api/subtitles/13"/>
+ <link rel="file" href="http://wadus.bebanjo.net/subtitle.srt"/>
+</subtitle>
 ```
