@@ -293,6 +293,6 @@ curl —digest -u robot_user:password -X DELETE "https://movida.example.com/api/
 
 * **Field scan.** The field scan is validated when it's specified. It should be a value within this set 'interlaced', 'progressive'.
 
-* **Field file-name.** The field file-name is validated when it's specified. It's should be a valid filename without spaces and other special characters like #, $, [], {}, @...
+* **Field file-name.** The field file-name is validated when it's specified. It should be a valid filename without spaces and other special characters like #, $, [], {}, @...
 
 * **Field rel='file'.** This field should be a valid [URI](http://es.wikipedia.org/wiki/Uniform_Resource_Identifier) 
