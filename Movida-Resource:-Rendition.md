@@ -250,7 +250,6 @@ cat rendition_update.xml
   <color>color</color>
   <link rel="file" href="http://example.com/wadus_color.mp4"/>
 </rendition>
-
 ```
 
 ```bash
