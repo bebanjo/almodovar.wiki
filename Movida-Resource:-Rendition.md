@@ -236,7 +236,7 @@ Movida will return the full XML of the rendition just created:
 
 ### Updating a rendition
 
-As our [[Introduction and Conventions]] suggests, you can update a rendition using PUT request to each subtitle URI:
+As our [[Introduction and Conventions]] suggests, you can update a rendition using PUT request to each rendition URI:
 
 ```bash
 cat rendition_update.xml
