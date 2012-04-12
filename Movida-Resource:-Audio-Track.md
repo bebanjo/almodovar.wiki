@@ -160,6 +160,6 @@ Also you can delete an audio track using DELETE request to each audio track URI:
 curl —digest -u robot_user:password -X DELETE "https://movida.example.com/api/audio_tracks/17"
 ```
 
-### Attributes: field language
+### Valid Attributes 
 
-This field is validated. List of possible languages as per ISO ISO 639-2/T codes by name. See http://en.wikipedia.org/wiki/List_of_ISO_639-2_codes.
+The field language is validated. List of possible languages as per ISO ISO 639-2/T codes by name. See http://en.wikipedia.org/wiki/List_of_ISO_639-2_codes.
