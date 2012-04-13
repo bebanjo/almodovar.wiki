@@ -37,7 +37,7 @@ Images are accessed via a Title. Refer to the [Movida Resource: Title page](http
 </title>
 ```
 
-If we follow that link, we'd fetch the list of all images for that title.
+If we follow that link we can fetch the list of all images for that title.
 
 ```bash
 $ curl --digest -u robot_user:password https://movida.example.com/api/titles/45606/images
@@ -77,9 +77,9 @@ $ curl --digest -u robot_user:password https://movida.example.com/api/titles/456
 </images>
 ```
 
-### Creating images of a title
+### Creating images for a title
 
-For creating images, you just need to POST a proper XML image representation (similar to the ones you get when fetching an image) to the proper URL. That URL can be found in a link whose rel is images. The only mandatory field is the encoding and the aspect-ratio, the rest are optional.
+To create images, you just need to POST a proper XML image representation (similar to the ones you get when fetching an image) to the images URL of a title. That URL can be found in a link which 'rel' attribute equals 'images'. The only mandatory attributes are the encoding and the aspect-ratio, the rest are optional.
 
 For example, this POST would create an image (we’ll use curl’s @ option, which reads data to be posted from a file):
 
@@ -123,6 +123,7 @@ You can update images issuing a PUT request to the URL of a given image, as the 
 $ cat image.xml 
 <image>
   <type>Thumbnail</type>
+  <link href="http://wadus.com/movie.jpg" rel="file"/>
 </image>
 ```
 Now we send the XML as the body of a PUT request to the image’s URL
@@ -149,7 +150,6 @@ The PUT request would return the updated XML of the image:
   <link href="https://movida.example.com/api/titles/45606" rel="content"/>
 </image>
 ```
-
 ### DELETE an image of a title
 
 The following example shows how to destroy a particular image. Only a DELETE HTTP request to its URL is required:
