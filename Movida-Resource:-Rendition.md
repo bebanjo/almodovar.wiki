@@ -1,6 +1,6 @@
 ### Introduction
 
-The Rendition resource represents _todo_
+The Rendition resource refers to a Video rendition of a specific Asset. In Movida an Asset normally represents an Editorial Version of a given feature or episode of a series (i.e. with or without violence, with or without ads, etc.), and that Editorial Version can be then held in multiple video renditions (different bit rates, different video formats, etc..)
 
 This is how a Rendition looks through the API:
 
@@ -8,6 +8,7 @@ This is how a Rendition looks through the API:
 <?xml version='1.0' encoding='utf-8' ?>
 <rendition>
   <id type="integer">73</id>
+  <external_id>ABCD00001</external_id>
   <width type="integer">1280</width>
   <height type="integer">720</height>
   <encoding nil="true"/>
@@ -29,7 +30,7 @@ This is how a Rendition looks through the API:
 
 ### GET a list for all Renditions for an Asset
 
-Rendition are accessed via an Asset. Inside an Asset, one of the related link nodes identified by the rel attribute: Like here: 
+Renditions are accessed via the Asset they belong to, as in the example below, through the link identified by the rel="renditions" attribute: 
 
 ```xml
 <?xml version='1.0' encoding='utf-8' ?>
@@ -42,7 +43,7 @@ Rendition are accessed via an Asset. Inside an Asset, one of the related link no
 </assets>
 ```
 
-If we follow that link, we'd fetch the list of all renditions for that asset.
+If we follow that link, we can fetch the list of all renditions for that asset.
 
 ```bash
 $ curl —digest -u roboot_user:password http://movida.example.com/api/assets/46/renditions
@@ -53,6 +54,7 @@ $ curl —digest -u roboot_user:password http://movida.example.com/api/assets/46
 <renditions type="array">
   <rendition>
     <id type="integer">73</id>
+    <external_id>ABCD00001</external_id>
     <width type="integer">1280</width>
     <height type="integer">720</height>
     <encoding>H264</encoding>
@@ -72,6 +74,7 @@ $ curl —digest -u roboot_user:password http://movida.example.com/api/assets/46
   </rendition>
   <rendition>
     <id type="integer">74</id>
+    <external_id>ABCD00002</external_id>
     <width type="integer">1280</width>
     <height type="integer">720</height>
     <encoding>H264</encoding>
@@ -104,6 +107,7 @@ $ curl —digest -u roboot_user:password https://movida.example.com/api/renditio
 <?xml version="1.0" encoding="UTF-8"?>
 <rendition>
   <id type="integer">73</id>
+  <external_id>ABCD00001</external_id>
   <width type="integer">1280</width>
   <height type="integer">720</height>
   <encoding>H264</encoding>
@@ -134,6 +138,7 @@ This would expand the ‘rel=audio_tracks’ link, and then would also expand th
 <?xml version="1.0" encoding="UTF-8"?>
 <rendition>
   <id type="integer">77</id>
+  <external_id>ABCD00006</external_id>
   <width type="integer">1280</width>
   <height type="integer">720</height>
   <encoding nil="true"/>
@@ -179,17 +184,18 @@ This would expand the ‘rel=audio_tracks’ link, and then would also expand th
 </rendition>
 ```
 
-### Creating rendition for an asset
+### Creating a new rendition for an asset
 
-For create rendition, you just need to POST a proper XML Rendition representation (similar to the ones you get when fetching an audio track) to the proper URL. That URL can be found in a link whose rel is renditions. 
+To create a rendition, you just need to POST a proper XML Rendition representation (similar to the ones you get when fetching a rendition) to the proper URL. As explained above, that URL is in the link node whose 'rel' attribute equals 'renditions'. 
 
-For example, this POST would create a rendition (we’ll use curl’s @ option, which reads data to be posted from a file):
+For example, this POST would create a rendition (we’ll use curl’s @ option, which reads the data that is to be posted to the URL from a file):
 
 ```bash
 cat rendition.xml
 ```
 ```xml
 <rendition>
+  <external_id>ABCD9982</external_id>
   <width type="integer">1280</width>
   <height type="integer">720</height>
   <encoding>H264</encoding>
@@ -215,6 +221,7 @@ Movida will return the full XML of the rendition just created:
 <?xml version="1.0" encoding="UTF-8"?>
 <rendition>
   <id type="integer">73</id>
+  <external_id>ABCD9982</external_id>
   <width type="integer">1280</width>
   <height type="integer">720</height>
   <encoding>H264</encoding>
@@ -236,7 +243,7 @@ Movida will return the full XML of the rendition just created:
 
 ### Updating a rendition
 
-As our [[Introduction and Conventions]] suggests, you can update a rendition using PUT request to each rendition URI:
+As our [[Introduction and Conventions]] page suggests, you can update a rendition using a PUT request to each rendition URI. You only need to include those attributes of the rendition that you wish to update:
 
 ```bash
 cat rendition_update.xml
@@ -260,6 +267,7 @@ As always Movida will return the full XML of the rendition just updated:
 ```xml
 <rendition>
   <id type="integer">73</id>
+  <external_id>ABCD9982</external_id>
   <width type="integer">800</width>
   <height type="integer">600</height>
   <encoding>H264</encoding>
@@ -281,7 +289,7 @@ As always Movida will return the full XML of the rendition just updated:
 
 ### Deleting a rendition
 
-Also you can delete a rendition using DELETE request to each rendition URI:
+You can also delete a rendition using DELETE request to each rendition URI:
 
 ```bash
 curl —digest -u robot_user:password -X DELETE "https://movida.example.com/api/renditions/73"
@@ -289,10 +297,10 @@ curl —digest -u robot_user:password -X DELETE "https://movida.example.com/api/
 
 ### Valid Attributes 
 
-* **Field color.** The field color is validated when it's specified. It should be a value within this set 'color', 'colorized', 'black_and_white', 'black_and_white_and_color'.
+* **Field color.** The field color is validated when it's specified. The list of allowed values is: 'color', 'colorized', 'black_and_white', 'black_and_white_and_color'.
 
-* **Field scan.** The field scan is validated when it's specified. It should be a value within this set 'interlaced', 'progressive'.
+* **Field scan.** The field scan is validated when it's specified. The list of allowed values is: 'interlaced', 'progressive'.
 
 * **Field file-name.** The field file-name is validated when it's specified. It should be a valid filename without spaces and other special characters like #, $, [], {}, @...
 
-* **Field rel='file'.** This field should be a valid [URI](http://es.wikipedia.org/wiki/Uniform_Resource_Identifier) 
+* **Field rel='file'.** This field should be a valid [URI](http://es.wikipedia.org/wiki/Uniform_Resource_Identifier)
