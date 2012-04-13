@@ -1,8 +1,8 @@
 ### Introduction
 
-The subtitle resource represents _todo_
+This resource represents a specific Subtitle (either a subtitle file or a burnt in subtitle) for a given [[Movida Resource: Rendition]]. A subtitle can be in a given _language_, can be _for-the-hearing-impaired_ or not and can be burnt in the video or within a given subtitle file that can accompany the rendition.
 
-This is how an Subtitle looks through the API:
+This is how a Subtitle looks like when accessed via the Movida API:
 
 ```xml
 <?xml version='1.0' encoding='utf-8' ?>
@@ -19,9 +19,9 @@ This is how an Subtitle looks through the API:
 </subtitle>
 ```
 
-### GET a list for all subtitles for a rendition
+### GET a list of all subtitles for a rendition
 
-Subtitle are accessed via a Rendition. Refer to the [Movida Resource: Rendition page](https://github.com/bebanjo/almodovar/wiki/Movida-Resource:-Rendition) to find out how to access a Rendition. Inside a Rendition, one of the related link nodes identified by the rel attribute: Like here: 
+Subtitles are accessed via the Rendition they belong to, as in the example below, through the link identified by the rel="subtitles" attribute. Refer to the [[Movida Resource: Rendition]] page to find out how to access a Rendition. 
 
 ```xml
 <?xml version='1.0' encoding='utf-8' ?>
@@ -32,7 +32,7 @@ Subtitle are accessed via a Rendition. Refer to the [Movida Resource: Rendition 
 </rendition>
 ```
 
-If we follow that link, we'd fetch the list of all subtitles for that rendition.
+If we follow that link we can fetch the list of all subtitles for that rendition:
 
 ```bash
 $ curl —digest -u roboot_user:password https://movida.example.com/api/renditions/39/subtitles
@@ -68,7 +68,7 @@ $ curl —digest -u roboot_user:password https://movida.example.com/api/renditio
 
 ### Get a specific subtitle
 
-This a good way to recover information about a specific subtitle. 
+This is how we would recover information about a specific subtitle:
  
 ```bash
 $ curl —digest -u roboot_user:password https://movida.example.com/api/subtitles/23
@@ -91,9 +91,9 @@ $ curl —digest -u roboot_user:password https://movida.example.com/api/subtitle
 
 ### Creating subtitles for a rendition
 
-For create subtitle, you just need to POST a proper XML Subtitle representation (similar to the ones you get when fetching an subtitle) to the proper URL. That URL can be found in a link whose rel is subtitles. 
+To create a subtitle, you just need to POST a proper XML Rendition representation (similar to the ones you get when fetching a rendition) to the subtitles URL of a given rendition. As explained above, that URL is in the link node whose 'rel' attribute equals 'renditions'.
 
-For example, this POST would create a subtitle (we’ll use curl’s @ option, which reads data to be posted from a file):
+For example, the following XML issued as a POST to the subtitles URL of a rendition would create a subtitle (we’ll use curl’s @ option, which reads data to be posted from a file):
 
 ```bash
 cat subtitle.xml
@@ -132,7 +132,7 @@ Movida will return the full XML of the subtitle just created:
 
 ### Updating a subtitle
 
-As our [[Introduction and Conventions]] suggests, you can update a subtitle using PUT request to each subtitle URI:
+As our [[Introduction and Conventions]] page suggests, you can update a subtitle issuing a PUT request to each subtitle URI:
 
 ```bash
 cat subtitle_update.xml
@@ -176,8 +176,8 @@ curl —digest -u robot_user:password -X DELETE "https://movida.example.com/api/
 
 ### Valid Attributes 
 
-* **Field language.** The field language is validated and mandatory. List of possible languages as per ISO ISO 639-2/T codes by name. See [http://en.wikipedia.org/wiki/List_of_ISO_639-2_codes](http://en.wikipedia.org/wiki/List_of_ISO_639-2_codes).
+* **language.** The language attribute is validated and mandatory. List of possible languages as per ISO ISO 639-2/T codes by name. See [http://en.wikipedia.org/wiki/List_of_ISO_639-2_codes](http://en.wikipedia.org/wiki/List_of_ISO_639-2_codes).
 
-* **Field file-name.** The field file-name is validated when it's specified. It's should be a valid filename without spaces and other special characters like #, $, [], {}, @...
+* **file-name.** The file-name attribute is validated when it is specified. It should be a valid filename without spaces and other special characters like #, $, [], {}, @...
 
-* **Field rel='file'.** This field should be a valid [URI](http://es.wikipedia.org/wiki/Uniform_Resource_Identifier) 
+* **rel='file'.** This href attribute should be a valid [URI](http://es.wikipedia.org/wiki/Uniform_Resource_Identifier) 
