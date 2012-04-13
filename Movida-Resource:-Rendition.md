@@ -297,10 +297,10 @@ curl —digest -u robot_user:password -X DELETE "https://movida.example.com/api/
 
 ### Valid Attributes 
 
-* **Field color.** The field color is validated when it's specified. The list of allowed values is: 'color', 'colorized', 'black_and_white', 'black_and_white_and_color'.
+* **color.** The field color is validated when it's specified. The list of allowed values is: 'color', 'colorized', 'black_and_white', 'black_and_white_and_color'.
 
-* **Field scan.** The field scan is validated when it's specified. The list of allowed values is: 'interlaced', 'progressive'.
+* **scan.** The field scan is validated when it's specified. The list of allowed values is: 'interlaced', 'progressive'.
 
-* **Field file-name.** The field file-name is validated when it's specified. It should be a valid filename without spaces and other special characters like #, $, [], {}, @...
+* **file-name.** The field file-name is validated when it's specified. It should be a valid filename without spaces and other special characters like #, $, [], {}, @...
 
-* **Field rel='file'.** This field should be a valid [URI](http://es.wikipedia.org/wiki/Uniform_Resource_Identifier)
+* **rel='file'.** This field should be a valid [URI](http://es.wikipedia.org/wiki/Uniform_Resource_Identifier)
