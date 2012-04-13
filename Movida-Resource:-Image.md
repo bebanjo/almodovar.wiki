@@ -117,7 +117,7 @@ Movida will return the full XML of the image just created:
 
 ### Updating images of a title
 
-You can update images issuing a PUT request to the URL of a given image, as the following example illustrates. This example only updates the image’s type, name and URL.
+You can update images issuing a PUT request to the URL of a given image, as the following example illustrates. This example only updates the image’s type, name, URL and dimensions.
 
 ```bash
 $ cat image.xml 
