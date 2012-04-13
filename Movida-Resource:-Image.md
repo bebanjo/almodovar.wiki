@@ -117,13 +117,16 @@ Movida will return the full XML of the image just created:
 
 ### Updating images of a title
 
-You can update images issuing a PUT request to the URL of a given image, as the following example illustrates. This example only updates the image’s type.
+You can update images issuing a PUT request to the URL of a given image, as the following example illustrates. This example only updates the image’s type, name and URL.
 
 ```bash
 $ cat image.xml 
 <image>
+  <width type="integer">1280</width>
+  <height type="integer">720</width>
   <type>Thumbnail</type>
   <link href="http://wadus.com/movie.jpg" rel="file"/>
+  <file-name>movie.jpg</file-name>
 </image>
 ```
 Now we send the XML as the body of a PUT request to the image’s URL
@@ -143,8 +146,8 @@ The PUT request would return the updated XML of the image:
   <aspect-ratio>4/3</aspect-ratio>
   <type>Thumbnail</type>
   <file-name>movie.jpg</file-name>
-  <file-size type="integer">2345569434</file-size>
-  <file-md5>1238791dhskajhfskajsfh</file-md5>
+  <file-size nil="true"></file-size>
+  <file-md5 nil="true"></file-md5>  
   <link href="https://movida.example.com/api/titles/45606/images/1" rel="self"/>
   <link href="http://wadus.com/movie.jpg" rel="file"/>
   <link href="https://movida.example.com/api/titles/45606" rel="content"/>
