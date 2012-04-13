@@ -27,6 +27,7 @@ h3. Movida
 * [[Movida Resource: Rendition]]
 * [[Movida Resource: Subtitle]]
 * [[Movida Resource: Audio Track]]
+* [[Movida Resource: Image]]
 
 h3. Sequence
 
