@@ -23,6 +23,10 @@ h3. Movida
 * [[Movida Resource: Title Group]]
 * [[Movida Resource: Licensor]]
 * [[Movida Resource: Availability Window]]
+* [[Movida Resource: Asset]]
+* [[Movida Resource: Rendition]]
+* [[Movida Resource: Subtitle]]
+* [[Movida Resource: Audio Track]]
 
 h3. Sequence
 
@@ -36,4 +40,3 @@ h3. Sequence
 h3. Metadata
 
 * [[Metadata API]]
-
