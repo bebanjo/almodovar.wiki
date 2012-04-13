@@ -1,8 +1,8 @@
 ### Introduction
 
-The Audio Track resource represents _todo_
+The Audio Track resource represents an audio track within a [[Movida Resource: Rendition]]. For instance, a specific rendition  could have multiple audio tracks (Original Version, Dubbed Version and Original Version in Dolby Digital). It is assumed that Audio tracks are contained within a [[Movida Resource: Rendition]] and are not separate audio files, although this could change in the future.
 
-This is how an Audio Track looks through the API:
+This is how an Audio Track looks like through the API:
 
 ```xml
 <?xml version='1.0' encoding='utf-8' ?>
@@ -19,7 +19,7 @@ This is how an Audio Track looks through the API:
 
 ### GET a list for all audio tracks for a rendition
 
-Audio Track are accessed via a Rendition. Refer to the [Movida Resource: Rendition page](https://github.com/bebanjo/almodovar/wiki/Movida-Resource:-Rendition) to find out how to access a Rendition. Inside a Rendition, one of the related link nodes identified by the rel attribute: Like here: 
+Audio Track are accessed via the Rendition they belong to, as in the example below, through the link identified by the rel="audio_tracks" attribute. Refer to the [[Movida Resource: Rendition]] page to find out how to access a Rendition.  
 
 ```xml
 <?xml version='1.0' encoding='utf-8' ?>
@@ -30,7 +30,7 @@ Audio Track are accessed via a Rendition. Refer to the [Movida Resource: Renditi
 </rendition>
 ```
 
-If we follow that link, we'd fetch the list of all audio tracks for that rendition.
+If we follow that link, we can fetch the list of all audio tracks for that rendition.
 
 ```bash
 $ curl —digest -u roboot_user:password https://movida.example.com/api/renditions/39/audio_tracks
@@ -62,7 +62,7 @@ $ curl —digest -u roboot_user:password https://movida.example.com/api/renditio
 
 ### Get a specific audio track
 
-This a good way to recover information about a specific audio track. 
+This how you recover information about a specific audio track. 
  
 ```bash
 $ curl —digest -u roboot_user:password https://movida.example.com/api/audio_tracks/17
@@ -83,7 +83,7 @@ $ curl —digest -u roboot_user:password https://movida.example.com/api/audio_tr
 
 ### Creating audio tracks for a rendition
 
-For create audio track, you just need to POST a proper XML Audio Track representation (similar to the ones you get when fetching an audio track) to the proper URL. That URL can be found in a link whose rel is audio_tracks. 
+To create an audio track, you just need to POST a proper XML Audio Track representation (similar to the ones you get when fetching an audio track) to the proper URL. As explained above, that URL is in the link node whose 'rel' attribute equals 'audio_tracks'.
 
 For example, this POST would create an audio track (we’ll use curl’s @ option, which reads data to be posted from a file):
 
@@ -120,7 +120,7 @@ Movida will return the full XML of the audio track just created:
 
 ### Updating an audio track
 
-As our [[Introduction and Conventions]] suggests, you can update an audio track using PUT request to each audio track URI:
+As our [[Introduction and Conventions]] page suggests, you can update an audio track issuing a PUT request to a given audio track URI:
 
 ```bash
 cat audio_track_update.xml
@@ -154,7 +154,7 @@ As always Movida will return the full XML of the audio track just updated:
 
 ### Deleting an audio track
 
-Also you can delete an audio track using DELETE request to each audio track URI:
+You can also delete an audio track using DELETE request to each audio track URI:
 
 ```bash
 curl —digest -u robot_user:password -X DELETE "https://movida.example.com/api/audio_tracks/17"
@@ -162,5 +162,5 @@ curl —digest -u robot_user:password -X DELETE "https://movida.example.com/api/
 
 ### Valid Attributes 
 
-The field language is validated and mandatory. List of possible languages as per ISO ISO 639-2/T codes by name. 
+The 'language' attribute is validated and mandatory. List of possible languages as per ISO ISO 639-2/T codes by name. 
 See [http://en.wikipedia.org/wiki/List_of_ISO_639-2_codes](http://en.wikipedia.org/wiki/List_of_ISO_639-2_codes).
