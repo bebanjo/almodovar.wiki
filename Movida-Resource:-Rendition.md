@@ -14,7 +14,7 @@ This is how a Rendition looks through the API:
   <encoding nil="true"/>
   <color>black_and_white</color>
   <scan>interlaced</scan>
-  <bit-rate-minimun nil="true"/>
+  <bit-rate-minimum nil="true"/>
   <bit-rate-maximum nil="true"/>
   <bit-rate-average nil="true"/>
   <bit-rate-variable type="boolean">false</bit-rate-variable>
@@ -60,7 +60,7 @@ $ curl —digest -u roboot_user:password http://movida.example.com/api/assets/46
     <encoding>H264</encoding>
     <color>black_and_white</color>
     <scan>interlaced</scan>
-    <bit-rate-minimun>600</bit-rate-minimun>
+    <bit-rate-minimum>600</bit-rate-minimum>
     <bit-rate-maximum>1200</bit-rate-maximum>
     <bit-rate-average>1000</bit-rate-average>
     <bit-rate-variable type="boolean">false</bit-rate-variable>
@@ -80,7 +80,7 @@ $ curl —digest -u roboot_user:password http://movida.example.com/api/assets/46
     <encoding>H264</encoding>
     <color>black_and_white</color>
     <scan>interlaced</scan>
-    <bit-rate-minimun>600</bit-rate-minimun>
+    <bit-rate-minimum>600</bit-rate-minimum>
     <bit-rate-maximum>1200</bit-rate-maximum>
     <bit-rate-average>1000</bit-rate-average>
     <bit-rate-variable type="boolean">false</bit-rate-variable>
@@ -113,7 +113,7 @@ $ curl —digest -u roboot_user:password https://movida.example.com/api/renditio
   <encoding>H264</encoding>
   <color>black_and_white</color>
   <scan>interlaced</scan>
-  <bit-rate-minimun>600</bit-rate-minimun>
+  <bit-rate-minimum>600</bit-rate-minimum>
   <bit-rate-maximum>1200</bit-rate-maximum>
   <bit-rate-average>1000</bit-rate-average>
   <bit-rate-variable type="boolean">false</bit-rate-variable>
@@ -144,7 +144,7 @@ This would expand the ‘rel=audio_tracks’ link, and then would also expand th
   <encoding nil="true"/>
   <color>black_and_white_and_color</color>
   <scan>interlaced</scan>
-  <bit-rate-minimun>600</bit-rate-minimun>
+  <bit-rate-minimum>600</bit-rate-minimum>
   <bit-rate-maximum>1200</bit-rate-maximum>
   <bit-rate-average>1000</bit-rate-average>
   <bit-rate-variable type="boolean">false</bit-rate-variable>
@@ -201,7 +201,7 @@ cat rendition.xml
   <encoding>H264</encoding>
   <color>black_and_white</color>
   <scan>interlaced</scan>
-  <bit-rate-minimun>600</bit-rate-minimun>
+  <bit-rate-minimum>600</bit-rate-minimum>
   <bit-rate-maximum>1200</bit-rate-maximum>
   <bit-rate-average>1000</bit-rate-average>
   <bit-rate-variable type="boolean">false</bit-rate-variable>
@@ -227,7 +227,7 @@ Movida will return the full XML of the rendition just created:
   <encoding>H264</encoding>
   <color>black_and_white</color>
   <scan>interlaced</scan>
-  <bit-rate-minimun>600</bit-rate-minimun>
+  <bit-rate-minimum>600</bit-rate-minimum>
   <bit-rate-maximum>1200</bit-rate-maximum>
   <bit-rate-average>1000</bit-rate-average>
   <bit-rate-variable type="boolean">false</bit-rate-variable>
@@ -273,7 +273,7 @@ As always Movida will return the full XML of the rendition just updated:
   <encoding>H264</encoding>
   <color>color</color>
   <scan>interlaced</scan>
-  <bit-rate-minimun>600</bit-rate-minimun>
+  <bit-rate-minimum>600</bit-rate-minimum>
   <bit-rate-maximum>1200</bit-rate-maximum>
   <bit-rate-average>1000</bit-rate-average>
   <bit-rate-variable type="boolean">false</bit-rate-variable>
