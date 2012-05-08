@@ -213,7 +213,7 @@ cat rendition.xml
 ```
 
 ```bash
-$ curl —digest -u robot_user:password -H "Content-Type: application/xml" -X POST -d @rendition.xml "http://movida.example.com/api/assets/46/renditions""
+$ curl -digest -u robot_user:password -H "Content-Type: application/xml" -X POST -d @rendition.xml "http://movida.example.com/api/assets/46/renditions""
 ```
 Movida will return the full XML of the rendition just created:
 
