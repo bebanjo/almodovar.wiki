@@ -14,9 +14,9 @@ This is how a Rendition looks through the API:
   <encoding nil="true"/>
   <color>black_and_white</color> <!-- Valid values: color, colorized, black_and_white, black_and_white_and_color -->
   <scan>interlaced</scan> <!-- Valid values: interlaced, progressive -->
-  <bit-rate-minimum>600</bit-rate-minimum>
-  <bit-rate-maximum>1200</bit-rate-maximum>
-  <bit-rate-average>1000</bit-rate-average>
+  <bit-rate-minimum type="integer">600</bit-rate-minimum>
+  <bit-rate-maximum type="integer">1200</bit-rate-maximum>
+  <bit-rate-average type="integer">1000</bit-rate-average>
   <bit-rate-variable type="boolean">true</bit-rate-variable>
   <file-name>wadus.mp4</file-name>
   <file-size type="integer">1073741824</file-size>
@@ -60,9 +60,9 @@ $ curl —digest -u roboot_user:password http://movida.example.com/api/assets/46
     <encoding>H264</encoding>
     <color>black_and_white</color>
     <scan>interlaced</scan>
-    <bit-rate-minimum>600</bit-rate-minimum>
-    <bit-rate-maximum>1200</bit-rate-maximum>
-    <bit-rate-average>1000</bit-rate-average>
+    <bit-rate-minimum type="integer">600</bit-rate-minimum>
+    <bit-rate-maximum type="integer">1200</bit-rate-maximum>
+    <bit-rate-average type="integer">1000</bit-rate-average>
     <bit-rate-variable type="boolean">true</bit-rate-variable>
     <file-name>wadus.mp4</file-name>
     <file-size type="integer">1073741824</file-size>
