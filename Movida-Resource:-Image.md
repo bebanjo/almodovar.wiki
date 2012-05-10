@@ -12,8 +12,8 @@ In Movida land, an image looks like this:
   <id type="integer">1</id>
   <width type="integer">1280</width>
   <height type="integer">720</height>
-  <encoding>jpeg</encoding>
-  <aspect-ratio>4/3</aspect-ratio>
+  <encoding>jpeg</encoding> <!-- Valid values: tif, tiff, gif, jpeg, jpg, png, pdf -->
+  <aspect-ratio>4/3</aspect-ratio> <!-- Valid format: two numbers separated by : or / --> 
   <type>Poster</type>
   <file-name>movie.jpg</file-name>
   <file-size type="integer">2345569434</file-size>
