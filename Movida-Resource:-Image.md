@@ -159,6 +159,6 @@ The following example shows how to destroy a particular image. Only a DELETE HTT
 
 ```bash
 $ curl -u robot_user:password --digest -H "Content-Type: application/xml" -X DELETE "http://movida.example.com/api/titles/45606/images/1"
-````
+```
 
 The DELETE request doesn’t return anything, as that image is now gone.
