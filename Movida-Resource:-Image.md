@@ -93,7 +93,7 @@ $ cat image.xml
 
 ```bash
 $ curl -u robot_user:password --digest -H "Content-Type: application/xml" -X POST -d @image.xml "http://movida.example.com/api/titles/45606/images"
-````
+```
 
 Movida will return the full XML of the image just created:
 
