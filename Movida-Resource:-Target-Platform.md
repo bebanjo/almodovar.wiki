@@ -48,7 +48,7 @@ $ curl --digest -u robot_user:password https://movida.example.com/api/images/1/t
 
 To create a new target platform, you just need to POST a proper XML target platform representation to the target platforms URL of the resource. That URL can be found in a link which 'rel' attribute equals 'target_platforms'. The only attribute is the platform .
 
-For example, this POST would create an image (we’ll use curl’s @ option, which reads data to be posted from a file):
+For example, this POST would create a target platform (we’ll use curl’s @ option, which reads data to be posted from a file):
 
 ```bash
 $ cat target_platform.xml 
@@ -105,4 +105,4 @@ The following example shows how to destroy a particular target platform. Only a 
 $ curl -u robot_user:password --digest -H "Content-Type: application/xml" -X DELETE "https://movida.example.com/api/target_platforms/1"
 ```
 
-The DELETE request doesn’t return anything, as that image is now gone.
+The DELETE request doesn’t return anything, as that target platform is now gone.
