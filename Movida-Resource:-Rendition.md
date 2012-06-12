@@ -25,6 +25,7 @@ This is how a Rendition looks through the API:
   <link rel="file" href="http://example.com/wadus.mp4"/>
   <link rel="audio_tracks" href="http://movida.example.com/api/renditions/73/audio_tracks"/>
   <link rel="subtitles" href="http://movida.example.com/api/renditions/73/subtitles"/>
+  <link rel="target_platforms" href="https://movida.example.com/api/renditions/73/target_platforms"/>
 </rendition>
 ```
 
@@ -71,6 +72,7 @@ $ curl —digest -u roboot_user:password http://movida.example.com/api/assets/46
     <link rel="file" href="http://example.com/wadus.mp4"/>
     <link rel="audio_tracks" href="http://movida.example.com/api/renditions/73/audio_tracks"/>
     <link rel="subtitles" href="http://movida.example.com/api/renditions/73/subtitles"/>
+    <link rel="target_platforms" href="http://movida.example.com/api/renditions/73/target_platforms"/>
   </rendition>
   <rendition>
     <id type="integer">74</id>
@@ -91,6 +93,7 @@ $ curl —digest -u roboot_user:password http://movida.example.com/api/assets/46
     <link rel="file" href="http://example.com/wadus.mp4"/>
     <link rel="audio_tracks" href="http://movida.example.com/api/renditions/74/audio_tracks"/>
     <link rel="subtitles" href="http://movida.example.com/api/renditions/74/subtitles"/>
+    <link rel="target_platforms" href="http://movida.example.com/api/renditions/74/target_platforms"/>
   </rendition>
 </renditions>
 ```
@@ -124,15 +127,16 @@ $ curl —digest -u roboot_user:password https://movida.example.com/api/renditio
   <link rel="file" href="http://example.com/wadus.mp4"/>
   <link rel="audio_tracks" href="http://movida.example.com/api/renditions/73/audio_tracks"/>
   <link rel="subtitles" href="http://movida.example.com/api/renditions/73/subtitles"/>
+  <link rel="target_platforms" href="http://movida.example.com/api/renditions/73/target_platforms"/>
 </rendition>
 ```
 
 Remember you can use the ‘expand me some nodes trick’ if you want to, for instance, find out what is the subtitles and audio_tracks of a particular rendition
 
 ```bash
-$ curl —digest -u roboot_user:password https://movida.example.com/api/renditions/73?expand=audio_tracks,subtitles
+$ curl —digest -u roboot_user:password https://movida.example.com/api/renditions/73?expand=audio_tracks,subtitles,target_platforms
 ```
-This would expand the ‘rel=audio_tracks’ link, and then would also expand the ‘rel=subtitles’ link inside the rendition, yielding something like:
+This would expand the ‘rel=audio_tracks’ link, and then would also expand the ‘rel=subtitles’ link inside the rendition and the target platforms, yielding something like:
 
 ```xml
 <?xml version="1.0" encoding="UTF-8"?>
@@ -180,6 +184,14 @@ This would expand the ‘rel=audio_tracks’ link, and then would also expand th
         <link rel="file" href="http://example.com/subtitle.srt"/>
       </subtitle>
     </subtitles>
+  </link>
+  <link rel="target_platforms" href="http://movida.example.com/api/renditions/77/target_platforms">
+    <target-platforms type="array">
+      <target-platform>
+        <link rel="self" href="http://movida.example.com/api/target_platforms/11"/>
+        <link rel="platform" href="http://movida.example.com/api/platforms/1"/>
+      </target-platform>
+    </target-platforms>
   </link>
 </rendition>
 ```
@@ -238,6 +250,7 @@ Movida will return the full XML of the rendition just created:
   <link rel="file" href="http://example.com/wadus.mp4"/>
   <link rel="audio_tracks" href="http://movida.example.com/api/renditions/73/audio_tracks"/>
   <link rel="subtitles" href="http://movida.example.com/api/renditions/73/subtitles"/>
+  <link rel="target_platforms" href="http://movida.example.com/api/renditions/73/target_platforms"/>
 </rendition>
 ```
 
@@ -284,6 +297,7 @@ As always Movida will return the full XML of the rendition just updated:
   <link rel="file" href="http://example.com/wadus_color.mp4"/>
   <link rel="audio_tracks" href="http://movida.example.com/api/renditions/73/audio_tracks"/>
   <link rel="subtitles" href="http://movida.example.com/api/renditions/73/subtitles"/>
+  <link rel="target_platforms" href="http://movida.example.com/api/renditions/73/target_platforms"/>
 </rendition>
 ```
 
