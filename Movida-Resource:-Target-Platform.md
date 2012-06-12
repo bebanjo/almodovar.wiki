@@ -4,7 +4,7 @@ The Target Platform resource is used to specify the output platforms for which a
 
 For instance, you could have one image associated to a title that is valid for multiple platforms and some other images which are valid for other platforms.
 
-We're going to explain how to manipulate target platforms associated to images. But the same can be applied for other resources.
+We're going to explain how to manipulate target platforms associated to images. But the same can be applied for other resources, like renditions.
 
 In Movida land, a target platform looks like:
 
