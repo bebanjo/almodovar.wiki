@@ -49,7 +49,7 @@ h3. Updating Metadata
 
 When you issue a GET request to a title's Metadata URL (i.e: https://movida.example.com/api/titles/11824/metadata), you get something like:
 
-<metadata type="document">
+bc. <metadata type="document">
  <episode-name>Tuesday 25 May</episode-name>
  <episode-sort-name>Tuesday 25 May</episode-sort-name>
  <episode-number>92</episode-number>
