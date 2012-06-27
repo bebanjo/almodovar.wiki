@@ -63,7 +63,7 @@ bc. $ cat licensor.xml
 
 Now we post it to the api/licensors:
 
-bc. curl --digest -u robot:secret -H "Content-Type: application/xml" -X POST -d @licensor.xml "http://movida.example.com/api/titles/7"
+bc. curl --digest -u robot:secret -H "Content-Type: application/xml" -X POST -d @licensor.xml "http://movida.example.com/api/licensors"
 
 Which will return the XML of the newly created licensor:
 
