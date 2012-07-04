@@ -35,7 +35,7 @@ Subtitles are accessed via the Rendition they belong to, as in the example below
 If we follow that link we can fetch the list of all subtitles for that rendition:
 
 ```bash
-$ curl —digest -u roboot_user:password https://movida.example.com/api/renditions/39/subtitles
+$ curl --digest -u roboot_user:password https://movida.example.com/api/renditions/39/subtitles
 ```
 
 ```xml
@@ -71,7 +71,7 @@ $ curl —digest -u roboot_user:password https://movida.example.com/api/renditio
 This is how we would recover information about a specific subtitle:
  
 ```bash
-$ curl —digest -u roboot_user:password https://movida.example.com/api/subtitles/23
+$ curl --digest -u roboot_user:password https://movida.example.com/api/subtitles/23
 ```
 
 ```xml
@@ -111,7 +111,7 @@ cat subtitle.xml
 ```
 
 ```bash
-$ curl —digest -u robot_user:password -H "Content-Type: application/xml" -X POST -d @subtitle.xml "https://movida.example.com/api/renditions/39/subtitles"
+$ curl --digest -u robot_user:password -H "Content-Type: application/xml" -X POST -d @subtitle.xml "https://movida.example.com/api/renditions/39/subtitles"
 ```
 Movida will return the full XML of the subtitle just created:
 
@@ -147,7 +147,7 @@ cat subtitle_update.xml
 ```
 
 ```bash
-curl —digest -u robot_user:password -H "Content-Type: application/xml" -X PUT -d @subtitle_update.xml "https://movida.example.com/api/subtitles/13"
+curl --digest -u robot_user:password -H "Content-Type: application/xml" -X PUT -d @subtitle_update.xml "https://movida.example.com/api/subtitles/13"
 ```
 As always Movida will return the full XML of the subtitle just updated:
 
@@ -171,7 +171,7 @@ As always Movida will return the full XML of the subtitle just updated:
 Also you can delete a subtitle using DELETE request to each subtitle URI:
 
 ```bash
-curl —digest -u robot_user:password -X DELETE "https://movida.example.com/api/subtitles/13"
+curl --digest -u robot_user:password -X DELETE "https://movida.example.com/api/subtitles/13"
 ```
 
 ### Valid Attributes 
