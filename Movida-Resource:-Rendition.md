@@ -47,7 +47,7 @@ Renditions are accessed via the Asset they belong to, as in the example below, t
 If we follow that link, we can fetch the list of all renditions for that asset.
 
 ```bash
-$ curl —digest -u roboot_user:password http://movida.example.com/api/assets/46/renditions
+$ curl --digest -u roboot_user:password http://movida.example.com/api/assets/46/renditions
 ```
 
 ```xml
@@ -103,7 +103,7 @@ $ curl —digest -u roboot_user:password http://movida.example.com/api/assets/46
 This a good way to recover information about a specific rendition. 
  
 ```bash
-$ curl —digest -u roboot_user:password https://movida.example.com/api/renditions/73
+$ curl --digest -u roboot_user:password https://movida.example.com/api/renditions/73
 ```
 
 ```xml
@@ -134,7 +134,7 @@ $ curl —digest -u roboot_user:password https://movida.example.com/api/renditio
 Remember you can use the ‘expand me some nodes trick’ if you want to, for instance, find out what is the subtitles and audio_tracks of a particular rendition
 
 ```bash
-$ curl —digest -u roboot_user:password https://movida.example.com/api/renditions/73?expand=audio_tracks,subtitles,target_platforms
+$ curl --digest -u roboot_user:password https://movida.example.com/api/renditions/73?expand=audio_tracks,subtitles,target_platforms
 ```
 This would expand the ‘rel=audio_tracks’ link, and then would also expand the ‘rel=subtitles’ link inside the rendition and the target platforms, yielding something like:
 
@@ -225,7 +225,7 @@ cat rendition.xml
 ```
 
 ```bash
-$ curl -digest -u robot_user:password -H "Content-Type: application/xml" -X POST -d @rendition.xml "http://movida.example.com/api/assets/46/renditions""
+$ curl --digest -u robot_user:password -H "Content-Type: application/xml" -X POST -d @rendition.xml "http://movida.example.com/api/assets/46/renditions"
 ```
 Movida will return the full XML of the rendition just created:
 
@@ -273,7 +273,7 @@ cat rendition_update.xml
 ```
 
 ```bash
-curl —digest -u robot_user:password -H "Content-Type: application/xml" -X PUT -d @rendition_update.xml "https://movida.example.com/api/renditions/73"
+curl --digest -u robot_user:password -H "Content-Type: application/xml" -X PUT -d @rendition_update.xml "https://movida.example.com/api/renditions/73"
 ```
 As always Movida will return the full XML of the rendition just updated:
 
@@ -306,7 +306,7 @@ As always Movida will return the full XML of the rendition just updated:
 You can also delete a rendition using DELETE request to each rendition URI:
 
 ```bash
-curl —digest -u robot_user:password -X DELETE "https://movida.example.com/api/renditions/73"
+curl --digest -u robot_user:password -X DELETE "https://movida.example.com/api/renditions/73"
 ```
 
 ### Valid Attributes 
