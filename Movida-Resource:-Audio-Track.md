@@ -33,7 +33,7 @@ Audio Track are accessed via the Rendition they belong to, as in the example bel
 If we follow that link, we can fetch the list of all audio tracks for that rendition.
 
 ```bash
-$ curl —digest -u roboot_user:password https://movida.example.com/api/renditions/39/audio_tracks
+$ curl --digest -u roboot_user:password https://movida.example.com/api/renditions/39/audio_tracks
 ```
 
 ```xml
@@ -65,7 +65,7 @@ $ curl —digest -u roboot_user:password https://movida.example.com/api/renditio
 This how you recover information about a specific audio track. 
  
 ```bash
-$ curl —digest -u roboot_user:password https://movida.example.com/api/audio_tracks/17
+$ curl --digest -u roboot_user:password https://movida.example.com/api/audio_tracks/17
 ```
 
 ```xml
@@ -101,7 +101,7 @@ cat audio_track.xml
 ```
 
 ```bash
-$ curl —digest -u robot_user:password -H "Content-Type: application/xml" -X POST -d @audio_track.xml "https://movida.example.com/api/renditions/39/audio_tracks"
+$ curl --digest -u robot_user:password -H "Content-Type: application/xml" -X POST -d @audio_track.xml "https://movida.example.com/api/renditions/39/audio_tracks"
 ```
 Movida will return the full XML of the audio track just created:
 
@@ -135,7 +135,7 @@ cat audio_track_update.xml
 ```
 
 ```bash
-curl —digest -u robot_user:password -H "Content-Type: application/xml" -X PUT -d @audio_track_update.xml "https://movida.example.com/api/audio_tracks/17"
+curl --digest -u robot_user:password -H "Content-Type: application/xml" -X PUT -d @audio_track_update.xml "https://movida.example.com/api/audio_tracks/17"
 ```
 As always Movida will return the full XML of the audio track just updated:
 
@@ -157,7 +157,7 @@ As always Movida will return the full XML of the audio track just updated:
 You can also delete an audio track using DELETE request to each audio track URI:
 
 ```bash
-curl —digest -u robot_user:password -X DELETE "https://movida.example.com/api/audio_tracks/17"
+curl --digest -u robot_user:password -X DELETE "https://movida.example.com/api/audio_tracks/17"
 ```
 
 ### Valid Attributes 
