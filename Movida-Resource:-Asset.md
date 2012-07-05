@@ -1,0 +1,154 @@
+### Introduction
+
+The Asset resource represents an Editorial Version of a given feature or episode of a series (i.e. with or without violence, with or without ads, etc.), and that Editorial Version can be then held in multiple video renditions (different bit rates, different video formats, etc..)
+
+This is how an Asset looks through the API:
+
+```xml
+<?xml version="1.0" encoding="UTF-8"?>
+<asset>
+  <name>C5157460053A</name>
+  <description nil="true"></description>
+  <link rel="self" href="https://movida.example.com/api/assets/1"/>
+  <link rel="metadata" href="https://movida.example.com/api/assets/1/metadata"/>
+  <link rel="title" href="https://movida.example.com/api/titles/1"/>
+  <link rel="renditions" href="https://movida.example.com/api/assets/1/renditions"/>
+</asset>
+```
+
+### GET a list for all Assets of a Title
+
+Assets can be accessed via the Title they belong to, as in the example below, through the link identified by the `rel="assets"` attribute: 
+
+```xml
+<?xml version="1.0" encoding="UTF-8"?>
+<title>
+  <id type="integer">1</id>
+  <title>E01, Episode 1</title>
+  <name>Episode 1</name>
+  <episode-number type="integer">1</episode-number>
+  <external-id>C5155250234</external-id>
+  <link rel="self" href="https://movida.example.com/api/titles/30530"/>
+  <link rel="schedule" href="https://movida.example.com/api/titles/30530/schedule"/>
+  <link rel="availability_windows" href="https://movida.example.com/api/titles/30530/availability_windows"/>
+  <link rel="series" href="https://movida.example.com/api/title_groups/3571"/>
+  <link rel="licensor" href="https://movida.example.com/api/licensors/69"/>
+  <link rel="images" href="https://movida.example.com/api/titles/30530/images"/>
+  <link rel="assets" href="https://movida.example.com/api/titles/30530/assets"/>
+  <link rel="metadata" href="https://movida.example.com/api/titles/30530/metadata"/>
+</title>
+```
+
+If we follow that link, we can fetch the list of all assets for that title.
+
+```bash
+$ curl --digest -u roboot_user:password https://movida.example.com/api/titles/30530/assets
+```
+
+```xml
+<?xml version="1.0" encoding="UTF-8"?>
+<assets type="array">
+  <asset>
+    <name>C5155250234A</name>
+    <description nil="true"></description>
+    <link rel="self" href="https://movida.example.com/api/assets/29583"/>
+    <link rel="metadata" href="https://movida.example.com/api/assets/29583/metadata"/>
+    <link rel="title" href="https://movida.example.com/api/titles/30530"/>
+    <link rel="renditions" href="https://movida.example.com/api/assets/29583/renditions"/>
+  </asset>
+</assets>
+```
+
+### Get a specific asset
+
+This is a good way to recover information about a specific asset. 
+ 
+```bash
+$ curl --digest -u roboot_user:password https://movida.example.com/api/assets/29583
+```
+
+```xml
+<?xml version="1.0" encoding="UTF-8"?>
+<asset>
+  <name>C5155250234A</name>
+  <description nil="true"></description>
+  <link rel="self" href="https://movida.example.com/api/assets/29583"/>
+  <link rel="metadata" href="https://movida.example.com/api/assets/29583/metadata"/>
+  <link rel="title" href="https://movida.example.com/api/titles/30530"/>
+  <link rel="renditions" href="https://movida.example.com/api/assets/29583/renditions"/>
+</asset>
+```
+
+### Creating a new asset for a title
+
+To create an asset, you just need to POST a proper XML Asset representation (similar to the ones you get when fetching an asset) to the proper URL. As explained above, that URL is in the link node whose 'rel' attribute equals 'assets'. 
+
+For example, this POST would create an asset (we’ll use curl’s @ option, which reads the data that is to be posted to the URL from a file):
+
+```bash
+cat asset.xml
+```
+
+```xml
+<?xml version="1.0" encoding="UTF-8"?>
+<asset>
+  <name>C5151515151</name>
+  <description></description>
+</asset>
+```
+
+```bash
+$ curl --digest -u robot_user:password -H "Content-Type: application/xml" -X POST -d @asset.xml "https://movida.example.com/api/titles/30530/assets"
+```
+Movida will return the full XML of the asset just created:
+
+```xml
+<?xml version="1.0" encoding="UTF-8"?>
+<asset>
+  <name>C5151515151</name>
+  <description nil="true"></description>
+  <link rel="self" href="https://movida.example.com/api/assets/37366"/>
+  <link rel="metadata" href="https://movida.example.com/api/assets/37366/metadata"/>
+  <link rel="title" href="https://movida.example.com/api/titles/30530"/>
+  <link rel="renditions" href="https://movida.example.com/api/assets/37366/renditions"/>
+</asset>
+```
+
+### Updating an asset
+
+As our [[Introduction and Conventions]] page suggests, you can update an asset using a PUT request to each asset URI. You only need to include those attributes of the asset that you wish to update:
+
+```bash
+cat asset_update.xml
+```
+
+```xml
+<asset>
+  <description>This is the new description</description>
+</asset>
+```
+
+```bash
+curl --digest -u robot_user:password -H "Content-Type: application/xml" -X PUT -d @asset_update.xml "https://movida.example.com/api/assets/37366"
+```
+As always Movida will return the full XML of the rendition just updated:
+
+```xml
+<?xml version="1.0" encoding="UTF-8"?>
+<asset>
+  <name>C5151515151</name>
+  <description>This is the new description</description>
+  <link rel="self" href="https://movida.example.com/api/assets/37366"/>
+  <link rel="metadata" href="https://movida.example.com/api/assets/37366/metadata"/>
+  <link rel="title" href="https://movida.example.com/api/titles/30530"/>
+  <link rel="renditions" href="https://movida.example.com/api/assets/37366/renditions"/>
+</asset>
+```
+
+### Deleting an asset
+
+You can also delete an asset using DELETE request to each asset URI:
+
+```bash
+curl --digest -u robot_user:password -X DELETE "https://movida.example.com/api/assets/37366"
+```
