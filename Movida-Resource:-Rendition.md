@@ -12,6 +12,7 @@ This is how a Rendition looks through the API:
   <width type="integer">1280</width>
   <height type="integer">720</height>
   <encoding nil="true"/>
+  <aspect-ratio>16:9</aspect-ratio> <!-- Valid format: two numbers separated by : or / --> 
   <color>black_and_white</color> <!-- Valid values: color, colorized, black_and_white, black_and_white_and_color -->
   <scan>interlaced</scan> <!-- Valid values: interlaced, progressive -->
   <bit-rate-minimum type="integer">600</bit-rate-minimum>
@@ -59,6 +60,7 @@ $ curl --digest -u roboot_user:password http://movida.example.com/api/assets/46/
     <width type="integer">1280</width>
     <height type="integer">720</height>
     <encoding>H264</encoding>
+    <aspect-ratio>16:9</aspect-ratio>
     <color>black_and_white</color>
     <scan>interlaced</scan>
     <bit-rate-minimum type="integer">600</bit-rate-minimum>
@@ -80,6 +82,7 @@ $ curl --digest -u roboot_user:password http://movida.example.com/api/assets/46/
     <width type="integer">1280</width>
     <height type="integer">720</height>
     <encoding>H264</encoding>
+    <aspect-ratio>16:9</aspect-ratio>
     <color>black_and_white</color>
     <scan>interlaced</scan>
     <bit-rate-minimum>600</bit-rate-minimum>
@@ -116,6 +119,7 @@ $ curl --digest -u roboot_user:password https://movida.example.com/api/rendition
   <encoding>H264</encoding>
   <color>black_and_white</color>
   <scan>interlaced</scan>
+  <aspect-ratio>16:9</aspect-ratio>
   <bit-rate-minimum>600</bit-rate-minimum>
   <bit-rate-maximum>1200</bit-rate-maximum>
   <bit-rate-average>1000</bit-rate-average>
@@ -148,6 +152,7 @@ This would expand the ‘rel=audio_tracks’ link, and then would also expand th
   <encoding nil="true"/>
   <color>black_and_white_and_color</color>
   <scan>interlaced</scan>
+  <aspect-ratio>16:9</aspect-ratio>
   <bit-rate-minimum>600</bit-rate-minimum>
   <bit-rate-maximum>1200</bit-rate-maximum>
   <bit-rate-average>1000</bit-rate-average>
@@ -314,6 +319,8 @@ curl --digest -u robot_user:password -X DELETE "https://movida.example.com/api/r
 * **color.** The field color is validated when it's specified. The list of allowed values is: 'color', 'colorized', 'black_and_white', 'black_and_white_and_color'.
 
 * **scan.** The field scan is validated when it's specified. The list of allowed values is: 'interlaced', 'progressive'.
+
+* **aspect-ratio.** The field aspect-ratio is validated when it's specificed. The valid format is two numbers separated by ':' or '/'. Eg. 4:3, 16/9 or 1.85:1 
 
 * **file-name.** The field file-name is validated when it's specified. It should be a valid filename without spaces and other special characters like #, $, [], {}, @...
 
