@@ -13,6 +13,7 @@ bc. <?xml version="1.0" encoding="UTF-8"?>
   <link href="http://movida.example.com/api/titles/1" rel="self"/>
   <link href="http://movida.example.com/api/titles/1/schedule" rel="schedule"/>
   <link href="http://movida.example.com/api/titles/1/availability_windows" rel="availability_windows"/>
+  <link href="http://movida.example.com/api/titles/1/title_groups" rel="title_groups"/>
   <link href="http://movida.example.com/api/licensors/114" rel="licensor"/>
   <link href="http://movida.example.com/api/titles/1/images" rel="images"/>
   <link href="http://movida.example.com/api/titles/1/metadata" rel="metadata"/>
@@ -103,6 +104,7 @@ bc. <?xml version='1.0' encoding='utf-8' ?>
   <link href="http://movida.example.com/api/titles/73/schedule" rel="schedule"/>
   <link href="http://movida.example.com/api/titles/73/availability_windows" rel="availability_windows"/>
   <link href="http://movida.example.com/api/title_groups/41" rel="series"/>
+  <link href="http://movida.example.com/api/titles/73/title_groups" rel="title_groups"/>
   <link href="http://movida.example.com/api/licensors/29" rel="licensor"/>
   <link href="http://movida.example.com/api/titles/73/images" rel="images"/>
   <link href="http://movida.example.com/api/titles/73/metadata" rel="metadata"/>
@@ -146,6 +148,7 @@ bc. <?xml version="1.0" encoding="UTF-8"?>
   </link>
   <link href="http://movida.example.com/api/titles/73/availability_windows" rel="availability_windows"/>
   <link href="http://movida.example.com/api/title_groups/41" rel="series"/>
+  <link href="http://movida.example.com/api/titles/73/title_groups" rel="title_groups"/>
   <link href="http://movida.example.com/api/licensors/29" rel="licensor"/>
   <link href="http://movida.example.com/api/titles/73/images" rel="images"/>
   <link href="http://movida.example.com/api/titles/73/metadata" rel="metadata"/>
@@ -209,6 +212,7 @@ bc. <?xml version="1.0" encoding="UTF-8"?>
   <link href="http://movida.example.com/api/titles/30392/schedule" rel="schedule"/>
   <link href="http://movida.example.com/api/titles/30392/availability_windows" rel="availability_windows"/>
   <link href="http://movida.example.com/api/title_groups/1" rel="series"/>
+  <link href="http://movida.example.com/api/titles/30392/title_groups" rel="title_groups"/>
   <link href="http://movida.example.com/api/licensors/114" rel="licensor"/>
   <link href="http://movida.example.com/api/titles/30392/images" rel="images"/>
   <link href="http://movida.example.com/api/titles/30392/metadata" rel="metadata"/>
@@ -239,6 +243,7 @@ bc. <?xml version="1.0" encoding="UTF-8"?>
   <link href="http://movida.example.com/api/titles/4" rel="self"/>
   <link href="http://movida.example.com/api/titles/4/schedule" rel="schedule"/>
   <link href="http://movida.example.com/api/titles/4/availability_windows" rel="availability_windows"/>
+  <link href="http://movida.example.com/api/titles/4/title_groups" rel="title_groups"/>  
   <link href="http://movida.example.com/api/licensors/4" rel="licensor"/>
   <link href="http://movida.example.com/api/titles/4/images" rel="images"/>
   <link href="http://movida.example.com/api/titles/4/metadata" rel="metadata"/>
