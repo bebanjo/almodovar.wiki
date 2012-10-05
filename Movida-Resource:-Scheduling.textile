@@ -21,6 +21,7 @@ bc. <scheduling>
   <link href="https://movida.example.com/api/title_groups/190" rel="title_group"></link>
   <link href="https://movida.example.com/api/titles/613" rel="title"></link>
   <link href="https://movida.example.com/api/schedulings/23816/assets" rel="assets"></link>
+  <link href="https://movida.example.com/api/schedulings/23816/publications" rel="publications"></link>
 </scheduling>
 
 h3. Accessing Schedulings
