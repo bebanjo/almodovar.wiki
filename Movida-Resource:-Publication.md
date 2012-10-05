@@ -72,3 +72,22 @@ $ curl --digest -u roboot_user:password https://movida.example.com/api/schedulin
   </publication>
 <publications>
 ```
+
+### Publishing a scheduling
+
+To publish a scheduling, what you do is to create a new publication. For that you just need to POST an empty XML Rendition representation to the proper URL. As explained above, that URL is in the link node whose 'rel' attribute equals 'publications' in the scheduling. 
+
+For example, this POST would create a publication (we’ll use curl’s @ option, which reads the data that is to be posted to the URL from a file):
+
+```bash
+cat publication.xml
+```
+```xml
+<publication>
+</publication>
+```
+
+```bash
+$ curl --digest -u robot_user:password -H "Content-Type: application/xml" -X POST -d @publication.xml "http://movida.example.com/api/schedulings/46/publications"
+```
+Please note that Movida **will not** return the XML representing the new publication as publishing is an asynchronous process. Movida will respond with the HTTP status code `202 Accepted` meaning that a publication job has been created and it'll be processed as soon as possible.
