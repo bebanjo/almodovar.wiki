@@ -83,8 +83,7 @@ For example, this POST would create a publication (we’ll use curl’s @ option
 cat publication.xml
 ```
 ```xml
-<publication>
-</publication>
+<publication></publication>
 ```
 
 ```bash
