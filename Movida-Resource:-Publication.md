@@ -82,6 +82,9 @@ For example, this POST would create a publication (we’ll use curl’s @ option
 ```bash
 $ cat publication.xml
 <publication></publication>
+```
+
+```bash
 $ curl --digest -u robot_user:password -H "Content-Type: application/xml" -X POST -d @publication.xml "http://movida.example.com/api/schedulings/46/publications"
 ```
 
