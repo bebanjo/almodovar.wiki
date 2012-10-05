@@ -80,9 +80,7 @@ To publish a scheduling, what you do is to create a new publication. For that yo
 For example, this POST would create a publication (we’ll use curl’s @ option, which reads the data that is to be posted to the URL from a file):
 
 ```bash
-cat publication.xml
-```
-```xml
+$ cat publication.xml
 <publication></publication>
 ```
 
