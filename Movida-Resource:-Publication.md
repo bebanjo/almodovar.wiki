@@ -43,7 +43,7 @@ Publications are accessed via the Scheduling they are related to, as in the exam
 </scheduling>
 ```
 
-If we follow that link, we'll fetch the list of all the publications of that asset.
+If we follow that link, we'll fetch the list of all the publications of that scheduling.
 
 ```bash
 $ curl --digest -u roboot_user:password https://movida.example.com/api/schedulings/23816/publications
