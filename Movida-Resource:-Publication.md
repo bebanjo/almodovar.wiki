@@ -1,4 +1,4 @@
-*** NOT IN PRODUCTION YET ***
+***NOT IN PRODUCTION YET***
 
 ### Introduction
 
