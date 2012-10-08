@@ -75,7 +75,7 @@ $ curl --digest -u roboot_user:password https://movida.example.com/api/schedulin
 
 ### Publishing a scheduling
 
-To publish a scheduling, what you do is to create a new publication. For that you just need to POST an empty XML Rendition representation to the proper URL. As explained above, that URL is in the link node whose 'rel' attribute equals 'publications' in the scheduling. 
+To publish a scheduling, what you do is to create a new publication. For that you just need to POST an empty XML Publication representation to the proper URL. As explained above, that URL is in the link node whose 'rel' attribute equals 'publications' in the scheduling. 
 
 For example, this POST would create a publication (we’ll use curl’s @ option, which reads the data that is to be posted to the URL from a file):
 
