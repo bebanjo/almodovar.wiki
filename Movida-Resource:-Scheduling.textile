@@ -72,11 +72,33 @@ bc. $ curl --digest -u robot_user "https://movida.example.com/api/schedulings/23
   <id type='integer'>23816</id>
   <put-up type='datetime'>2010-04-01T00:00:00Z</put-up>
   <take-down type='datetime'>2010-06-01T21:59:59Z</take-down>
+  <publication-status>valid</publication-status>
   <scheduling-type>archive</scheduling-type>
   <link href="https://movida.example.com/api/schedulings/23816" rel="self"></link>
   <link href="https://movida.example.com/api/title_groups/190" rel="title_group"></link>
   <link href="https://movida.example.com/api/titles/613" rel="title"></link>
   <link href="https://movida.example.com/api/schedulings/23816/assets" rel="assets"></link>
+  <link href="https://movida.example.com/api/schedulings/23816/publications" rel="publications"></link>
+</scheduling>
+
+h3. Scheduling publications
+
+_*To be released*_
+
+In case your company is publishing titles to certain platforms using Bebanjo's Metadata SDK (not to confuse with Metadata product), your schedulings will carry information regarding:
+* The publication status, which values can be:
+** valid; in case the scheduling is ready to be published
+** invalid; in case the scheduling is not ready to be published in the platform, due to validation errors in its metadata
+** calculating; in the odd case that the publication status of the scheduling is being calculated.
+* A link to its publications. Please refer to [[Movida-Resource:-Publication]] for details
+
+bc. <scheduling>
+  <id type='integer'>23816</id>
+  <put-up type='datetime'>2010-04-01T00:00:00Z</put-up>
+  <take-down type='datetime'>2010-06-01T21:59:59Z</take-down>
+  ...
+  <publication-status>valid</publication-status>
+  ...
   <link href="https://movida.example.com/api/schedulings/23816/publications" rel="publications"></link>
 </scheduling>
 
