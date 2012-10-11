@@ -101,7 +101,7 @@ bc. <scheduling>
   <link href="https://movida.example.com/api/schedulings/23816/publications" rel="publications"></link>
 </scheduling>
 
-[*] Please note that when the metadata of the scheduling that has been published is changed, the status will be one of ‘valid’ or ‘invalid’. This is to indicate that there are changes that hasn't been published. If you need to know if a given scheduling has ever been published, you should check the publications link
+[*] Please note that when the metadata of a published scheduling changes, the publication status will be one of ‘valid’ or ‘invalid’. This is to indicate that there are changes that hasn't been published. If you need to know if a given scheduling has ever been published, you should check the publications link
 
 h3. Link to external metadata
 
