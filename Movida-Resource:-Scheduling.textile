@@ -86,7 +86,7 @@ h3. Scheduling publications
 In case your company is publishing titles to certain platforms using Bebanjo's Metadata SDK (not to confuse with Metadata product), your schedulings will carry information regarding:
 * The publication status, which values can be:
 ** **valid**; in case the scheduling is ready to be published
-** **invalid**; in case the scheduling is not ready to be published in the platform, due to validation errors in its metadata. Trying to publish an invalid scheduling will cause an error as described in [[Movida-Resource:-Publication]]
+** **invalid**; in case the scheduling is not ready to be published in the platform, due to validation errors in its metadata. Trying to publish a scheduling in this status will cause an error as described in [[Movida-Resource:-Publication]]
 ** **published**; in the case the scheduling has been successfully published and no changes are pending to be republished [*]
 ** **calculating**; in the odd case that the publication status of the scheduling is being calculated. Publishing is an asynchronous process and this is a transient status.
 * A link to its publications. Please refer to [[Movida-Resource:-Publication]] for details
