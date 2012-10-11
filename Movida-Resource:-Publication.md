@@ -1,5 +1,3 @@
-***NOT IN PRODUCTION YET***
-
 ### Introduction
 
 A Publication is the resource that represents the fact that a Scheduling's metadata has been (or wants to be) published in its platform.
