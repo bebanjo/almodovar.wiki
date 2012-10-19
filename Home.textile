@@ -29,6 +29,7 @@ h3. Movida
 * [[Movida Resource: Audio Track]]
 * [[Movida Resource: Image]]
 * [[Movida Resource: Target Platform]]
+* [[Movida Resource: Publication]]
 
 h3. Sequence
 
