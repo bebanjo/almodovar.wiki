@@ -2,7 +2,7 @@
 
 If your company is using BeBanjo's Sequence product you can take profit of workflows. A Workflow is part of a Scheduling, and links a [Job resource](/bebanjo/almodovar/wiki/Sequence-Resource:-Job) from Sequence, with a Scheduling in Movida.
 
-In Movida land, a workflow looks like this:
+In Movida land, a Workflow looks like this:
 
 ```xml
 <?xml version='1.0' encoding='utf-8' ?>
@@ -12,9 +12,9 @@ In Movida land, a workflow looks like this:
 </workflow>
 ```
 
-### Creating a new workflow
+### Creating a new Workflow
 
-To create a Workflow for a Scheduling you just need to POST an empty XML Workflow representation to the proper URL. As explained above, that URL is in the link node whose 'rel' attribute equals 'workflow' in the scheduling. 
+To create a new Workflow for a Scheduling you just need to POST an empty XML Workflow representation to the proper URL. As explained above, that URL is in the link node whose 'rel' attribute equals 'workflow' in the scheduling. 
 
 For example, this POST would create a workflow (we’ll use curl’s @ option, which reads the data that is to be posted to the URL from a file):
 
