@@ -19,6 +19,7 @@ h3. Movida
 * [[Movida Resource: Platform]]
 * [[Movida Resource: Schedule]]
 * [[Movida Resource: Scheduling]]
+* [[Movida Resource: Workflow]]
 * [[Movida Resource: Title]]
 * [[Movida Resource: Title Group]]
 * [[Movida Resource: Licensor]]
