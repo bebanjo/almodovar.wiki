@@ -34,9 +34,9 @@ You should be prompted for a password. Enter it, and if you authenticated correc
 
 h2. Conventions
 
-Currently the only format supported by BeBanjo's APIs is XML. Any request will get XML as a response, however it is considered a good practice to specify an @Accept: application/xml@ header in any request.
+BeBanjo's APIs currently return XML and setting an @Accept: application/xml@ header in any request made to the APIs is *required*.
 
-All XML elements returned will carry its type, except strings. So if there is no type, it means it is either a string or a single node with children.
+All XML elements returned will carry its type as an attribute, except strings. So if there is no "type" attribute on a node, then it is either a string or a single node with children.
 
 Available types are: array, integer, datetime and document
 
