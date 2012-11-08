@@ -1,5 +1,3 @@
-[[_TOC_]]
-
 1. [[Home]]
 2. [[Introduction and conventions]]
 3. [[REST Resources and Links]]
