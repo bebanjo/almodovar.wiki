@@ -115,21 +115,23 @@ The event feed is limited to show no more than 50 events in timestamp ascending 
 
 _Integer: it can be used with any other parameter_
 
-This parameter can be used to fetch the events which are newer than a another one. The value of the parameter will the the `id` of the event taken as a reference.
+This parameter can be used to fetch the events which are newer than another one. The value of this parameter shall be the `id` of the event taken as a reference.
 
 For example: `/api/events?newer_than=234` will return the events more recent than the event with `id` 234.
 
-Typically, clients will store locally the id of the last id they have processed so that in the next processing only the events newer than the last one processed will be fetched. 
+Typically, clients will store locally the id of the last id they have processed so that in the next processing only the events newer than the last processed one will be fetched. 
 
-Also, given that the event feed is limited to 50 entries, the `newer_than` parameter will be used to navigate the feed until reaching the last page.
+Also, given that the event feed is limited to 50 entries, the `newer_than` parameter shall be used to navigate the feed until reaching the last page.
 
 ### Event type filter (event_type)
 
 _Comma-separated string: it can be used with any other parameter_
 
-This parameter will allow clients to filter the entries of the feed to contain only certain event types. This can be a list of event types separated by commas.
+This parameter will allow clients to filter the feed to include only entries for certain event types. The value of this parameter shall be a list of event types separated by commas.
 
 For example: `/api/events?event_type=job_created,task_updated` will return only events of which `event_type` is `job_created` or `task_updated`.
+
+Clients are encouraged to use the `event_type` filter to fetch only those event types which are relevant to them, avoiding unnecessary processing.
 
 
 
