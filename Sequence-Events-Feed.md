@@ -42,7 +42,7 @@ This is an example of the XML representation of the event feed:
 
 *Integer: Read only*
 
-The identifier of the event. Events are presented ordered by `id` and can be filtered with the `newer_than` parameter (see below). You may want to store the `id` of the last processed event so that they don't process twice the same event.
+The identifier of the event. Events are presented ordered by `id` and they can be filtered with the `newer_than` parameter (see below). You may want to store the `id` of the last processed event so that they don't process twice the same event.
 
 ### Event Type (event-type)
 
