@@ -2,9 +2,9 @@
 
 In order to track changes in resources, a client of the Sequence API can use the events feed. 
 
-Each event in the feed represents a change on a specified resource at specified time. 
+Each event in the feed represents something relevant that happened on a specified resource at specified time. 
 
-Currently, there are three types of events per resource: 
+Currently, entries in the feed are generated for three types of events per resource:
 
 * The creation of the resource.
 * The modification of any attribute or link of the resource.
@@ -64,7 +64,7 @@ Currently, there are three possible operations:
 
 *Comma-separated string: Read only*
 
-The list of attributes and links that changed. This attribute is only present if the `event-type` is an `_update`.
+The list of attributes and links that changed. This attribute is only present if the `event-type` is an `_update`. This list refers to the names of the changed attributes and to the "rels" of the links that have changed. To know what are the new values for those attributes or links, you'll have to follow the `subject` link.
 
 ### Timestamp (timestamp)
 
@@ -77,7 +77,6 @@ The date and time when the event occurred.
 ### Subject (subject)
 
 The resource that was created, updated or deleted.
-
 
 
 
