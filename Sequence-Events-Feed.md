@@ -89,7 +89,8 @@ $ curl --digest -u api_user http://sequence/api
 ```xml
 <?xml version='1.0' encoding='utf-8' ?>
 <sequence>
-  <link href="http://sequence.local/api/work_areas" rel="work_areas"></link>
+  <!-- ... -->
+  <link href="http://sequence.local/api/events" rel="events"/>
 </sequence>
 ```
 
