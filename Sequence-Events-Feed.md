@@ -60,7 +60,7 @@ Currently, there are three possible operations:
 * **updated**. For the modification of any attribute or link of the resource.
 * **deleted**. For the deletion of the resource.
 
-### Changes (event-type)
+### Changes (changes)
 
 *Comma-separated string: Read only*
 
@@ -78,7 +78,7 @@ The date and time when the event occurred.
 
 The resource that was created, updated or deleted.
 
-## GETting the event feed
+## Getting the event feed
 
 The event feed is linked from the root of the Sequence API:
 
@@ -133,6 +133,20 @@ For example: `/api/events?event_type=job_created,task_updated` will return only 
 
 Clients are encouraged to use the `event_type` filter to fetch only those event types which are relevant to them, avoiding unnecessary processing.
 
+## Supported event types
 
+Currently the supported event types are:
 
+* job_created
+
+Coming soon:
+
+* job_updated
+* job_deleted
+* asset_created
+* asset_updated
+* asset_deleted
+* task_created
+* task_updated
+* task_deleted
 
