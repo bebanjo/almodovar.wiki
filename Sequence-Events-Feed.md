@@ -117,7 +117,7 @@ _Integer: it can be used with any other parameter_
 
 This parameter filter the feed to include only events that are newer than another one. The value of this parameter will be the `id` of the event taken as a reference.
 
-For example: `/api/events?newer_than=234` will return events more recent than the event with `id` = 234.
+For example: `/api/events?newer_than=234` will return events more recent than the event 234.
 
 Typically, you may want to store locally the id of the last event you have processed so that in the next processing you only request the events newer than the last one you processed.
 
