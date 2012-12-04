@@ -80,7 +80,7 @@ The resource that was created, updated or deleted.
 
 ## Getting the event feed
 
-The event feed is linked from the root of the Sequence API:
+_[Coming soon]_ The event feed is linked from the root of the Sequence API:
 
 ```bash
 $ curl --digest -u api_user http://sequence/api
@@ -149,4 +149,3 @@ Coming soon:
 * task_created
 * task_updated
 * task_deleted
-
