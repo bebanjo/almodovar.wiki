@@ -2,7 +2,13 @@
 
 In order to track changes in resources, a client of the Sequence API can use the events feed. 
 
-Each event in the feed represents a change on a specified resource (subject) at specified time (timestamp). There are four types of possible events (event-type) per resource: the creation of the resource ({resource}_created), the modification of any attribute or link of the resource ({resource}_updated) and the deletion of the resource ({resource}_deleted).
+Each event in the feed represents a change on a specified resource (subject) at specified time (timestamp). 
+
+There are three types of possible events (event-type) per resource: 
+
+* The creation of the resource ({resource}_created)
+* The modification of any attribute or link of the resource ({resource}_updated) 
+* The deletion of the resource ({resource}_deleted).
 
 This is an example of the XML representation of the event feed:
 
