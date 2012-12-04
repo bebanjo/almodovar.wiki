@@ -51,7 +51,7 @@ The identifier of the event. Events are presented sorted by `id` and can be filt
 The type of the event. The list of supported events is specified below. The format of the `event-type` is as follows:
 
 ```
-{resource_type}_{operation}
+{{resource_type}}_{{operation}}
 ```
 
 Currently, there are three possible operations:
@@ -65,6 +65,18 @@ Currently, there are three possible operations:
 *Comma-separated string: Read only*
 
 The list of attributes and links that changed. This attribute is only present if the `event-type` is an `_update`.
+
+### Timestamp (timestamp)
+
+*Datetime: Read only*
+
+The date and time when the event occurred.
+
+## Available links:
+
+### Subject (subject)
+
+The resource that was created, updated or deleted.
 
 
 
