@@ -60,6 +60,12 @@ Currently, there are three possible operations:
 * **updated**. For the modification of any attribute or link of the resource.
 * **deleted**. For the deletion of the resource.
 
+### Changes (event-type)
+
+*Comma-separated string: Read only*
+
+The list of attributes and links that changed. This attribute is only present if the `event-type` is an `_update`.
+
 
 
 
