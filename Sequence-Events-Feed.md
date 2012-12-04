@@ -1,6 +1,6 @@
 ## Introduction
 
-In order to track changes in any resource ([[Job|Sequence Resource: Job]], [[Asset|Sequence Resource: Asset]], [[Task|Sequence Resource: Task]]…) you can use the Sequence events feed. 
+In order to track changes in any resource ([[jobs|Sequence Resource: Job]], [[assets|Sequence Resource: Asset]], [[tasks|Sequence Resource: Task]]…) you can use the Sequence events feed. 
 
 Each event in the feed represents something relevant that happened on a specified resource at specified time. 
 
