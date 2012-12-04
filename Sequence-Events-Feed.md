@@ -78,7 +78,31 @@ The date and time when the event occurred.
 
 The resource that was created, updated or deleted.
 
+## GETting the event feed
 
+The event feed is linked from the root of the Sequence API:
 
+```bash
+$ curl --digest -u api_user http://sequence/api
+```
 
+```xml
+<?xml version='1.0' encoding='utf-8' ?>
+<sequence>
+  <link href="http://sequence.local/api/work_areas" rel="work_areas"></link>
+</sequence>
+```
+
+Following the `events` link you'll get the event feed:
+
+```bash
+$ curl --digest -u api_user http://sequence/api/events
+```
+
+```xml
+<?xml version='1.0' encoding='utf-8' ?>
+<events type="array">
+  <!-- ... -->
+</events>
+```
 
