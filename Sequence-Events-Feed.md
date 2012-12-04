@@ -4,7 +4,7 @@ In order to track changes in resources, a client of the Sequence API can use the
 
 Each event in the feed represents a change on a specified resource at specified time. 
 
-Currently, there are three types of possible events per resource: 
+Currently, there are three types of events per resource: 
 
 * The creation of the resource.
 * The modification of any attribute or link of the resource.
