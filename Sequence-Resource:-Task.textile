@@ -29,6 +29,20 @@ This is the status of a specific task. It can be in one of these 2 states:
 * *pending*: This is the initial state of a task, when it has not been completed yet.
 * *completed*: When a task has been deemed complete
 
+h3. Requires duration (requires-duration)
+
+_Boolean: Read-only_ 
+
+This _inmutable_ flag indicates wether a certain task requires a duration. Being <tt>true</tt> a <tt>duration</tt> attribute will be present in the task information. Otherwise the <tt>duration</tt> attribute will be ommited.
+
+If not provided on creation, <tt>requires-duration<tt> will default to <tt>false</tt>, and the task will not require duration.
+
+h4. Duration (duration)
+
+_String: Read-write_
+
+For tasks that require duration (<tt>requires-duration</tt> is <tt>true</tt>), represents the time the task took to complete. Values for this field should be provided in the format <tt>hh:mm:ss</tt>, otherwise a validation error will be raised. Duration is nil by default, and a task that requires duration will not be able to be completed until this attribute is properly updated.
+
 h2. Resources of a Task
 
 A Task belongs to a [[Sequence Resource: Job]]. It has no child resources.
@@ -43,6 +57,8 @@ The attributes that can be used to create a Task are:
 
 * name (required)
 * status (optional)
+* require-duration (optional, defaults to false)
+* duration (optional, only valid if require-duration is true)
 
 Here is an example using curl:
 
@@ -59,6 +75,25 @@ If successfully created, the response will be the complete XML of the new job wi
 bc. <task>
   <name>Encoding</name>
   <status>pending</status>
+  <requires-duration type='boolean'>false</requires-duration>
+  <link href="https://sequence.example/api/work_areas/10/jobs/27188/tasks/123941" rel="self"></link>
+  <link href="https://sequence.example/api/work_areas/10/jobs/27188" rel="job"></link>
+</task>
+
+If duration would be required, the post data would look like:
+
+bc. <task>
+  <name>Encoding</name>
+  <require-duration>true</require-duration>
+</task>
+
+And if successfully created, the body of the response will differ from the above, being in this case: 
+
+bc. <task>
+  <name>Encoding</name>
+  <status>pending</status>
+  <requires-duration type='boolean'>true</requires-duration>
+  <duration/>
   <link href="https://sequence.example/api/work_areas/10/jobs/27188/tasks/123941" rel="self"></link>
   <link href="https://sequence.example/api/work_areas/10/jobs/27188" rel="job"></link>
 </task>
@@ -81,6 +116,8 @@ If the request is successful, it should return the updated task XML and a status
 
 bc. bc. <task>
   <name>Encoding</name>
+  <requires-duration type='boolean'>true</requires-duration>
+  <duration>12:15:00</duration>
   <status>completed</status>
   <link href="https://sequence.example/api/work_areas/10/jobs/27188/tasks/123941" rel="self"></link>
   <link href="https://sequence.example/api/work_areas/10/jobs/27188" rel="job"></link>
