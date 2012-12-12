@@ -31,17 +31,17 @@ This is the status of a specific task. It can be in one of these 2 states:
 
 h3. Requires duration (requires-duration)
 
-_Boolean: Read-only_ 
+_Boolean: Read/Write on creation, Read Only later_
 
-This _inmutable_ flag indicates wether a certain task requires a duration. Being <tt>true</tt> a <tt>duration</tt> attribute will be present in the task information. Otherwise the <tt>duration</tt> attribute will be ommited.
+This _inmutable_ flag indicates whether a certain task requires a duration. Being <tt>true</tt> a <tt>duration</tt> attribute will be present in the task information. Otherwise the <tt>duration</tt> attribute will be ommited.
 
 If not provided on creation, <tt>requires-duration<tt> will default to <tt>false</tt>, and the task will not require duration.
 
 h4. Duration (duration)
 
-_String: Read-write_
+_String: Read/Write_
 
-For tasks that require duration (<tt>requires-duration</tt> is <tt>true</tt>), represents the time the task took to complete. Values for this field should be provided in the format <tt>hh:mm:ss</tt>, otherwise a validation error will be raised. Duration is nil by default, and a task that requires duration will not be able to be completed until this attribute is properly updated.
+For tasks that require duration (<tt>requires-duration</tt> is <tt>true</tt>), represents the time the task took to complete. Values for this field should be provided in the format <tt>hh:mm:ss</tt>, otherwise a validation error will be raised. Duration is blank by default, and a task that requires duration will not be able to be completed until this attribute is properly updated.
 
 h2. Resources of a Task
 
