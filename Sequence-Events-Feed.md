@@ -66,6 +66,8 @@ Currently, there are three possible operations:
 
 The list of attributes and links that changed. This attribute is only present if the `event-type` is `*_update`. This list refers to the names of the attributes and to the "rels" of the links of the resource that have changed. To know what are the new values for those attributes or links, you'll have to follow the `subject` link.
 
+The attribute `status` from a job is an exception to this and, by the moment, is not tracked in the list of changed attributes listed for the events `job_updated`.
+
 ### Timestamp (timestamp)
 
 *Datetime: Read only*
@@ -80,7 +82,7 @@ The resource that was created, updated or deleted.
 
 ## Getting the event feed
 
-_[Coming soon]_ The event feed is linked from the root of the Sequence API:
+The event feed is linked from the root of the Sequence API:
 
 ```bash
 $ curl --digest -u api_user http://sequence/api
@@ -138,9 +140,6 @@ You are encouraged to use the `event_type` filter to fetch only those event type
 Currently the supported event types are:
 
 * job_created
-
-Coming soon:
-
 * job_updated
 * job_deleted
 * asset_created
