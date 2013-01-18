@@ -80,7 +80,7 @@ This is a summary of the statuses of the Assets of a given Job. As it is derived
 * **partly_received**: When at least one Asset has been marked as received and there is at least one asset still to be received for that given Job.
 * **received**: When all Assets of the Job have been marked as received.
 
-h3. Tasks Status (tasks-status)
+### Tasks Status (tasks-status)
 
 *Read Only String*
 
