@@ -8,7 +8,8 @@ bc. <?xml version='1.0' encoding='utf-8' ?>
 <task>
   <name>Encoding</name>
   <status>pending</status>
-  <requires-duration type="boolean">false</requires-duration>
+  <requires-duration type='boolean'>true</requires-duration>
+  <duration>12:15:00</duration>
   <link href="http://sequence.example/api/work_areas/10/jobs/12875/tasks/55999" rel="self"></link>
   <link href="http://sequence.example/api/work_areas/10/jobs/12875" rel="job"></link>
 </task>
