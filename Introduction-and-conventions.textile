@@ -6,7 +6,7 @@ The Movida, Metadata and Sequence APIs are based on REST principles. For a quick
 
 Basically, our APIs follow these principles: 
 
-* Comunication is done over HTTPS
+* Communication is done over HTTPS
 * Each resource has its own URL, which you use to interact with it
 * Interaction is done using the basic HTTP verbs:
 ** GET for fetching resources
