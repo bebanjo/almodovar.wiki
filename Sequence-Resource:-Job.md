@@ -162,7 +162,7 @@ If successfully created, the response will be the complete XML of the new job wi
 </job>
 ```
 
-h2. Updating a Job
+## Updating a Job
 
 To update a Job, it is necessary to issue a PUT request to the URL of a given Job. The body of the request should contain the XML of the Job with the changed attributes. Note that not all attributes must be included - it would be enough to include the attributes that we wish to update.
 
@@ -201,7 +201,7 @@ If the request is successful, it should return the updated Job XML and a status 
 </job>
 ```
 
-h2. Deleting a Job
+## Deleting a Job
 
 In order to Delete a Job, it is only necessary to issue a DELETE request to the Job URL, like so:
 
