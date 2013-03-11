@@ -6,7 +6,7 @@ The Movida, Metadata and Sequence APIs are based on REST principles. For a quick
 
 Basically, our APIs follow these principles: 
 
-* Comunication is done over HTTPS
+* Communication is done over HTTPS
 * Each resource has its own URL, which you use to interact with it
 * Interaction is done using the basic HTTP verbs:
 ** GET for fetching resources
@@ -34,9 +34,9 @@ You should be prompted for a password. Enter it, and if you authenticated correc
 
 h2. Conventions
 
-Currently the only format supported by BeBanjo's APIs is XML. Any request will get XML as a response, however it is considered a good practice to specify an @Accept: application/xml@ header in any request.
+BeBanjo's APIs currently return XML and setting an @Accept: application/xml@ header in any request made to the APIs is *required*.
 
-All XML elements returned will carry its type, except strings. So if there is no type, it means it is either a string or a single node with children.
+All XML elements returned will carry its type as an attribute, except strings. So if there is no "type" attribute on a node, then it is either a string or a single node with children.
 
 Available types are: array, integer, datetime and document
 
@@ -63,7 +63,7 @@ h3. Operations
 
 Each resource has its own URL, which you use to interact with it. There are 4 operations that you can use for a given URL: GET, POST, PUT and DELETE which semantics are, unsurprisingly, fetching, creating, updating or deleting the given resource. Keep in mind that some operations might not be available for some resources. Refer to the specific application API documentation in order to know which are the available operations.
 
-For PUT and POST operations the resquest must include in its body a XML representation of the resource that follows the same conventions as described above (i.e. the same XML that you fetch with a GET should work with a PUT). It's also required for these operations the inclusion of a @Content-Type: application/xml@ header. Here it is an example of a POST curl request:
+For PUT and POST operations the request must include in its body a XML representation of the resource that follows the same conventions as described above (i.e. the same XML that you fetch with a GET should work with a PUT). It's also required for these operations the inclusion of a @Content-Type: application/xml@ header. Here it is an example of a POST curl request:
 
 bc. $ cat title.xml 
 <title>
