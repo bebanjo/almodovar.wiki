@@ -105,6 +105,8 @@ If you're using BeBanjo's Movida or Metadata, your jobs in Sequence will link to
 * The corresponding Title in Movida (see [[Movida Resource: Title]])
 * The corresponding representation in BeBanjo's Metadata product (see [[Metadata API]])
 
+> Please note that there can be a small delay before the Job resource is updated with its corresponding Title link after the Job is created via the Send to Sequence process in Movida.
+
 ## Creating a Job
 
 In order to create a Job, it is necessary to POST a Job XML to the Jobs URL of a given "Work Area". Let's say we want to create a JOB in a Work Area with id 10, we would post to a URL like the following:
