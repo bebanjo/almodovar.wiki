@@ -105,7 +105,7 @@ If you're using BeBanjo's Movida or Metadata, your jobs in Sequence will link to
 * The corresponding Title in Movida (see [[Movida Resource: Title]])
 * The corresponding representation in BeBanjo's Metadata product (see [[Metadata API]])
 
-> Please note that there can be a small delay before the Job resource is updated with its corresponding Title link after the Job is created via the Send to Sequence process in Movida.
+> Please note that there can be a small delay before the Job resource is updated with its corresponding Title link after the Job is created via the Send to Sequence process in Movida; the Title link is also available in the linked Scheduling resource.
 
 ## Creating a Job
 
