@@ -13,7 +13,7 @@ Basically, our APIs follow these principles:
 ** POST for creating resources
 ** PUT for updating resources
 ** DELETE for deleting resources
-* The format used is XML, following some conventions (more on these later)
+* The format used is XML, following some conventions (more on these later). For POST and PUT requests, make sure that the XML is valid and the contents of each node are "properly escaped":http://en.wikipedia.org/wiki/List_of_XML_and_HTML_character_entity_references#Predefined_entities_in_XML
 * Each resource is linked with related resources using the @<link>@ tag and its URLs
 
 h2. Authentication
