@@ -85,7 +85,7 @@ The resource that was created, updated or deleted.
 The event feed is linked from the root of the Sequence API:
 
 ```bash
-$ curl --digest -u api_user http://sequence/api
+$ curl --digest -u "api_user:password" http://sequence/api
 ```
 
 ```xml
