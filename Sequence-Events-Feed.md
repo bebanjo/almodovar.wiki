@@ -99,7 +99,7 @@ $ curl --digest -u "api_user:password" http://sequence/api
 Following the `events` link you'll get the event feed:
 
 ```bash
-$ curl --digest -u api_user http://sequence/api/events
+$ curl --digest -u "api_user:password" http://sequence/api/events
 ```
 
 ```xml
