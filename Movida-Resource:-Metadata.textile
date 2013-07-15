@@ -31,7 +31,8 @@ One very important thing to note is that each account in Movida may have a diffe
 
 An example of a Metadata information could look like the following:
 
-bc. <?xml version='1.0' encoding='utf-8' ?>
+```xml
+<?xml version='1.0' encoding='utf-8' ?>
 <metadata type='document'>
   <episode-name>Episode 6</episode-name>
   <episode-number>6</episode-number>
@@ -44,12 +45,14 @@ bc. <?xml version='1.0' encoding='utf-8' ?>
   <source>File</source>
   <rating readonly="true">PG</rating>
 </metadata>
+```
 
 h3. Updating Metadata
 
 When you issue a GET request to a title's Metadata URL (e.g. https://movida.example.com/api/titles/11824/metadata), you get something like:
 
-bc. <metadata type="document">
+```xml
+<metadata type="document">
  <episode-name>Tuesday 25 May</episode-name>
  <episode-sort-name>Tuesday 25 May</episode-sort-name>
  <episode-number>92</episode-number>
@@ -59,12 +62,9 @@ bc. <metadata type="document">
  <episode-short-description>Daily chat show with Jenna James.</episode-short-description>
  <episode-detail>Daily chat show with Jenna James.</episode-detail>
 </metadata>
+```
 
 All you have to do to update the Metadata is to send a similar XML to the same URL via a PUT request. You can send the whole document or part of it. Let's say that you wanted to change the "episode number" only, then you would issue a PUT request to the same URL with an XML like the following as the body:
-
-bc. <metadata type="document">
- <episode-number>99</episode-number>
-</metadata>
 
 ```xml
 <metadata type="document">
