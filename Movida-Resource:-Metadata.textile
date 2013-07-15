@@ -47,7 +47,7 @@ bc. <?xml version='1.0' encoding='utf-8' ?>
 
 h3. Updating Metadata
 
-When you issue a GET request to a title's Metadata URL (i.e: https://movida.example.com/api/titles/11824/metadata), you get something like:
+When you issue a GET request to a title's Metadata URL (e.g. https://movida.example.com/api/titles/11824/metadata), you get something like:
 
 bc. <metadata type="document">
  <episode-name>Tuesday 25 May</episode-name>
