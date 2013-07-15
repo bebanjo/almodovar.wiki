@@ -82,7 +82,7 @@ $ curl --digest -u robot_user:password https://movida.example.com/api/titles/456
 
 ### Creating images for a title
 
-To create images, you just need to POST a proper XML image representation (similar to the ones you get when fetching an image) to the images URL of a title. That URL can be found in a link which 'rel' attribute equals 'images'. The only mandatory attributes are the encoding and the aspect-ratio, the rest are optional.
+To create images, you just need to POST a proper XML image representation (similar to the ones you get when fetching an image) to the images URL of a title. That URL can be found in a link which 'rel' attribute equals 'images'. The only mandatory attribute is the encoding the rest are optional.
 
 For example, this POST would create an image (we’ll use curl’s @ option, which reads data to be posted from a file):
 
@@ -90,7 +90,6 @@ For example, this POST would create an image (we’ll use curl’s @ option, whi
 $ cat image.xml 
 <image>
   <encoding>jpeg</encoding>
-  <aspect-ratio>4/3</aspect-ratio>
 </image>
 ```
 
@@ -107,7 +106,7 @@ Movida will return the full XML of the image just created:
   <width nil="true"></width>
   <height nil="true"></height>
   <encoding>jpeg</encoding>
-  <aspect-ratio>4/3</aspect-ratio>   
+  <aspect-ratio nil="true"></aspect-ratio>   
   <type nil="true"></type>
   <file-name nil="true"></file-name>
   <file-size nil="true"></file-size>
