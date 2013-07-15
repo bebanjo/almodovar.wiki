@@ -8,7 +8,8 @@ When accessing a Title or Series through the API, one of the related link nodes 
 
 bc. curl --digest -u metadata_testing "https://movida.example.com/api/titles/19430"
 
-bc. <?xml version='1.0' encoding='utf-8' ?>
+```xml
+<?xml version='1.0' encoding='utf-8' ?>
 <title>
   <id type='integer'>19430</id>
   <title>E01, Les Exilés</title>
@@ -20,6 +21,7 @@ bc. <?xml version='1.0' encoding='utf-8' ?>
   <link href="https://movida.example.com/api/licensors/214" rel="licensor"></link>
   <link href="https://movida.example.com/api/titles/19430/metadata" rel="metadata" />
 </title>
+```
 
 Notice the URL, which points to Movida. Accessing that URL will show you Movida's Metadata (example at the end of this page). For an example of the how it would look like when using BeBanjo's new metadata product, go to the [[Metadata API]] page
 
