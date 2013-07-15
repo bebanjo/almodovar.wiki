@@ -65,3 +65,9 @@ All you have to do to update the Metadata is to send a similar XML to the same U
 bc. <metadata type="document">
  <episode-number>99</episode-number>
 </metadata>
+
+```xml
+<metadata type="document">
+ <episode-number>99</episode-number>
+</metadata>
+```
