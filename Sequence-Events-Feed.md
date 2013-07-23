@@ -111,9 +111,9 @@ $ curl --digest -u "api_user:password" http://sequence/api/events
 
 The event feed is limited to show no more than **50 events** in ascending order of their timestamps (i.e. older events will appear first). You can navigate and filter the event feed using the parameters described in the following section.
 
-## Available GET parameters
+### Available GET parameters
 
-### Newer than (newer_than)
+#### Newer than (newer_than)
 
 _Integer: it can be used with any other parameter_
 
@@ -125,7 +125,7 @@ Typically, you may want to store locally the id of the last event you have proce
 
 Also, given that the event feed is limited to 50 entries, you should use the `newer_than` parameter to navigate the feed until reaching the last event.
 
-### Event type filter (event_type)
+#### Event type filter (event_type)
 
 _Comma-separated string: it can be used with any other parameter_
 
