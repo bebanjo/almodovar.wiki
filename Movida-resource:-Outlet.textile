@@ -8,7 +8,7 @@ In Movida land, an oulets looks like this:
 
 bc. <?xml version='1.0' encoding='utf-8' ?>
 <outlet>
-  <id type="integer">13</id>
+  <id type="integer">1</id>
   <name>BeBanjo Movies</name>
   <link rel="self" href="https://movida.example.com/api/outlets/1"/>
   <link rel="platforms" href="https://movida.example.com/api/outlets/1/platforms"/>
