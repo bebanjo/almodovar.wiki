@@ -1,5 +1,3 @@
-_this feature is still under development_
-
 ## Introduction
 
 In order to track changes in any resource ([[titles|Movida Resource: Title]], [[metadata|Movida Resource: Metadata]],…) you can use the Movida events feed. 
