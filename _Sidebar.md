@@ -18,6 +18,7 @@
   * [[Title|Movida Resource: Title]]
   * [[Title Group|Movida Resource: Title Group]]
   * [[Workflow|Movida Resource: Workflow]]
+  * [[Events feed|Movida Events Feed]]
 5. [[Sequence API]]
   * [[Asset|Sequence Resource: Asset]]
   * [[Job|Sequence Resource: Job]]
