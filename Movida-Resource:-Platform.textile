@@ -8,11 +8,15 @@ bc. <?xml version='1.0' encoding='utf-8' ?>
 <platform>
   <name>BeBanjo Movies</name>
   <link href="https://movida.example.com/api/platforms/1/schedule" rel="schedule"></link>
+  <link rel="draft_schedules" href="https://movida.example.com/api/platforms/1/draft_schedules"/>
+  <link rel="requirements" href="https://movida.example.com/api/platforms/1/requirements"/>
+  <link rel="metadata" href="https://movida.example.com/api/platforms/1/metadata"/>
+  <link rel="outlet" href="https://movida.example.comt/api/outlets/2"/>
 </platform>
 
 h3. GET a List of all platforms
 
-As you would expect, just do a to GET /api/platforms:
+As you would expect, just do a GET to /api/platforms:
 
 bc. curl --digest -u robot_user https://movida.example.com/api/platforms
 
@@ -23,10 +27,18 @@ bc. <?xml version='1.0' encoding='utf-8' ?>
   <platform>
     <name>BeBanjo Movies</name>
     <link href="https://movida.example.com/api/platforms/1/schedule" rel="schedule"></link>
+    <link rel="draft_schedules" href="https://movida.example.com/api/platforms/1/draft_schedules"/>
+    <link rel="requirements" href="https://movida.example.com/api/platforms/1/requirements"/>
+    <link rel="metadata" href="https://movida.example.com/api/platforms/1/metadata"/>
+    <link rel="outlet" href="https://movida.example.comt/api/outlets/2"/>
   </platform>
   <platform>
     <name>YouTube</name>
     <link href="https://movida.example.com/api/platforms/2/schedule" rel="schedule"></link>
+    <link rel="draft_schedules" href="https://movida.example.com/api/platforms/2/draft_schedules"/>
+    <link rel="requirements" href="https://movida.example.com/api/platforms/2/requirements"/>
+    <link rel="metadata" href="https://movida.example.com/api/platforms/2/metadata"/>
+    <link rel="outlet" href="https://movida.example.comt/api/outlets/3"/>
   </platform>
 </platforms>
 
