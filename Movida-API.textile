@@ -12,10 +12,12 @@ Since currently the API only deals with scheduling information, it should return
 
 bc. <?xml version='1.0' encoding='utf-8' ?>
 <movida>
-  <link href="https://movida.example.com/api/titles" rel="titles"></link>
-  <link href="https://movida.example.com/api/platforms" rel="platforms"></link>
-  <link href="https://movida.example.com/api/title_groups" rel="title_groups"></link>
-  <link href="https://movida.example.com/api/licensors" rel="licensors"></link>
+  <link rel="titles" href="https://movida.bebanjo.net/api/titles"/>
+  <link rel="title_groups" href="https://movida.bebanjo.net/api/title_groups"/>
+  <link rel="platforms" href="https://movida.bebanjo.net/api/platforms"/>
+  <link rel="licensors" href="https://movida.bebanjo.net/api/licensors"/>
+  <link rel="events" href="https://movida.bebanjo.net/api/events"/>
+  <link rel="outlets" href="https://movida.bebanjo.net/api/outlets"/>
 </movida>
 
 Oh, look! There are platforms. Let's see what that rel=platforms link tells us if we follow the href:
