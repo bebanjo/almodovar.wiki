@@ -1,5 +1,3 @@
-_this feature is still under development_
-
 h3. Introduction
 
 An Outlet represents the means by which Movida talks to a particular real Platform.
