@@ -9,6 +9,7 @@
   * [[Image|Movida Resource: Image]]
   * [[Licensor|Movida Resource: Licensor]]
   * [[Metadata|Movida Resource: Metadata]]
+  * [[Outlet|Movida Resource: Outlet]]
   * [[Platform|Movida Resource: Platform]]
   * [[Publication|Movida Resource: Publication]]
   * [[Rendition|Movida Resource: Rendition]]
