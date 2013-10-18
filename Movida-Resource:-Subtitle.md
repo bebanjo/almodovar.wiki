@@ -176,7 +176,7 @@ curl --digest -u robot_user:password -X DELETE "https://movida.example.com/api/s
 
 ### Valid Attributes 
 
-* **language.** The language attribute is validated and mandatory. List of possible languages as per ISO ISO 639-2/T codes by name. See [http://en.wikipedia.org/wiki/List_of_ISO_639-2_codes](http://en.wikipedia.org/wiki/List_of_ISO_639-2_codes).
+* **language.** The language attribute is validated and mandatory. List of possible languages as per ISO 639-2/T codes by name. See [http://en.wikipedia.org/wiki/List_of_ISO_639-2_codes](http://en.wikipedia.org/wiki/List_of_ISO_639-2_codes).
 
 * **file-name.** The file-name attribute is validated when it is specified. It should be a valid filename without spaces and other special characters like #, $, [], {}, @...
 
