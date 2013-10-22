@@ -69,6 +69,7 @@ This is a summary of the possible statuses of a Job, which is derived from the s
 * **late**: A Job will be "late" if at least one asset or task is pending and the *Due Date* is in the past
 * **pending**: A Job will be "pending" if at least one asset or task is pending and the *Due Date* is in the future
 * **done**: A Job will be "done" when all tasks and assets have been completed.
+* **live**: A Job will be "live" when all tasks and assets have been completed and the current date is inside the Scheduling window.
 
 ### Assets Status (assets-status)
 
