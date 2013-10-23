@@ -80,3 +80,19 @@ Our APIs are auto-discoverable. This means that if you start from the root of ei
 Of course, you don't have to (in fact, you shouldn't) start from the beginning every time. If you know you only need to access, for instance, the schedulings of a particular platform in Movida, you can just go straight to that URL; or if you have to update a particular Sequence Task, you can store that URL as its unique identifier and perform an HTTP PUT to update it. 
 
 If you need to remember a specific resource (like a scheduling, or a platform), we encourage you to store its URL as its unique ID, rather than the ID itself.
+
+h2. Error codes
+
+Our APIs attempts to return appropriate "HTTP status codes":http://en.wikipedia.org/wiki/List_of_HTTP_status_codes for every request. In some requests, and depending on the error, the body of the request might contain a message explaining the problem.
+
+The usual error codes are:
+
+* @401 Authorization Required@: the credentials used in the request are missing or invalid.
+
+* @404 Not Found@: the resource can't be found.
+
+* @405 Method Not Allowed@: the HTTP method is not appropriate (i.e the request uses a PUT method for creating a new resource).
+
+* @422 Unprocessable Entity@: the resource submitted in the request can't be processed. It might contain invalid attribute values, or validation errors.
+
+* @500  Internal Server Error@: something unexpected has happened. Double-check that the request is targeted to the proper resource with valid parameters. If the problem persist, notify [support@bebanjo.com](support@bebanjo.com)
