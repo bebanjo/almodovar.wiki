@@ -81,7 +81,7 @@ Of course, you don't have to (in fact, you shouldn't) start from the beginning e
 
 If you need to remember a specific resource (like a scheduling, or a platform), we encourage you to store its URL as its unique ID, rather than the ID itself.
 
-h2. Error codes
+h2. Error codes & responses
 
 Our APIs attempts to return appropriate "HTTP status codes":http://en.wikipedia.org/wiki/List_of_HTTP_status_codes for every request. In some requests, and depending on the error, the body of the request might contain a message explaining the problem.
 
