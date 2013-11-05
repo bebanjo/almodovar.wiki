@@ -115,17 +115,6 @@ bc. <scheduling>
 
 [*] Please note that when the metadata of a published scheduling changes, the publication status will be one of ‘valid’ or ‘invalid’. This is to indicate that there are changes that hasn't been published. If you need to know if a given scheduling has ever been published, you should check the publications link.
 
-h3. Link to external metadata
-
-In case your company is using BeBanjo's Metadata product, in each scheduling you'll find a link to that metadata:
-
-bc. <scheduling>
-  ...
-  <link href='https://metadata.example.com/api?episode=613&amp;platform=42' rel='metadata' />
-</scheduling>
-
-Please refer to [[Metadata API]] for more details about that link.
-
 h3. Scheduling workflow
 
 In case your company is using BeBanjo's Sequence product, in each scheduling you'll find a link to the workflow of the scheduling:
