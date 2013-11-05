@@ -1,6 +1,6 @@
 h3. Introduction
 
-A 'Scheduling' is, apart from an invented word, a shortcut for 'Scheduled Title'. In the VoD world, it corresponds to an Availability Window, the period where a Title is scheduled in a particular platform. 
+A 'Scheduling' is a shortcut for 'Scheduled Title'. In the VoD world, it corresponds to the period where a Title is scheduled in a particular Platform. 
 
 A VoD Schedule is composed of many Schedulings; it is composed of all the list of all the titles that have been scheduled in it (from a put up date to a take down date). In Movida, a scheduling looks like this:
 
