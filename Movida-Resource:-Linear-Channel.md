@@ -11,6 +11,7 @@ This is how a Linear Channel looks through the API:
 ```xml
 <?xml version="1.0" encoding="UTF-8"?>
 <linear-channel>
+  <id type="integer">3</id>
   <name>Channel 5</name>
   <external-id>C5</external-id>
   <link rel="self" href="https://movida.example.com/api/linear_channels/3"/>
@@ -40,12 +41,14 @@ $ curl --digest -u robot_user:password http://movida.example.com/api/linear_chan
 <?xml version="1.0" encoding="UTF-8"?>
 <linear-channels>
   <linear-channel>
+    <id type="integer">3</id>
     <name>BBC 1</name>
     <external-id>BBC1</external-id>
     <link rel="self" href="https://movida.example.com/api/linear_channels/3"/>
     <link rel="linear_schedulings" href="https://movida.example.com/api/linear_channels/3/linear_schedulings"/>  
   </linear-channel>
   <linear-channel>
+    <id type="integer">4</id>
     <name>BBC 2</name>
     <external-id>BBC2</external-id>
     <link rel="self" href="https://movida.example.com/api/linear_channels/4"/>
@@ -66,6 +69,7 @@ $ curl --digest -u robot_user http://movida.example.com/api/linear_channels?exte
 <?xml version="1.0" encoding="UTF-8"?>
 <linear-channels>
   <linear-channel>
+    <id type="integer">4</id>
     <name>BBC 2</name>
     <external-id>BBC2</external-id>
     <link rel="self" href="https://movida.example.com/api/linear_channels/4"/>
@@ -85,6 +89,7 @@ curl --digest -u robot_user:password https://movida.example.com/api/linear_chann
 ```xml
 <?xml version="1.0" encoding="UTF-8"?>
 <linear-channel>
+  <id type="integer">3</id>
   <name>BBC 1</name>
   <external-id>BBC1</external-id>
   <link rel="self" href="https://movida.example.com/api/linear_channels/3"/>
