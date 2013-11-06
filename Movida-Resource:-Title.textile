@@ -10,13 +10,13 @@ bc. <?xml version="1.0" encoding="UTF-8"?>
   <title>Forrest Gump</title>
   <name>Forrest Gump</name>
   <external-id>C5080530001</external-id>
-  <link href="http://movida/api/titles/1" rel="self"/>
-  <link href="http://movida/api/titles/1/schedule" rel="schedule"/>
-  <link href="http://movida/api/titles/1/availability_windows" rel="availability_windows"/>
-  <link href="http://movida/api/titles/1/title_groups" rel="title_groups"/>
-  <link href="http://movida/api/licensors/114" rel="licensor"/>
-  <link href="http://movida/api/titles/1/images" rel="images"/>
-  <link href="http://movida/api/titles/1/metadata" rel="metadata"/>
+  <link href="http://movida.example.com/api/titles/1" rel="self"/>
+  <link href="http://movida.example.com/api/titles/1/schedule" rel="schedule"/>
+  <link href="http://movida.example.com/api/titles/1/availability_windows" rel="availability_windows"/>
+  <link href="http://movida.example.com/api/titles/1/title_groups" rel="title_groups"/>
+  <link href="http://movida.example.com/api/licensors/114" rel="licensor"/>
+  <link href="http://movida.example.com/api/titles/1/images" rel="images"/>
+  <link href="http://movida.example.com/api/titles/1/metadata" rel="metadata"/>
 </title>
 
 As you can see, a title has a schedule (which will contain all of the instances of that title in any of the available VoD platforms), and it also references its "series", its "licensor" and its "metadata". The "self" link is pointing to the title itself, and it is a unique URL that will not change overtime.
@@ -25,7 +25,7 @@ h3. GET A list of all titles
 
 To returns a list of all titles in your account (this can be a bit massive - note that at the moment there is no paging available), it would go like this:
 
-bc. $ curl --digest -u robot_user http://movida/api/titles
+bc. $ curl --digest -u robot_user http://movida.example.com/api/titles
 
 And would yield something like:
 
@@ -37,25 +37,25 @@ bc. <?xml version='1.0' encoding='utf-8' ?>
     <name>Episode 1</name>
     <episode-number type="integer">1</episode-number>
     <external-id>C5147630001</external-id>
-    <link href="http://movida/api/titles/73" rel="self"/>
-    <link href="http://movida/api/titles/73/schedule" rel="schedule"/>
-    <link href="http://movida/api/titles/73/availability_windows" rel="availability_windows"/>
-    <link href="http://movida/api/title_groups/41" rel="series"/>
-    <link href="http://movida/api/licensors/29" rel="licensor"/>
-    <link href="http://movida/api/titles/73/images" rel="images"/>
-    <link href="http://movida/api/titles/73/metadata" rel="metadata"/>
+    <link href="http://movida.example.com/api/titles/73" rel="self"/>
+    <link href="http://movida.example.com/api/titles/73/schedule" rel="schedule"/>
+    <link href="http://movida.example.com/api/titles/73/availability_windows" rel="availability_windows"/>
+    <link href="http://movida.example.com/api/title_groups/41" rel="series"/>
+    <link href="http://movida.example.com/api/licensors/29" rel="licensor"/>
+    <link href="http://movida.example.com/api/titles/73/images" rel="images"/>
+    <link href="http://movida.example.com/api/titles/73/metadata" rel="metadata"/>
   </title>
   <title>
     <id type="integer">30391</id>
     <title>The Green Lantern</title>
     <name>The Green Lantern</name>
     <external-id>C5150630007</external-id>
-    <link href="http://movida/api/titles/30391" rel="self"/>
-    <link href="http://movida/api/titles/30391/schedule" rel="schedule"/>
-    <link href="http://movida/api/titles/30391/availability_windows" rel="availability_windows"/>
-    <link href="http://movida/api/licensors/207" rel="licensor"/>
-    <link href="http://movida/api/titles/30391/images" rel="images"/>
-    <link href="http://movida/api/titles/30391/metadata" rel="metadata"/>
+    <link href="http://movida.example.com/api/titles/30391" rel="self"/>
+    <link href="http://movida.example.com/api/titles/30391/schedule" rel="schedule"/>
+    <link href="http://movida.example.com/api/titles/30391/availability_windows" rel="availability_windows"/>
+    <link href="http://movida.example.com/api/licensors/207" rel="licensor"/>
+    <link href="http://movida.example.com/api/titles/30391/images" rel="images"/>
+    <link href="http://movida.example.com/api/titles/30391/metadata" rel="metadata"/>
   </title>
 </titles>
 
@@ -65,7 +65,7 @@ h4. Accepted Parameters
 
 If you needed to access a title by external_id, you can do so by passing the parameter external_id to the list of titles, like this:
 
-bc. $ curl --digest -u robot_user http://movida/api/titles?external_id=C5147630001
+bc. $ curl --digest -u robot_user http://movida.example.com/api/titles?external_id=C5147630001
 
 Which would filter by the passed external_id like:
 
@@ -77,13 +77,13 @@ bc. <?xml version="1.0" encoding="UTF-8"?>
     <name>Episode 1</name>
     <episode-number type="integer">1</episode-number>
     <external-id>C5147630001</external-id>
-    <link href="http://movida/api/titles/73" rel="self"/>
-    <link href="http://movida/api/titles/73/schedule" rel="schedule"/>
-    <link href="http://movida/api/titles/73/availability_windows" rel="availability_windows"/>
-    <link href="http://movida/api/title_groups/41" rel="series"/>
-    <link href="http://movida/api/licensors/29" rel="licensor"/>
-    <link href="http://movida/api/titles/73/images" rel="images"/>
-    <link href="http://movida/api/titles/73/metadata" rel="metadata"/>
+    <link href="http://movida.example.com/api/titles/73" rel="self"/>
+    <link href="http://movida.example.com/api/titles/73/schedule" rel="schedule"/>
+    <link href="http://movida.example.com/api/titles/73/availability_windows" rel="availability_windows"/>
+    <link href="http://movida.example.com/api/title_groups/41" rel="series"/>
+    <link href="http://movida.example.com/api/licensors/29" rel="licensor"/>
+    <link href="http://movida.example.com/api/titles/73/images" rel="images"/>
+    <link href="http://movida.example.com/api/titles/73/metadata" rel="metadata"/>
   </title>
 </titles>
 
@@ -91,7 +91,7 @@ h3. GET a specific title
 
 This is a good way to recover information about a specific title. We recommend that you use its full URL as the ID that you store in your systems, if you ever need to re-access it. Following the previous example:
 
-bc. $ curl --digest -u robot_user http://movida/api/titles/73
+bc. $ curl --digest -u robot_user http://movida.example.com/api/titles/73
 
 bc. <?xml version='1.0' encoding='utf-8' ?>
 <title>
@@ -100,19 +100,19 @@ bc. <?xml version='1.0' encoding='utf-8' ?>
   <name>Episode 1</name>
   <episode-number type="integer">1</episode-number>
   <external-id>C5147630001</external-id>
-  <link href="http://movida/api/titles/73" rel="self"/>
-  <link href="http://movida/api/titles/73/schedule" rel="schedule"/>
-  <link href="http://movida/api/titles/73/availability_windows" rel="availability_windows"/>
-  <link href="http://movida/api/title_groups/41" rel="series"/>
-  <link href="http://movida/api/titles/73/title_groups" rel="title_groups"/>
-  <link href="http://movida/api/licensors/29" rel="licensor"/>
-  <link href="http://movida/api/titles/73/images" rel="images"/>
-  <link href="http://movida/api/titles/73/metadata" rel="metadata"/>
+  <link href="http://movida.example.com/api/titles/73" rel="self"/>
+  <link href="http://movida.example.com/api/titles/73/schedule" rel="schedule"/>
+  <link href="http://movida.example.com/api/titles/73/availability_windows" rel="availability_windows"/>
+  <link href="http://movida.example.com/api/title_groups/41" rel="series"/>
+  <link href="http://movida.example.com/api/titles/73/title_groups" rel="title_groups"/>
+  <link href="http://movida.example.com/api/licensors/29" rel="licensor"/>
+  <link href="http://movida.example.com/api/titles/73/images" rel="images"/>
+  <link href="http://movida.example.com/api/titles/73/metadata" rel="metadata"/>
 </title>
 
 Remember you can use the 'expand me some nodes trick' if you want to, for instance, find out what is the schedule of a particular title
 
-bc. $ curl --digest -u robot_user http://movida/api/titles/73?expand=schedule,schedulings
+bc. $ curl --digest -u robot_user http://movida.example.com/api/titles/73?expand=schedule,schedulings
 
 This would expand the 'rel=schedule' link, and then would also expand the 'rel=schedulings' link inside the schedule, yielding something like:
 
@@ -123,10 +123,10 @@ bc. <?xml version="1.0" encoding="UTF-8"?>
   <name>Episode 1</name>
   <episode-number type="integer">1</episode-number>
   <external-id>C5147630001</external-id>
-  <link href="http://movida/api/titles/73" rel="self"/>
-  <link href="http://movida/api/titles/73/schedule" rel="schedule">
+  <link href="http://movida.example.com/api/titles/73" rel="self"/>
+  <link href="http://movida.example.com/api/titles/73/schedule" rel="schedule">
     <schedule>
-      <link href="http://movida/api/titles/73/schedule/schedulings" rel="schedulings">
+      <link href="http://movida.example.com/api/titles/73/schedule/schedulings" rel="schedulings">
         <schedulings type="array">
           <scheduling>
             <id type="integer">23817</id>
@@ -135,23 +135,23 @@ bc. <?xml version="1.0" encoding="UTF-8"?>
             <scheduling-type>archive</scheduling-type>
             <rights-status>cleared</rights-status>
             <tags>Comedy,Premium</tags>
-            <link href="http://movida/api/schedulings/23817" rel="self"/>
-            <link href="http://movida/api/title_groups/41" rel="title_group"/>
-            <link href="http://movida/api/titles/73" rel="title"/>
-            <link href="http://movida/api/schedulings/23817/assets" rel="assets"/>
-            <link href="http://movida/api/platforms/1" rel="platform"/>
+            <link href="http://movida.example.com/api/schedulings/23817" rel="self"/>
+            <link href="http://movida.example.com/api/title_groups/41" rel="title_group"/>
+            <link href="http://movida.example.com/api/titles/73" rel="title"/>
+            <link href="http://movida.example.com/api/schedulings/23817/assets" rel="assets"/>
+            <link href="http://movida.example.com/api/platforms/1" rel="platform"/>
           </scheduling>
         </schedulings>
       </link>
-      <link href="http://movida/api/titles/73" rel="title"/>
+      <link href="http://movida.example.com/api/titles/73" rel="title"/>
     </schedule>
   </link>
-  <link href="http://movida/api/titles/73/availability_windows" rel="availability_windows"/>
-  <link href="http://movida/api/title_groups/41" rel="series"/>
-  <link href="http://movida/api/titles/73/title_groups" rel="title_groups"/>
-  <link href="http://movida/api/licensors/29" rel="licensor"/>
-  <link href="http://movida/api/titles/73/images" rel="images"/>
-  <link href="http://movida/api/titles/73/metadata" rel="metadata"/>
+  <link href="http://movida.example.com/api/titles/73/availability_windows" rel="availability_windows"/>
+  <link href="http://movida.example.com/api/title_groups/41" rel="series"/>
+  <link href="http://movida.example.com/api/titles/73/title_groups" rel="title_groups"/>
+  <link href="http://movida.example.com/api/licensors/29" rel="licensor"/>
+  <link href="http://movida.example.com/api/titles/73/images" rel="images"/>
+  <link href="http://movida.example.com/api/titles/73/metadata" rel="metadata"/>
 </title>
 
 h3. Creating titles
@@ -164,12 +164,12 @@ bc. $ cat title.xml
 <title>
   <name>13 Assassins</name>
   <external-id>123456</external-id>
-  <link rel="licensor" href="http://movida/api/licensors/4"/>
+  <link rel="licensor" href="http://movida.example.com/api/licensors/4"/>
 </title>
 
 Note that the licensor URL must be of one licensor that already exists in the system, otherwise it will default to "No Licensor", since it is optional. See how to create licensors in the [[Movida Resource: Licensor]] page
 
-bc. $ curl -u robot:yourpassword --digest -H "Content-Type: application/xml" -X POST -d @title.xml "http://movida/api/titles"
+bc. $ curl -u robot:yourpassword --digest -H "Content-Type: application/xml" -X POST -d @title.xml "http://movida.example.com/api/titles"
 
 Movida will return the full XML of the title just created:
 
@@ -179,11 +179,11 @@ bc. <?xml version="1.0" encoding="UTF-8"?>
   <title>13 Assassins</title>
   <name>13 Assassins</name>
   <external-id>123456</external-id>
-  <link rel="self" href="http://movida/api/titles/4"/>
-  <link rel="schedule" href="http://movida/api/titles/4/schedule"/>
-  <link rel="licensor" href="http://movida/api/licensors/4"/>
-  <link rel="images"   href="http://movida/api/titles/4/images"/>
-  <link rel="metadata" href="http://movida/api/titles/4/metadata"/>
+  <link rel="self" href="http://movida.example.com/api/titles/4"/>
+  <link rel="schedule" href="http://movida.example.com/api/titles/4/schedule"/>
+  <link rel="licensor" href="http://movida.example.com/api/licensors/4"/>
+  <link rel="images"   href="http://movida.example.com/api/titles/4/images"/>
+  <link rel="metadata" href="http://movida.example.com/api/titles/4/metadata"/>
 </title>
 
 And, to create an episode of a series, you only need to POST the title XML to the "titles" URL for a given series. Assuming the URL for the episodes of a series is @http://localhost:3000/api/title_groups/1/titles@) and the following XML:
@@ -197,7 +197,7 @@ bc. $ cat episode.xml
 
 The following command would create it as part of the series' episodes:
 
-bc. $ curl -u robot:yourpassword --digest -H "Content-Type: application/xml" -X POST -d @episode.xml "http://movida/api/title_groups/1/titles"
+bc. $ curl -u robot:yourpassword --digest -H "Content-Type: application/xml" -X POST -d @episode.xml "http://movida.example.com/api/title_groups/1/titles"
 
 This would return the XML of the new episode - note how it references the series we've just associated it to:
 
@@ -209,13 +209,13 @@ bc. <?xml version="1.0" encoding="UTF-8"?>
   <episode-number type="integer">1</episode-number>
   <external-id>123456</external-id>
   <link href="https://staging-movida.bebanjo.net/api/titles/4" rel="self"/>
-  <link href="http://movida/api/titles/30392/schedule" rel="schedule"/>
-  <link href="http://movida/api/titles/30392/availability_windows" rel="availability_windows"/>
-  <link href="http://movida/api/title_groups/1" rel="series"/>
-  <link href="http://movida/api/titles/30392/title_groups" rel="title_groups"/>
-  <link href="http://movida/api/licensors/114" rel="licensor"/>
-  <link href="http://movida/api/titles/30392/images" rel="images"/>
-  <link href="http://movida/api/titles/30392/metadata" rel="metadata"/>
+  <link href="http://movida.example.com/api/titles/30392/schedule" rel="schedule"/>
+  <link href="http://movida.example.com/api/titles/30392/availability_windows" rel="availability_windows"/>
+  <link href="http://movida.example.com/api/title_groups/1" rel="series"/>
+  <link href="http://movida.example.com/api/titles/30392/title_groups" rel="title_groups"/>
+  <link href="http://movida.example.com/api/licensors/114" rel="licensor"/>
+  <link href="http://movida.example.com/api/titles/30392/images" rel="images"/>
+  <link href="http://movida.example.com/api/titles/30392/metadata" rel="metadata"/>
 </title>
 
 h3. Updating titles
@@ -229,7 +229,7 @@ bc. $ cat title.xml
 
 Now we send the XML as the body of a PUT request to the title's URL
 
-bc. $ curl -u robot:yourpassword --digest -H "Content-Type: application/xml" -X PUT -d @title.xml "http://movida/api/titles/4"
+bc. $ curl -u robot:yourpassword --digest -H "Content-Type: application/xml" -X PUT -d @title.xml "http://movida.example.com/api/titles/4"
 
 The PUT request would return the updated XML of the title:
 
@@ -240,19 +240,19 @@ bc. <?xml version="1.0" encoding="UTF-8"?>
   <title>13 Assassins (English version)</title>
   <name>13 Assassins (English version)</name>
   <external-id>C5144140351</external-id>
-  <link href="http://movida/api/titles/4" rel="self"/>
-  <link href="http://movida/api/titles/4/schedule" rel="schedule"/>
-  <link href="http://movida/api/titles/4/availability_windows" rel="availability_windows"/>
-  <link href="http://movida/api/titles/4/title_groups" rel="title_groups"/>  
-  <link href="http://movida/api/licensors/4" rel="licensor"/>
-  <link href="http://movida/api/titles/4/images" rel="images"/>
-  <link href="http://movida/api/titles/4/metadata" rel="metadata"/>
+  <link href="http://movida.example.com/api/titles/4" rel="self"/>
+  <link href="http://movida.example.com/api/titles/4/schedule" rel="schedule"/>
+  <link href="http://movida.example.com/api/titles/4/availability_windows" rel="availability_windows"/>
+  <link href="http://movida.example.com/api/titles/4/title_groups" rel="title_groups"/>  
+  <link href="http://movida.example.com/api/licensors/4" rel="licensor"/>
+  <link href="http://movida.example.com/api/titles/4/images" rel="images"/>
+  <link href="http://movida.example.com/api/titles/4/metadata" rel="metadata"/>
 </title>
 
 h4. Deleting titles
 
 The following example shows how to destroy a particular title. Only a DELETE HTTP request to its URL is required:
 
-bc. $ curl -u robot:yourpassword --digest -H "Content-Type: application/xml" -X DELETE "http://movida/api/titles/4"
+bc. $ curl -u robot:yourpassword --digest -H "Content-Type: application/xml" -X DELETE "http://movida.example.com/api/titles/4"
 
 The DELETE request doesn't return anything, as that title is now gone.

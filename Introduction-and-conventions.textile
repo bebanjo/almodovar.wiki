@@ -26,9 +26,9 @@ Authentication will take place with the robot user's login and password.
 
 If you have "curl":http://curl.haxx.se/ installed, you can try your new robot user credentials on a terminal. Here is how you would do it on a terminal:
 
-bc. $ curl --digest -u robot_login https://movida/api
+bc. $ curl --digest -u robot_login https://movida.example.com/api
 
-where https://movida is the url of the Movida environment you are using.
+where https://movida.example.com is the url of the Movida environment you are using.
 
 You should be prompted for a password. Enter it, and if you authenticated correctly, the response should be a valid XML.
 
@@ -69,9 +69,9 @@ bc. $ cat title.xml
 <title>
   <name>13 Assassins</name>
   <external-id>123456</external-id>
-  <link rel="licensor" href="http://movida/api/licensors/4"/>
+  <link rel="licensor" href="http://movida.example.com/api/licensors/4"/>
 </title>
-$ curl -u robot:yourpassword --digest -H "Content-Type: application/xml" -X POST -d @title.xml "http://movida/api/titles"
+$ curl -u robot:yourpassword --digest -H "Content-Type: application/xml" -X POST -d @title.xml "http://movida.example.com/api/titles"
 
 h2. Autodiscovery
 

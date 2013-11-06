@@ -10,8 +10,8 @@ In Movida land, a target platform looks like:
 
 ```xml
 <target-platform>
-  <link rel="self" href="https://movida/api/target_platforms/1"/>
-  <link rel="platform" href="https://movida/api/platforms/1"/>
+  <link rel="self" href="https://movida.example.com/api/target_platforms/1"/>
+  <link rel="platform" href="https://movida.example.com/api/platforms/1"/>
 </target-platform>
 ```
 
@@ -23,7 +23,7 @@ Target platforms are accessed via its Content Resource, for example, Image Resou
 <?xml version='1.0' encoding='utf-8' ?>
 <image>
   <!-- ... -->
-  <link href="https://movida/api/images/1/target_platforms" rel="target_platforms"/>
+  <link href="https://movida.example.com/api/images/1/target_platforms" rel="target_platforms"/>
   <!-- ... -->
 </image>
 ```
@@ -31,15 +31,15 @@ Target platforms are accessed via its Content Resource, for example, Image Resou
 If we follow that link we can fetch the list of all target platforms for that image.
 
 ```bash
-$ curl --digest -u robot_user:password https://movida/api/images/1/target_platforms
+$ curl --digest -u robot_user:password https://movida.example.com/api/images/1/target_platforms
 ```
 
 ```xml
 <?xml version="1.0" encoding="UTF-8"?>
 <target-platforms type="array">
   <target-platform>
-    <link rel="self" href="https://movida/api/target_platforms/5"/>
-    <link rel="platform" href="https://movida/api/platforms/1"/>
+    <link rel="self" href="https://movida.example.com/api/target_platforms/5"/>
+    <link rel="platform" href="https://movida.example.com/api/platforms/1"/>
   </target-platform>
 </target-platforms>
 ```
@@ -53,12 +53,12 @@ For example, this POST would create a target platform (we’ll use curl’s @ op
 ```bash
 $ cat target_platform.xml 
 <target_platform>
-  <platform_url>https://movida/api/platforms/1</platform_url>
+  <platform_url>https://movida.example.com/api/platforms/1</platform_url>
 </target_platform>
 ```
 
 ```bash
-$ curl -u robot_user:password --digest -H "Content-Type: application/xml" -X POST -d @target_platform.xml "https://movida/api/images/1/target_platforms"
+$ curl -u robot_user:password --digest -H "Content-Type: application/xml" -X POST -d @target_platform.xml "https://movida.example.com/api/images/1/target_platforms"
 ```
 
 Movida will return the full XML of the target platform just created:
@@ -66,8 +66,8 @@ Movida will return the full XML of the target platform just created:
 ```xml
 <?xml version="1.0" encoding="UTF-8"?>
 <target-platform>
-  <link rel="self" href="https://movida/api/target_platforms/1"/>
-  <link rel="platform" href="https://movida/api/platforms/1"/>
+  <link rel="self" href="https://movida.example.com/api/target_platforms/1"/>
+  <link rel="platform" href="https://movida.example.com/api/platforms/1"/>
 </target-platform>
 ```
 
@@ -78,13 +78,13 @@ You can update target platforms using a PUT request to the URL of a given target
 ```bash
 $ cat target_platform.xml
 <target_platform>
-  <platform_url>https://movida/api/platforms/2</platform_url>
+  <platform_url>https://movida.example.com/api/platforms/2</platform_url>
 </target_platform>
 ```
 Now we send the XML as the body of a PUT request to the target_platform’s URL
 
 ```bash
-$ curl -u robot_user:password --digest -H "Content-Type: application/xml" -X PUT -d @target_platform.xml "https://movida/api/target_platforms/1"
+$ curl -u robot_user:password --digest -H "Content-Type: application/xml" -X PUT -d @target_platform.xml "https://movida.example.com/api/target_platforms/1"
 ```
 
 The PUT request would return the updated XML of the target platform:
@@ -92,8 +92,8 @@ The PUT request would return the updated XML of the target platform:
 ```xml
 <?xml version="1.0" encoding="UTF-8"?>
 <target-platform>
-  <link rel="self" href="https://movida/api/target_platforms/1"/>
-  <link rel="platform" href="https://movida/api/platforms/2"/>
+  <link rel="self" href="https://movida.example.com/api/target_platforms/1"/>
+  <link rel="platform" href="https://movida.example.com/api/platforms/2"/>
 </target-platform>
 ```
 
@@ -102,7 +102,7 @@ The PUT request would return the updated XML of the target platform:
 The following example shows how to destroy a particular target platform. Only a DELETE HTTP request to its URL is required:
 
 ```bash
-$ curl -u robot_user:password --digest -H "Content-Type: application/xml" -X DELETE "https://movida/api/target_platforms/1"
+$ curl -u robot_user:password --digest -H "Content-Type: application/xml" -X DELETE "https://movida.example.com/api/target_platforms/1"
 ```
 
 The DELETE request doesn’t return anything, as that target platform is now gone.

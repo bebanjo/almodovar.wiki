@@ -18,14 +18,14 @@ bc. <scheduling>
   <rights-status>cleared</rights-status>
   <publication-status>valid</publication-status>
   <tags>Drama,Action</tags>
-  <link href="https://movida/api/schedulings/23816" rel="self"/>
-  <link href="https://movida/api/title_groups/190" rel="title_group"/>
-  <link href="https://movida/api/titles/613" rel="title"/>
-  <link href="https://movida/api/schedulings/23816/assets" rel="assets"/>
-  <link href="https://movida/api/schedulings/23816/conflicts" rel="conflicts"/>
-  <link href="https://movida/api/platforms/1" rel="platform"/>
-  <link href="https://movida/api/schedulings/23816/publications" rel="publications"/>
-  <link href="https://movida/api/schedulings/23816/workflow" rel="workflow">
+  <link href="https://movida.example.com/api/schedulings/23816" rel="self"/>
+  <link href="https://movida.example.com/api/title_groups/190" rel="title_group"/>
+  <link href="https://movida.example.com/api/titles/613" rel="title"/>
+  <link href="https://movida.example.com/api/schedulings/23816/assets" rel="assets"/>
+  <link href="https://movida.example.com/api/schedulings/23816/conflicts" rel="conflicts"/>
+  <link href="https://movida.example.com/api/platforms/1" rel="platform"/>
+  <link href="https://movida.example.com/api/schedulings/23816/publications" rel="publications"/>
+  <link href="https://movida.example.com/api/schedulings/23816/workflow" rel="workflow">
 </scheduling>
 
 h3. Accessing Schedulings
@@ -55,15 +55,15 @@ By default, when accessing a list of Schedulings, you will get the whole list. T
 
 So, to recover all items that are online on a specific platform in a defined period, you would do:
 
-bc. $ curl --digest -u robot_user 'https://movida/api/platforms/1/schedule/schedulings?scope=online&from=2010-01-01&to=2010-03-01'
+bc. $ curl --digest -u robot_user 'https://movida.example.com/api/platforms/1/schedule/schedulings?scope=online&from=2010-01-01&to=2010-03-01'
 
 If you wanted however, to see what titles are going online in a specific period, you would do:
 
-bc. $ curl --digest -u robot_user 'https://movida/api/platforms/1/schedule/schedulings?scope=going_online&from=2010-01-01&to=2010-03-01'
+bc. $ curl --digest -u robot_user 'https://movida.example.com/api/platforms/1/schedule/schedulings?scope=going_online&from=2010-01-01&to=2010-03-01'
 
 And finally, if you wanted to see which titles will be taken down on a specific period, you would do:
 
-bc. $ curl --digest -u robot_user 'https://movida/api/platforms/1/schedule/schedulings?scope=coming_offline&from=2010-01-01&to=2010-03-01'
+bc. $ curl --digest -u robot_user 'https://movida.example.com/api/platforms/1/schedule/schedulings?scope=coming_offline&from=2010-01-01&to=2010-03-01'
 
 Any of these would return the schedulings array for that platform, with the applied filters.
 
@@ -71,7 +71,7 @@ h3. Accessing schedulings directly
 
 If you look carefully at the previous example, you'll notice each scheduling has a *self* link, whose url you can use to access it directly:
 
-bc. $ curl --digest -u robot_user "https://movida/api/schedulings/23816"
+bc. $ curl --digest -u robot_user "https://movida.example.com/api/schedulings/23816"
 <scheduling>
   <id type='integer'>23816</id>
   <put-up type='datetime'>2010-04-01T00:00:00Z</put-up>
@@ -80,14 +80,14 @@ bc. $ curl --digest -u robot_user "https://movida/api/schedulings/23816"
   <rights-status>cleared</rights-status>
   <publication-status>valid</publication-status>
   <tags>Drama,Action</tags>
-  <link href="https://movida/api/schedulings/23816" rel="self"/>
-  <link href="https://movida/api/title_groups/190" rel="title_group"/>
-  <link href="https://movida/api/titles/613" rel="title"/>
-  <link href="https://movida/api/schedulings/23816/assets" rel="assets"/>
-  <link href="https://movida/api/schedulings/23816/conflicts" rel="conflicts"/>
-  <link href="https://movida/api/platforms/1" rel="platform"/>
-  <link href="https://movida/api/schedulings/23816/publications" rel="publications"/>
-  <link href="https://movida/api/schedulings/23816/workflow" rel="workflow">
+  <link href="https://movida.example.com/api/schedulings/23816" rel="self"/>
+  <link href="https://movida.example.com/api/title_groups/190" rel="title_group"/>
+  <link href="https://movida.example.com/api/titles/613" rel="title"/>
+  <link href="https://movida.example.com/api/schedulings/23816/assets" rel="assets"/>
+  <link href="https://movida.example.com/api/schedulings/23816/conflicts" rel="conflicts"/>
+  <link href="https://movida.example.com/api/platforms/1" rel="platform"/>
+  <link href="https://movida.example.com/api/schedulings/23816/publications" rel="publications"/>
+  <link href="https://movida.example.com/api/schedulings/23816/workflow" rel="workflow">
 </scheduling>
 
 h3. Scheduling publications
@@ -110,7 +110,7 @@ bc. <scheduling>
   ...
   <publication-status>valid</publication-status>
   ...
-  <link href="https://movida/api/schedulings/23816/publications" rel="publications"></link>
+  <link href="https://movida.example.com/api/schedulings/23816/publications" rel="publications"></link>
 </scheduling>
 
 [*] Please note that when the metadata of a published scheduling changes, the publication status will be one of ‘valid’ or ‘invalid’. This is to indicate that there are changes that hasn't been published. If you need to know if a given scheduling has ever been published, you should check the publications link.
@@ -121,7 +121,7 @@ In case your company is using BeBanjo's Sequence product, in each scheduling you
 
 bc. <scheduling>
   ...
-  <link href="https://movida/api/schedulings/23816/workflow" rel="workflow">
+  <link href="https://movida.example.com/api/schedulings/23816/workflow" rel="workflow">
 </scheduling>
 
 Please refer to [[Movida-Resource:-Workflow]] for more details about that link.

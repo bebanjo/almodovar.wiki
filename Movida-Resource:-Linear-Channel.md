@@ -13,8 +13,8 @@ This is how a Linear Channel looks through the API:
 <linear-channel>
   <name>Channel 5</name>
   <external-id>C5</external-id>
-  <link rel="self" href="https://movida/api/linear_channels/3"/>
-  <link rel="linear_schedulings" href="https://movida/api/linear_channels/3/linear_schedulings"/>  
+  <link rel="self" href="https://movida.example.com/api/linear_channels/3"/>
+  <link rel="linear_schedulings" href="https://movida.example.com/api/linear_channels/3/linear_schedulings"/>  
 </linear-channel>
 ```
 
@@ -26,14 +26,14 @@ Linear channels are linked from the root of the API, through the link identified
 <?xml version="1.0" encoding="UTF-8"?>
 <movida>
   <!-- ... -->
-  <link rel="linear_channels" href="https://movida/api/linear_channels">
+  <link rel="linear_channels" href="https://movida.example.com/api/linear_channels">
 </movida>
 ```
 
 Following that link, we can fetch the list of linear channels in the current account.
 
 ```bash
-$ curl --digest -u robot_user:password http://movida/api/linear_channels
+$ curl --digest -u robot_user:password http://movida.example.com/api/linear_channels
 ```
 
 ```xml
@@ -42,14 +42,14 @@ $ curl --digest -u robot_user:password http://movida/api/linear_channels
   <linear-channel>
     <name>BBC 1</name>
     <external-id>BBC1</external-id>
-    <link rel="self" href="https://movida/api/linear_channels/3"/>
-    <link rel="linear_schedulings" href="https://movida/api/linear_channels/3/linear_schedulings"/>  
+    <link rel="self" href="https://movida.example.com/api/linear_channels/3"/>
+    <link rel="linear_schedulings" href="https://movida.example.com/api/linear_channels/3/linear_schedulings"/>  
   </linear-channel>
   <linear-channel>
     <name>BBC 2</name>
     <external-id>BBC2</external-id>
-    <link rel="self" href="https://movida/api/linear_channels/4"/>
-    <link rel="linear_schedulings" href="https://movida/api/linear_channels/4/linear_schedulings"/>  
+    <link rel="self" href="https://movida.example.com/api/linear_channels/4"/>
+    <link rel="linear_schedulings" href="https://movida.example.com/api/linear_channels/4/linear_schedulings"/>  
   </linear-channel>
 </linear-channels>
 ```
@@ -59,7 +59,7 @@ $ curl --digest -u robot_user:password http://movida/api/linear_channels
 **external_id** – You can filter the list of channels by passing in an `external_id`. This attribute can be used to store the ID of that specific channel in an external system.
 
 ```bash
-$ curl --digest -u robot_user http://movida/api/linear_channels?external_id=BBC2
+$ curl --digest -u robot_user http://movida.example.com/api/linear_channels?external_id=BBC2
 ```
 
 ```xml
@@ -68,8 +68,8 @@ $ curl --digest -u robot_user http://movida/api/linear_channels?external_id=BBC2
   <linear-channel>
     <name>BBC 2</name>
     <external-id>BBC2</external-id>
-    <link rel="self" href="https://movida/api/linear_channels/4"/>
-    <link rel="linear_schedulings" href="https://movida/api/linear_channels/4/linear_schedulings"/>  
+    <link rel="self" href="https://movida.example.com/api/linear_channels/4"/>
+    <link rel="linear_schedulings" href="https://movida.example.com/api/linear_channels/4/linear_schedulings"/>  
   </linear-channel>
 </linear-channels>
 ```
@@ -79,7 +79,7 @@ $ curl --digest -u robot_user http://movida/api/linear_channels?external_id=BBC2
 The `self` link of a Linear Channel contains a URL that will allow us to fetch that individual linear channel:
 
 ```xml
-curl --digest -u robot_user:password https://movida/api/linear_channels/4
+curl --digest -u robot_user:password https://movida.example.com/api/linear_channels/4
 ```
 
 ```xml
@@ -87,7 +87,7 @@ curl --digest -u robot_user:password https://movida/api/linear_channels/4
 <linear-channel>
   <name>BBC 1</name>
   <external-id>BBC1</external-id>
-  <link rel="self" href="https://movida/api/linear_channels/3"/>
-  <link rel="linear_schedulings" href="https://movida/api/linear_channels/3/linear_schedulings"/>  
+  <link rel="self" href="https://movida.example.com/api/linear_channels/3"/>
+  <link rel="linear_schedulings" href="https://movida.example.com/api/linear_channels/3/linear_schedulings"/>  
 </linear-channel>
 ```

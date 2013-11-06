@@ -11,10 +11,10 @@ A published Publication looks like this:
   <success type="boolean">true</success>
   <action>publish</action>
   <published-at type="datetime">2008-10-01T00:00:00+01:00</published-at>
-  <link href="http://movida/api/publication/33" rel="self"/>
-  <link href="http://movida/api/publication/33/payload" rel="payload"/>
-  <link href="http://movida/api/publication/33/log" rel="log"/>
-  <link href="http://movida/api/schedulings/14" rel="scheduling"/>
+  <link href="http://movida.example.com/api/publication/33" rel="self"/>
+  <link href="http://movida.example.com/api/publication/33/payload" rel="payload"/>
+  <link href="http://movida.example.com/api/publication/33/log" rel="log"/>
+  <link href="http://movida.example.com/api/schedulings/14" rel="scheduling"/>
 </publication>
 ```
 
@@ -29,14 +29,14 @@ Publications are accessed via the Scheduling they are related to, as in the exam
   <put-up type='datetime'>2010-04-01T00:00:00Z</put-up>
   <take-down type='datetime'>2010-06-01T21:59:59Z</take-down>
   <!-- ... -->
-  <link href="https://movida/api/schedulings/23816/publications" rel="publications"></link>
+  <link href="https://movida.example.com/api/schedulings/23816/publications" rel="publications"></link>
 </scheduling>
 ```
 
 If we follow that link, we'll fetch the list of all the publications of that scheduling.
 
 ```bash
-$ curl --digest -u roboot_user:password https://movida/api/schedulings/23816/publications
+$ curl --digest -u roboot_user:password https://movida.example.com/api/schedulings/23816/publications
 ```
 
 ```xml
@@ -47,10 +47,10 @@ $ curl --digest -u roboot_user:password https://movida/api/schedulings/23816/pub
     <success type="boolean">false</success>
     <action>publish</action>
     <published-at type="datetime">2008-10-01T00:00:00+01:00</published-at>
-    <link href="http://movida/api/publication/33" rel="self"/>
-    <link href="http://movida/api/publication/33/payload" rel="payload"/>
-    <link href="http://movida/api/publication/33/log" rel="log"/>
-    <link href="http://movida/api/schedulings/14" rel="scheduling"/>
+    <link href="http://movida.example.com/api/publication/33" rel="self"/>
+    <link href="http://movida.example.com/api/publication/33/payload" rel="payload"/>
+    <link href="http://movida.example.com/api/publication/33/log" rel="log"/>
+    <link href="http://movida.example.com/api/schedulings/14" rel="scheduling"/>
   </publication>
   <publication>
     <id type="integer">34</id>
@@ -58,10 +58,10 @@ $ curl --digest -u roboot_user:password https://movida/api/schedulings/23816/pub
     <action>publish</action>
     <published-at type="datetime">2008-10-02T00:00:00+01:00</published-at>
     <payload><!-- ... --></payload>
-    <link href="http://movida/api/publication/34" rel="self"/>
-    <link href="http://movida/api/publication/34/payload" rel="payload"/>
-    <link href="http://movida/api/publication/34/log" rel="log"/>
-    <link href="http://movida/api/schedulings/14" rel="scheduling"/>
+    <link href="http://movida.example.com/api/publication/34" rel="self"/>
+    <link href="http://movida.example.com/api/publication/34/payload" rel="payload"/>
+    <link href="http://movida.example.com/api/publication/34/log" rel="log"/>
+    <link href="http://movida.example.com/api/schedulings/14" rel="scheduling"/>
   </publication>
 <publications>
 ```
@@ -78,7 +78,7 @@ $ cat publication.xml
 ```
 
 ```bash
-$ curl --digest -u robot_user:password -H "Content-Type: application/xml" -X POST -d @publication.xml "http://movida/api/schedulings/46/publications"
+$ curl --digest -u robot_user:password -H "Content-Type: application/xml" -X POST -d @publication.xml "http://movida.example.com/api/schedulings/46/publications"
 ```
 
 If the Scheduling's metadata is valid to be published, please note that Movida **will not** return the XML representing the new publication as publishing is an asynchronous process. Movida will respond with the HTTP status code `202 Accepted` meaning that a publication job has been created and it'll be processed as soon as possible. Whenever the publication is done, it will appear as part of the list of publications explained above.
@@ -96,15 +96,15 @@ Each publication has two nested resources: the Payload, which contains the publi
   <success type="boolean">true</success>
   <action>publish</action>
   <published-at type="datetime">2008-10-01T00:00:00+01:00</published-at>
-  <link href="http://movida/api/publication/33" rel="self"/>
-  <link href="http://movida/api/publication/33/payload" rel="payload"/>
-  <link href="http://movida/api/publication/33/log" rel="log"/>
-  <link href="http://movida/api/schedulings/14" rel="scheduling"/>
+  <link href="http://movida.example.com/api/publication/33" rel="self"/>
+  <link href="http://movida.example.com/api/publication/33/payload" rel="payload"/>
+  <link href="http://movida.example.com/api/publication/33/log" rel="log"/>
+  <link href="http://movida.example.com/api/schedulings/14" rel="scheduling"/>
 </publication>
 ```
 
 ```bash
-$ curl --digest -u roboot_user:password http://movida/api/publication/33/payload
+$ curl --digest -u roboot_user:password http://movida.example.com/api/publication/33/payload
 ```
 
 ```xml
@@ -121,7 +121,7 @@ $ curl --digest -u roboot_user:password http://movida/api/publication/33/payload
 ```
 
 ```bash
-$ curl --digest -u roboot_user:password http://movida/api/publication/33/log
+$ curl --digest -u roboot_user:password http://movida.example.com/api/publication/33/log
 ```
 
 ```bash

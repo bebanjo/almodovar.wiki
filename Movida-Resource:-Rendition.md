@@ -22,11 +22,11 @@ This is how a Rendition looks through the API:
   <file-name>wadus.mp4</file-name>
   <file-size type="integer">1073741824</file-size>
   <file-md5>1bbc4c41ea7c9d3a7dc1509727f698b7</file-md5>
-  <link rel="self" href="http://movida/api/renditions/73"/>
+  <link rel="self" href="http://movida.example.com/api/renditions/73"/>
   <link rel="file" href="http://example.com/wadus.mp4"/>
-  <link rel="audio_tracks" href="http://movida/api/renditions/73/audio_tracks"/>
-  <link rel="subtitles" href="http://movida/api/renditions/73/subtitles"/>
-  <link rel="target_platforms" href="https://movida/api/renditions/73/target_platforms"/>
+  <link rel="audio_tracks" href="http://movida.example.com/api/renditions/73/audio_tracks"/>
+  <link rel="subtitles" href="http://movida.example.com/api/renditions/73/subtitles"/>
+  <link rel="target_platforms" href="https://movida.example.com/api/renditions/73/target_platforms"/>
 </rendition>
 ```
 
@@ -39,8 +39,8 @@ Renditions are accessed via the Asset they belong to, as in the example below, t
 <assets type="array">
   <asset>
     <name>Film</name>
-    <link href="http://movida/api/titles/163/assets/46/metadata" rel="metadata"/>
-    <link href="http://movida/api/assets/46/renditions" rel="renditions"/>
+    <link href="http://movida.example.com/api/titles/163/assets/46/metadata" rel="metadata"/>
+    <link href="http://movida.example.com/api/assets/46/renditions" rel="renditions"/>
   </asset>
 </assets>
 ```
@@ -48,7 +48,7 @@ Renditions are accessed via the Asset they belong to, as in the example below, t
 If we follow that link, we can fetch the list of all renditions for that asset.
 
 ```bash
-$ curl --digest -u robot_user:password http://movida/api/assets/46/renditions
+$ curl --digest -u roboot_user:password http://movida.example.com/api/assets/46/renditions
 ```
 
 ```xml
@@ -70,11 +70,11 @@ $ curl --digest -u robot_user:password http://movida/api/assets/46/renditions
     <file-name>wadus.mp4</file-name>
     <file-size type="integer">1073741824</file-size>
     <file-md5>1bbc4c41ea7c9d3a7dc1509727f698b7</file-md5>
-    <link rel="self" href="http://movida/api/renditions/73"/>
+    <link rel="self" href="http://movida.example.com/api/renditions/73"/>
     <link rel="file" href="http://example.com/wadus.mp4"/>
-    <link rel="audio_tracks" href="http://movida/api/renditions/73/audio_tracks"/>
-    <link rel="subtitles" href="http://movida/api/renditions/73/subtitles"/>
-    <link rel="target_platforms" href="http://movida/api/renditions/73/target_platforms"/>
+    <link rel="audio_tracks" href="http://movida.example.com/api/renditions/73/audio_tracks"/>
+    <link rel="subtitles" href="http://movida.example.com/api/renditions/73/subtitles"/>
+    <link rel="target_platforms" href="http://movida.example.com/api/renditions/73/target_platforms"/>
   </rendition>
   <rendition>
     <id type="integer">74</id>
@@ -92,21 +92,21 @@ $ curl --digest -u robot_user:password http://movida/api/assets/46/renditions
     <file-name>wadus.mp4</file-name>
     <file-size type="integer">1073741824</file-size>
     <file-md5>1bbc4c41ea7c9d3a7dc1509727f698b7</file-md5>
-    <link rel="self" href="http://movida/api/renditions/74"/>
+    <link rel="self" href="http://movida.example.com/api/renditions/74"/>
     <link rel="file" href="http://example.com/wadus.mp4"/>
-    <link rel="audio_tracks" href="http://movida/api/renditions/74/audio_tracks"/>
-    <link rel="subtitles" href="http://movida/api/renditions/74/subtitles"/>
-    <link rel="target_platforms" href="http://movida/api/renditions/74/target_platforms"/>
+    <link rel="audio_tracks" href="http://movida.example.com/api/renditions/74/audio_tracks"/>
+    <link rel="subtitles" href="http://movida.example.com/api/renditions/74/subtitles"/>
+    <link rel="target_platforms" href="http://movida.example.com/api/renditions/74/target_platforms"/>
   </rendition>
 </renditions>
 ```
 
-### GET a specific rendition
+### Get a specific rendition
 
 This a good way to recover information about a specific rendition. 
  
 ```bash
-$ curl --digest -u roboot_user:password https://movida/api/renditions/73
+$ curl --digest -u roboot_user:password https://movida.example.com/api/renditions/73
 ```
 
 ```xml
@@ -127,18 +127,18 @@ $ curl --digest -u roboot_user:password https://movida/api/renditions/73
   <file-name>wadus.mp4</file-name>
   <file-size type="integer">1073741824</file-size>
   <file-md5>1bbc4c41ea7c9d3a7dc1509727f698b7</file-md5>
-  <link rel="self" href="http://movida/api/renditions/73"/>
+  <link rel="self" href="http://movida.example.com/api/renditions/73"/>
   <link rel="file" href="http://example.com/wadus.mp4"/>
-  <link rel="audio_tracks" href="http://movida/api/renditions/73/audio_tracks"/>
-  <link rel="subtitles" href="http://movida/api/renditions/73/subtitles"/>
-  <link rel="target_platforms" href="http://movida/api/renditions/73/target_platforms"/>
+  <link rel="audio_tracks" href="http://movida.example.com/api/renditions/73/audio_tracks"/>
+  <link rel="subtitles" href="http://movida.example.com/api/renditions/73/subtitles"/>
+  <link rel="target_platforms" href="http://movida.example.com/api/renditions/73/target_platforms"/>
 </rendition>
 ```
 
 Remember you can use the ‘expand me some nodes trick’ if you want to, for instance, find out what is the subtitles and audio_tracks of a particular rendition
 
 ```bash
-$ curl --digest -u roboot_user:password https://movida/api/renditions/73?expand=audio_tracks,subtitles,target_platforms
+$ curl --digest -u roboot_user:password https://movida.example.com/api/renditions/73?expand=audio_tracks,subtitles,target_platforms
 ```
 This would expand the ‘rel=audio_tracks’ link, and then would also expand the ‘rel=subtitles’ link inside the rendition and the target platforms, yielding something like:
 
@@ -160,9 +160,9 @@ This would expand the ‘rel=audio_tracks’ link, and then would also expand th
   <file-name>wadus.mp4</file-name>
   <file-size type="integer">1073741824</file-size>
   <file-md5>1bbc4c41ea7c9d3a7dc1509727f698b7</file-md5>
-  <link rel="self" href="http://movida/api/renditions/77"/>
+  <link rel="self" href="http://movida.example.com/api/renditions/77"/>
   <link rel="file" href="http://example.com/wadus.mp4"/>
-  <link rel="audio_tracks" href="http://movida/api/renditions/77/audio_tracks">
+  <link rel="audio_tracks" href="http://movida.example.com/api/renditions/77/audio_tracks">
     <audio-tracks type="array">
       <audio-track>
         <id type="integer">27</id>
@@ -171,11 +171,11 @@ This would expand the ‘rel=audio_tracks’ link, and then would also expand th
         <encoding>WMA9</encoding>
         <mix-type>Dolby Digital</mix-type>
         <channels>5.1</channels>
-        <link rel="self" href="http://movida/api/audio_tracks/27"/>
+        <link rel="self" href="http://movida.example.com/api/audio_tracks/27"/>
       </audio-track>
     </audio-tracks>
   </link>
-  <link rel="subtitles" href="http://movida/api/renditions/77/subtitles">
+  <link rel="subtitles" href="http://movida.example.com/api/renditions/77/subtitles">
     <subtitles type="array">
       <subtitle>
         <id type="integer">16</id>
@@ -185,16 +185,16 @@ This would expand the ‘rel=audio_tracks’ link, and then would also expand th
         <file-name>subtitle.srt</file-name>
         <file-size type="integer">1024</file-size>
         <file-md5>1bbc4c41ea7c9d3a7dc1509727f698b7</file-md5>
-        <link rel="self" href="http://movida/api/subtitles/16"/>
+        <link rel="self" href="http://movida.example.com/api/subtitles/16"/>
         <link rel="file" href="http://example.com/subtitle.srt"/>
       </subtitle>
     </subtitles>
   </link>
-  <link rel="target_platforms" href="http://movida/api/renditions/77/target_platforms">
+  <link rel="target_platforms" href="http://movida.example.com/api/renditions/77/target_platforms">
     <target-platforms type="array">
       <target-platform>
-        <link rel="self" href="http://movida/api/target_platforms/11"/>
-        <link rel="platform" href="http://movida/api/platforms/1"/>
+        <link rel="self" href="http://movida.example.com/api/target_platforms/11"/>
+        <link rel="platform" href="http://movida.example.com/api/platforms/1"/>
       </target-platform>
     </target-platforms>
   </link>
@@ -230,7 +230,7 @@ cat rendition.xml
 ```
 
 ```bash
-$ curl --digest -u robot_user:password -H "Content-Type: application/xml" -X POST -d @rendition.xml "http://movida/api/assets/46/renditions"
+$ curl --digest -u robot_user:password -H "Content-Type: application/xml" -X POST -d @rendition.xml "http://movida.example.com/api/assets/46/renditions"
 ```
 Movida will return the full XML of the rendition just created:
 
@@ -251,11 +251,11 @@ Movida will return the full XML of the rendition just created:
   <file-name>wadus.mp4</file-name>
   <file-size type="integer">1073741824</file-size>
   <file-md5>1bbc4c41ea7c9d3a7dc1509727f698b7</file-md5>
-  <link rel="self" href="http://movida/api/renditions/73"/>
+  <link rel="self" href="http://movida.example.com/api/renditions/73"/>
   <link rel="file" href="http://example.com/wadus.mp4"/>
-  <link rel="audio_tracks" href="http://movida/api/renditions/73/audio_tracks"/>
-  <link rel="subtitles" href="http://movida/api/renditions/73/subtitles"/>
-  <link rel="target_platforms" href="http://movida/api/renditions/73/target_platforms"/>
+  <link rel="audio_tracks" href="http://movida.example.com/api/renditions/73/audio_tracks"/>
+  <link rel="subtitles" href="http://movida.example.com/api/renditions/73/subtitles"/>
+  <link rel="target_platforms" href="http://movida.example.com/api/renditions/73/target_platforms"/>
 </rendition>
 ```
 
@@ -278,7 +278,7 @@ cat rendition_update.xml
 ```
 
 ```bash
-curl --digest -u robot_user:password -H "Content-Type: application/xml" -X PUT -d @rendition_update.xml "https://movida/api/renditions/73"
+curl --digest -u robot_user:password -H "Content-Type: application/xml" -X PUT -d @rendition_update.xml "https://movida.example.com/api/renditions/73"
 ```
 As always Movida will return the full XML of the rendition just updated:
 
@@ -298,11 +298,11 @@ As always Movida will return the full XML of the rendition just updated:
   <file-name>wadus.mp4</file-name>
   <file-size type="integer">1073741824</file-size>
   <file-md5>1bbc4c41ea7c9d3a7dc1509727f698b7</file-md5>
-  <link rel="self" href="http://movida/api/renditions/73"/>
+  <link rel="self" href="http://movida.example.com/api/renditions/73"/>
   <link rel="file" href="http://example.com/wadus_color.mp4"/>
-  <link rel="audio_tracks" href="http://movida/api/renditions/73/audio_tracks"/>
-  <link rel="subtitles" href="http://movida/api/renditions/73/subtitles"/>
-  <link rel="target_platforms" href="http://movida/api/renditions/73/target_platforms"/>
+  <link rel="audio_tracks" href="http://movida.example.com/api/renditions/73/audio_tracks"/>
+  <link rel="subtitles" href="http://movida.example.com/api/renditions/73/subtitles"/>
+  <link rel="target_platforms" href="http://movida.example.com/api/renditions/73/target_platforms"/>
 </rendition>
 ```
 
@@ -311,7 +311,7 @@ As always Movida will return the full XML of the rendition just updated:
 You can also delete a rendition using DELETE request to each rendition URI:
 
 ```bash
-curl --digest -u robot_user:password -X DELETE "https://movida/api/renditions/73"
+curl --digest -u robot_user:password -X DELETE "https://movida.example.com/api/renditions/73"
 ```
 
 ### Valid Attributes 
