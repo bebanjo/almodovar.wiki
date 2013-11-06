@@ -101,7 +101,7 @@ $ curl --digest -u roboot_user:password http://movida.example.com/api/assets/46/
 </renditions>
 ```
 
-### Get a specific rendition
+### GET a specific rendition
 
 This a good way to recover information about a specific rendition. 
  
