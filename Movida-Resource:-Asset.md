@@ -9,10 +9,10 @@ This is how an Asset looks through the API:
 <asset>
   <name>C5157460053A</name>
   <description nil="true"></description>
-  <link rel="self" href="https://movida.example.com/api/assets/1"/>
-  <link rel="metadata" href="https://movida.example.com/api/assets/1/metadata"/>
-  <link rel="title" href="https://movida.example.com/api/titles/1"/>
-  <link rel="renditions" href="https://movida.example.com/api/assets/1/renditions"/>
+  <link rel="self" href="https://movida/api/assets/1"/>
+  <link rel="metadata" href="https://movida/api/assets/1/metadata"/>
+  <link rel="title" href="https://movida/api/titles/1"/>
+  <link rel="renditions" href="https://movida/api/assets/1/renditions"/>
 </asset>
 ```
 
@@ -28,21 +28,21 @@ Assets can be accessed via the Title they belong to, as in the example below, th
   <name>Episode 1</name>
   <episode-number type="integer">1</episode-number>
   <external-id>C5155250234</external-id>
-  <link rel="self" href="https://movida.example.com/api/titles/30530"/>
-  <link rel="schedule" href="https://movida.example.com/api/titles/30530/schedule"/>
-  <link rel="availability_windows" href="https://movida.example.com/api/titles/30530/availability_windows"/>
-  <link rel="series" href="https://movida.example.com/api/title_groups/3571"/>
-  <link rel="licensor" href="https://movida.example.com/api/licensors/69"/>
-  <link rel="images" href="https://movida.example.com/api/titles/30530/images"/>
-  <link rel="assets" href="https://movida.example.com/api/titles/30530/assets"/>
-  <link rel="metadata" href="https://movida.example.com/api/titles/30530/metadata"/>
+  <link rel="self" href="https://movida/api/titles/30530"/>
+  <link rel="schedule" href="https://movida/api/titles/30530/schedule"/>
+  <link rel="availability_windows" href="https://movida/api/titles/30530/availability_windows"/>
+  <link rel="series" href="https://movida/api/title_groups/3571"/>
+  <link rel="licensor" href="https://movida/api/licensors/69"/>
+  <link rel="images" href="https://movida/api/titles/30530/images"/>
+  <link rel="assets" href="https://movida/api/titles/30530/assets"/>
+  <link rel="metadata" href="https://movida/api/titles/30530/metadata"/>
 </title>
 ```
 
 If we follow that link, we can fetch the list of all assets for that title.
 
 ```bash
-$ curl --digest -u roboot_user:password https://movida.example.com/api/titles/30530/assets
+$ curl --digest -u roboot_user:password https://movida/api/titles/30530/assets
 ```
 
 ```xml
@@ -51,10 +51,10 @@ $ curl --digest -u roboot_user:password https://movida.example.com/api/titles/30
   <asset>
     <name>C5155250234A</name>
     <description nil="true"></description>
-    <link rel="self" href="https://movida.example.com/api/assets/29583"/>
-    <link rel="metadata" href="https://movida.example.com/api/assets/29583/metadata"/>
-    <link rel="title" href="https://movida.example.com/api/titles/30530"/>
-    <link rel="renditions" href="https://movida.example.com/api/assets/29583/renditions"/>
+    <link rel="self" href="https://movida/api/assets/29583"/>
+    <link rel="metadata" href="https://movida/api/assets/29583/metadata"/>
+    <link rel="title" href="https://movida/api/titles/30530"/>
+    <link rel="renditions" href="https://movida/api/assets/29583/renditions"/>
   </asset>
 </assets>
 ```
@@ -64,7 +64,7 @@ $ curl --digest -u roboot_user:password https://movida.example.com/api/titles/30
 This is a good way to recover information about a specific asset. 
  
 ```bash
-$ curl --digest -u roboot_user:password https://movida.example.com/api/assets/29583
+$ curl --digest -u roboot_user:password https://movida/api/assets/29583
 ```
 
 ```xml
@@ -72,10 +72,10 @@ $ curl --digest -u roboot_user:password https://movida.example.com/api/assets/29
 <asset>
   <name>C5155250234A</name>
   <description nil="true"></description>
-  <link rel="self" href="https://movida.example.com/api/assets/29583"/>
-  <link rel="metadata" href="https://movida.example.com/api/assets/29583/metadata"/>
-  <link rel="title" href="https://movida.example.com/api/titles/30530"/>
-  <link rel="renditions" href="https://movida.example.com/api/assets/29583/renditions"/>
+  <link rel="self" href="https://movida/api/assets/29583"/>
+  <link rel="metadata" href="https://movida/api/assets/29583/metadata"/>
+  <link rel="title" href="https://movida/api/titles/30530"/>
+  <link rel="renditions" href="https://movida/api/assets/29583/renditions"/>
 </asset>
 ```
 
@@ -98,7 +98,7 @@ cat asset.xml
 ```
 
 ```bash
-$ curl --digest -u robot_user:password -H "Content-Type: application/xml" -X POST -d @asset.xml "https://movida.example.com/api/titles/30530/assets"
+$ curl --digest -u robot_user:password -H "Content-Type: application/xml" -X POST -d @asset.xml "https://movida/api/titles/30530/assets"
 ```
 Movida will return the full XML of the asset just created:
 
@@ -107,10 +107,10 @@ Movida will return the full XML of the asset just created:
 <asset>
   <name>C5151515151</name>
   <description nil="true"></description>
-  <link rel="self" href="https://movida.example.com/api/assets/37366"/>
-  <link rel="metadata" href="https://movida.example.com/api/assets/37366/metadata"/>
-  <link rel="title" href="https://movida.example.com/api/titles/30530"/>
-  <link rel="renditions" href="https://movida.example.com/api/assets/37366/renditions"/>
+  <link rel="self" href="https://movida/api/assets/37366"/>
+  <link rel="metadata" href="https://movida/api/assets/37366/metadata"/>
+  <link rel="title" href="https://movida/api/titles/30530"/>
+  <link rel="renditions" href="https://movida/api/assets/37366/renditions"/>
 </asset>
 ```
 
@@ -129,7 +129,7 @@ cat asset_update.xml
 ```
 
 ```bash
-curl --digest -u robot_user:password -H "Content-Type: application/xml" -X PUT -d @asset_update.xml "https://movida.example.com/api/assets/37366"
+curl --digest -u robot_user:password -H "Content-Type: application/xml" -X PUT -d @asset_update.xml "https://movida/api/assets/37366"
 ```
 As always Movida will return the full XML of the rendition just updated:
 
@@ -138,10 +138,10 @@ As always Movida will return the full XML of the rendition just updated:
 <asset>
   <name>C5151515151</name>
   <description>This is the new description</description>
-  <link rel="self" href="https://movida.example.com/api/assets/37366"/>
-  <link rel="metadata" href="https://movida.example.com/api/assets/37366/metadata"/>
-  <link rel="title" href="https://movida.example.com/api/titles/30530"/>
-  <link rel="renditions" href="https://movida.example.com/api/assets/37366/renditions"/>
+  <link rel="self" href="https://movida/api/assets/37366"/>
+  <link rel="metadata" href="https://movida/api/assets/37366/metadata"/>
+  <link rel="title" href="https://movida/api/titles/30530"/>
+  <link rel="renditions" href="https://movida/api/assets/37366/renditions"/>
 </asset>
 ```
 
@@ -150,5 +150,5 @@ As always Movida will return the full XML of the rendition just updated:
 You can also delete an asset using DELETE request to each asset URI:
 
 ```bash
-curl --digest -u robot_user:password -X DELETE "https://movida.example.com/api/assets/37366"
+curl --digest -u robot_user:password -X DELETE "https://movida/api/assets/37366"
 ```

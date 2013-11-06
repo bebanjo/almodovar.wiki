@@ -18,10 +18,10 @@ In Movida land, an image looks like this:
   <file-name>movie.jpg</file-name>
   <file-size type="integer">2345569434</file-size>
   <file-md5>1238791dhskajhfskajsfh</file-md5>
-  <link href="https://movida.example.com/api/images/1" rel="self"/>
+  <link href="https://movida/api/images/1" rel="self"/>
   <link href="http://wadus.com/movie.jpg" rel="file"/>
-  <link href="https://movida.example.com/api/titles/45606" rel="content"/>
-  <link href="https://movida.example.com/api/images/1/target_platforms" rel="target_platforms"/>
+  <link href="https://movida/api/titles/45606" rel="content"/>
+  <link href="https://movida/api/images/1/target_platforms" rel="target_platforms"/>
 </image>
 ```
 
@@ -33,7 +33,7 @@ Images are accessed via a Title. Refer to the [Movida Resource: Title page](http
 <?xml version='1.0' encoding='utf-8' ?>
 <title>
   <!-- ... -->
-  <link href="http://movida.example.com/api/titles/45606/images" rel="images"/>
+  <link href="http://movida/api/titles/45606/images" rel="images"/>
   <!-- ... -->
 </title>
 ```
@@ -41,7 +41,7 @@ Images are accessed via a Title. Refer to the [Movida Resource: Title page](http
 If we follow that link we can fetch the list of all images for that title.
 
 ```bash
-$ curl --digest -u robot_user:password https://movida.example.com/api/titles/45606/images
+$ curl --digest -u robot_user:password https://movida/api/titles/45606/images
 ```
 
 ```xml
@@ -57,10 +57,10 @@ $ curl --digest -u robot_user:password https://movida.example.com/api/titles/456
     <file-name>movie.jpg</file-name>
     <file-size type="integer">2345569434</file-size>
     <file-md5>1238791dhskajhfskajsfh</file-md5>
-    <link href="https://movida.example.com/api/images/1" rel="self"/>
+    <link href="https://movida/api/images/1" rel="self"/>
     <link href="http://wadus.com/movie.jpg" rel="file"/>
-    <link href="https://movida.example.com/api/titles/45606" rel="content"/>
-    <link href="https://movida.example.com/api/images/1/target_platforms" rel="target_platforms"/>
+    <link href="https://movida/api/titles/45606" rel="content"/>
+    <link href="https://movida/api/images/1/target_platforms" rel="target_platforms"/>
   </image>
   <image>
     <id type="integer">7</id>
@@ -75,7 +75,7 @@ $ curl --digest -u robot_user:password https://movida.example.com/api/titles/456
     <link href="https://staging-movida.bebanjo.net/api/images/7" rel="self"/>
     <link href="http://wadus.com/dvd_cover.jpg" rel="file"/>
     <link href="https://staging-movida.bebanjo.net/api/titles/45606" rel="content"/>
-    <link href="https://movida.example.com/api/images/7/target_platforms" rel="target_platforms"/>
+    <link href="https://movida/api/images/7/target_platforms" rel="target_platforms"/>
   </image>
 </images>
 ```
@@ -94,7 +94,7 @@ $ cat image.xml
 ```
 
 ```bash
-$ curl -u robot_user:password --digest -H "Content-Type: application/xml" -X POST -d @image.xml "http://movida.example.com/api/titles/45606/images"
+$ curl -u robot_user:password --digest -H "Content-Type: application/xml" -X POST -d @image.xml "http://movida/api/titles/45606/images"
 ```
 
 Movida will return the full XML of the image just created:
@@ -111,10 +111,10 @@ Movida will return the full XML of the image just created:
   <file-name nil="true"></file-name>
   <file-size nil="true"></file-size>
   <file-md5 nil="true"></file-md5>
-  <link href="https://movida.example.com/api/images/1" rel="self"/>
+  <link href="https://movida/api/images/1" rel="self"/>
   <link href="" rel="file"/>
-  <link href="https://movida.example.com/api/titles/45606" rel="content"/>
-  <link href="https://movida.example.com/api/images/1/target_platforms" rel="target_platforms"/>
+  <link href="https://movida/api/titles/45606" rel="content"/>
+  <link href="https://movida/api/images/1/target_platforms" rel="target_platforms"/>
 </image>
 ```
 
@@ -135,7 +135,7 @@ $ cat image.xml
 Now we send the XML as the body of a PUT request to the image’s URL
 
 ```bash
-$ curl -u robot_user:password --digest -H "Content-Type: application/xml" -X PUT -d @image.xml "http://movida.example.com/api/images/1"
+$ curl -u robot_user:password --digest -H "Content-Type: application/xml" -X PUT -d @image.xml "http://movida/api/images/1"
 ```
 
 The PUT request would return the updated XML of the image:
@@ -151,10 +151,10 @@ The PUT request would return the updated XML of the image:
   <file-name>movie.jpg</file-name>
   <file-size nil="true"></file-size>
   <file-md5 nil="true"></file-md5>  
-  <link href="https://movida.example.com/api/images/1" rel="self"/>
+  <link href="https://movida/api/images/1" rel="self"/>
   <link href="http://wadus.com/movie.jpg" rel="file"/>
-  <link href="https://movida.example.com/api/titles/45606" rel="content"/>
-  <link href="https://movida.example.com/api/images/1/target_platforms" rel="target_platforms"/>
+  <link href="https://movida/api/titles/45606" rel="content"/>
+  <link href="https://movida/api/images/1/target_platforms" rel="target_platforms"/>
 </image>
 ```
 ### DELETE an image of a title
@@ -162,7 +162,7 @@ The PUT request would return the updated XML of the image:
 The following example shows how to destroy a particular image. Only a DELETE HTTP request to its URL is required:
 
 ```bash
-$ curl -u robot_user:password --digest -H "Content-Type: application/xml" -X DELETE "http://movida.example.com/api/images/1"
+$ curl -u robot_user:password --digest -H "Content-Type: application/xml" -X DELETE "http://movida/api/images/1"
 ```
 
 The DELETE request doesn’t return anything, as that image is now gone.

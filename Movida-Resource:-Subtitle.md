@@ -14,7 +14,7 @@ This is how a Subtitle looks like when accessed via the Movida API:
   <file-name>subtitle.srt</file-name>
   <file-size type="integer">2345569434</file-size>
   <file-md5>1bbc4c41ea7c9d3a7dc1509727f698b7</file-md5>
-  <link rel="self" href="http://movida.example.com/api/subtitles/13"/>
+  <link rel="self" href="http://movida/api/subtitles/13"/>
   <link rel="file" href="http://wadus.bebanjo.net/subtitle.srt"/>
 </subtitle>
 ```
@@ -27,7 +27,7 @@ Subtitles are accessed via the Rendition they belong to, as in the example below
 <?xml version='1.0' encoding='utf-8' ?>
 <rendition>
  <!-- ... -->
- <link rel="subtitles" href="http://movida.example.com/api/renditions/39/subtitles"/>
+ <link rel="subtitles" href="http://movida/api/renditions/39/subtitles"/>
  <!-- ... -->
 </rendition>
 ```
@@ -35,7 +35,7 @@ Subtitles are accessed via the Rendition they belong to, as in the example below
 If we follow that link we can fetch the list of all subtitles for that rendition:
 
 ```bash
-$ curl --digest -u roboot_user:password https://movida.example.com/api/renditions/39/subtitles
+$ curl --digest -u roboot_user:password https://movida/api/renditions/39/subtitles
 ```
 
 ```xml
@@ -49,7 +49,7 @@ $ curl --digest -u roboot_user:password https://movida.example.com/api/rendition
   <file-name>subtitle.srt</file-name>
   <file-size type="integer">2345569434</file-size>
   <file-md5>1bbc4c41ea7c9d3a7dc1509727f698b7</file-md5>
-  <link rel="self" href="http://movida.example.com/api/subtitles/13"/>
+  <link rel="self" href="http://movida/api/subtitles/13"/>
   <link rel="file" href="http://wadus.bebanjo.net/subtitle.srt"/>
  </subtitle>
  <subtitle>
@@ -60,7 +60,7 @@ $ curl --digest -u roboot_user:password https://movida.example.com/api/rendition
   <file-name>subtitle.srt</file-name>
   <file-size type="integer">2345569433</file-size>
   <file-md5>1bbc4c41ea7c9d3a7dc1509727f698b8</file-md5>
-  <link rel="self" href="http://movida.example.com/api/subtitles/14"/>
+  <link rel="self" href="http://movida/api/subtitles/14"/>
   <link rel="file" href="http://wadus.bebanjo.net/subtitle.srt"/>
  </subtitle>
 </subtitles>
@@ -71,7 +71,7 @@ $ curl --digest -u roboot_user:password https://movida.example.com/api/rendition
 This is how we would recover information about a specific subtitle:
  
 ```bash
-$ curl --digest -u roboot_user:password https://movida.example.com/api/subtitles/23
+$ curl --digest -u roboot_user:password https://movida/api/subtitles/23
 ```
 
 ```xml
@@ -84,7 +84,7 @@ $ curl --digest -u roboot_user:password https://movida.example.com/api/subtitles
  <file-name>subtitle.srt</file-name>
  <file-size type="integer">2345569434</file-size>
  <file-md5>1bbc4c41ea7c9d3a7dc1509727f698b7</file-md5>
- <link rel="self" href="http://movida.example.com/api/subtitles/13"/>
+ <link rel="self" href="http://movida/api/subtitles/13"/>
  <link rel="file" href="http://wadus.bebanjo.net/subtitle.srt"/>
 </subtitle>
 ```
@@ -111,7 +111,7 @@ cat subtitle.xml
 ```
 
 ```bash
-$ curl --digest -u robot_user:password -H "Content-Type: application/xml" -X POST -d @subtitle.xml "https://movida.example.com/api/renditions/39/subtitles"
+$ curl --digest -u robot_user:password -H "Content-Type: application/xml" -X POST -d @subtitle.xml "https://movida/api/renditions/39/subtitles"
 ```
 Movida will return the full XML of the subtitle just created:
 
@@ -125,7 +125,7 @@ Movida will return the full XML of the subtitle just created:
  <file-name>subtitle.srt</file-name>
  <file-size type="integer">2345569434</file-size>
  <file-md5>1bbc4c41ea7c9d3a7dc1509727f698b7</file-md5>
- <link rel="self" href="http://movida.example.com/api/subtitles/13"/>
+ <link rel="self" href="http://movida/api/subtitles/13"/>
  <link rel="file" href="http://wadus.bebanjo.net/subtitle.srt"/>
 </subtitle>
 ```
@@ -147,7 +147,7 @@ cat subtitle_update.xml
 ```
 
 ```bash
-curl --digest -u robot_user:password -H "Content-Type: application/xml" -X PUT -d @subtitle_update.xml "https://movida.example.com/api/subtitles/13"
+curl --digest -u robot_user:password -H "Content-Type: application/xml" -X PUT -d @subtitle_update.xml "https://movida/api/subtitles/13"
 ```
 As always Movida will return the full XML of the subtitle just updated:
 
@@ -161,7 +161,7 @@ As always Movida will return the full XML of the subtitle just updated:
  <file-name>subtitle.srt</file-name>
  <file-size type="integer">2345569434</file-size>
  <file-md5>1bbc4c41ea7c9d3a7dc1509727f698b7</file-md5>
- <link rel="self" href="http://movida.example.com/api/subtitles/13"/>
+ <link rel="self" href="http://movida/api/subtitles/13"/>
  <link rel="file" href="http://wadus.bebanjo.net/subtitle.spa.srt"/>
 </subtitle>
 ```
@@ -171,7 +171,7 @@ As always Movida will return the full XML of the subtitle just updated:
 Also you can delete a subtitle using DELETE request to each subtitle URI:
 
 ```bash
-curl --digest -u robot_user:password -X DELETE "https://movida.example.com/api/subtitles/13"
+curl --digest -u robot_user:password -X DELETE "https://movida/api/subtitles/13"
 ```
 
 ### Valid Attributes 

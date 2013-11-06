@@ -24,7 +24,7 @@ $ cat workflow.xml
 ```
 
 ```bash
-$ curl --digest -u robot_user:password -H "Content-Type: application/xml" -X POST -d @workflow.xml "http://movida.example.com/api/schedulings/46/workflow"
+$ curl --digest -u robot_user:password -H "Content-Type: application/xml" -X POST -d @workflow.xml "http://movida/api/schedulings/46/workflow"
 ```
 
 If everything runs fine, you will get a representation of the Workflow with the status attribute which value is "sent", which means that the Scheduling has been sent to Sequence:
@@ -39,7 +39,7 @@ If everything runs fine, you will get a representation of the Workflow with the 
 After a few seconds you can check for the workflow in the same URL:
 
 ```bash
-$ curl --digest -u robot_user:password -H "Content-Type: application/xml" "http://movida.example.com/api/schedulings/46/workflow"
+$ curl --digest -u robot_user:password -H "Content-Type: application/xml" "http://movida/api/schedulings/46/workflow"
 ```
 
 ```xml

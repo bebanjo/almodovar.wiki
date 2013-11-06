@@ -6,7 +6,7 @@ h3. How to tell if your account uses Movida's Metadata or the New Metadata produ
 
 When accessing a Title or Series through the API, one of the related link nodes you will see is the metadata node, identified by the "rel=metadata" attribute. Like here:
 
-bc. curl --digest -u metadata_testing "https://movida.example.com/api/titles/19430"
+bc. curl --digest -u metadata_testing "https://movida/api/titles/19430"
 
 ```xml
 <?xml version='1.0' encoding='utf-8' ?>
@@ -16,10 +16,10 @@ bc. curl --digest -u metadata_testing "https://movida.example.com/api/titles/194
   <name>Les Exilés</name>
   <episode-number type='integer'>1</episode-number>
   <external-id>SLOSTS5E1</external-id>
-  <link href="https://movida.example.com/api/titles/19430/schedule" rel="schedule"></link>
-  <link href="https://movida.example.com/api/title_groups/3561" rel="series"></link>
-  <link href="https://movida.example.com/api/licensors/214" rel="licensor"></link>
-  <link href="https://movida.example.com/api/titles/19430/metadata" rel="metadata" />
+  <link href="https://movida/api/titles/19430/schedule" rel="schedule"></link>
+  <link href="https://movida/api/title_groups/3561" rel="series"></link>
+  <link href="https://movida/api/licensors/214" rel="licensor"></link>
+  <link href="https://movida/api/titles/19430/metadata" rel="metadata" />
 </title>
 ```
 
@@ -51,7 +51,7 @@ An example of a Metadata information could look like the following:
 
 h3. Updating Metadata
 
-When you issue a GET request to a title's Metadata URL (e.g. https://movida.example.com/api/titles/11824/metadata), you get something like:
+When you issue a GET request to a title's Metadata URL (e.g. https://movida/api/titles/11824/metadata), you get something like:
 
 ```xml
 <metadata type="document">
