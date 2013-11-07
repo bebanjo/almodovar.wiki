@@ -91,7 +91,7 @@ These three parameters can be combined and, when so, only the linear schedulings
 
 The `self` link of a Linear Scheduling contains a URL that will allow us to fetch that individual linear scheduling:
 
-```xml
+```bash
 $ curl --digest -u robot_user:password https://movida.example.com/api/linear_scheduling/1234
 ```
 
