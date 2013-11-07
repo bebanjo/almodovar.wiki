@@ -82,8 +82,8 @@ $ curl --digest -u robot_user http://movida.example.com/api/linear_channels?exte
 
 The `self` link of a Linear Channel contains a URL that will allow us to fetch that individual linear channel:
 
-```xml
-curl --digest -u robot_user:password https://movida.example.com/api/linear_channels/4
+```bash
+$ curl --digest -u robot_user:password https://movida.example.com/api/linear_channels/4
 ```
 
 ```xml
