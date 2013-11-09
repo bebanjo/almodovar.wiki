@@ -116,7 +116,7 @@ To create a Linear Scheduling, you just need to POST the proper XML representati
 For example, this POST would create a Linear Scheduling: (we’ll use curl’s @ option, which reads the data that is to be posted to the URL from a file)
 
 ```bash
-cat payload.xml
+$ cat payload.xml
 ```
 ```xml
 <?xml version="1.0" encoding="UTF-8"?>
@@ -155,7 +155,7 @@ Please, see in a section below a few remarks to bear in mind when creating a Lin
 You can update an existing Linear Scheduling sending a PUT request to the URL of the Linear Scheduling (that you can get from its link `rel="self"`). You only need to include those attributes of the Linear Scheduling that you wish to update:
 
 ```bash
-cat payload.xml
+$ cat payload.xml
 ```
 ```xml
 <?xml version="1.0" encoding="UTF-8"?>
@@ -191,7 +191,7 @@ Please, see in a section below a few remarks to bear in mind when updating a Lin
 You can also delete a Linear Scheduling using a DELETE request to the Linear Scheduling URL:
 
 ```bash
-curl --digest -u robot_user:password -X DELETE "https://movida.example.com/api/linear_schedulings/1234"
+$ curl --digest -u robot_user:password -X DELETE "https://movida.example.com/api/linear_schedulings/1234"
 ```
 
 Please, see in a section below a few remarks to bear in mind when deleting a Linear Scheduling.
