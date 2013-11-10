@@ -45,8 +45,8 @@ $ curl --digest -u robot_user:password https://movida.example.com/api/linear_cha
 <?xml version="1.0" encoding="UTF-8"?>
 <linear-schedulings>
   <total-entries>4304</total-entries>
-  <link rel="next" href="https://movida.bebanjo.net/api/linear_channels/3/linear_schedulings?after=1260"/>
-  <link rel="prev" href="https://movida.bebanjo.net/api/linear_channels/3/linear_schedulings?before=1234"/>
+  <link rel="next" href="https://movida.bebanjo.net/api/linear_channels/3/linear_schedulings?page=1"/>
+  <link rel="prev" href="https://movida.bebanjo.net/api/linear_channels/3/linear_schedulings?page=3"/>
   <linear-scheduling>
     <id type="integer">1234</id>
     <begins-at type="datetime">2010-10-30T10:30:00Z</begins-at>
@@ -73,7 +73,7 @@ $ curl --digest -u robot_user:password https://movida.example.com/api/linear_cha
 
 The list of Linear Schedulings of the Channel will be returned sorted by `begins-at` date.
 
-Note that this is a paginated resource. Only 50 linear_schedulings will be shown in each page. The `total-entries` attribute will indicate the total number of entries and the links `rel="next"` and `rel="prev"` should be used to get the next and the previous pages.
+Note that this is a paginated resource. By default, only 50 linear_schedulings will be included in each page but you can override this default by using the `per_page` parameter described in the next section. The `total-entries` attribute will indicate the total number of entries and the links `rel="next"` and `rel="prev"` should be used to get the next and the previous pages.
 
 #### Accepted Parameters
 
@@ -84,6 +84,8 @@ You can filter the list of Linear Schedulings returned using the following param
 **to** – It will return only Linear Schedulings _starting before_ the given date. The value has to be a valid ISO 8601 datetime (e.g. 2010-10-10T10:30:20Z). The Timezone is optional and when omitted the default timezone of the account will be used. The Time is also optional and when omitted 23:59:59 will be used.
 
 **external_id** – It will return only the Linear Scheduling with the given External ID (if any).
+
+**per_page** – Number of elements returned in each page. The maximum value allowed is 200 and the default is 50.
 
 These three parameters can be combined and, when so, only the Linear Schedulings satisfying _all_ the filters will be returned.
 
