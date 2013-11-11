@@ -2,7 +2,7 @@
 
 ### Introduction
 
-A Linear Scheduling is an entry of the schedule of a [Linear Channel][1]. It represents a program broadcasted in a TV network in a specific time slot. The term Program is used as a synonym of Linear Scheduling in this documentation.
+A Linear Scheduling is an entry of the schedule of a [Linear Channel][1]. It represents a program broadcasted in a TV network in a specific time slot. The term Program can be used as a synonym of Linear Scheduling and it will in this documentation.
 
 Note that only Movida accounts configured for catch-up will expose Linear Schedulings in the API.
 
