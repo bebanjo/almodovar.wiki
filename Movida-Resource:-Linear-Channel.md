@@ -1,3 +1,5 @@
+***NOTE:*** This resource is not yet available in the API and what's described in this document is tentative and subject to change.
+
 ### Introduction
 
 A Linear Channel is a standard channel on a TV network which displays programming sequentially in a non-interactive fashion (i.e. the customer cannot decide what to see when as opposed to in a [VOD Platform][1]). Examples of Linear Channels would be BBC 1, LaSexta or National Geographic.
