@@ -8,6 +8,8 @@
   * [[Events feed|Movida Events Feed]]
   * [[Image|Movida Resource: Image]]
   * [[Licensor|Movida Resource: Licensor]]
+  * [[Linear Channel|Movida Resource: Linear Channel]]
+  * [[Linear Scheduling|Movida Resource: Linear Scheduling]]
   * [[Metadata|Movida Resource: Metadata]]
   * [[Outlet|Movida Resource: Outlet]]
   * [[Platform|Movida Resource: Platform]]

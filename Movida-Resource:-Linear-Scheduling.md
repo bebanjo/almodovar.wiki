@@ -1,3 +1,5 @@
+> ***IMPORTANT:*** This resource is not yet available in the API and what's described in this document is tentative and subject to change.
+
 ### Introduction
 
 A Linear Scheduling is an entry of the schedule of a [Linear Channel][1]. It represents a program broadcasted in a TV network in a specific time slot. The term Program is used as a synonym of Linear Scheduling in this documentation.
