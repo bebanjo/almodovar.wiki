@@ -1,6 +1,6 @@
 ### Introduction
 
-An Availability Window, a.k.a License Window or Right Window, is the period where the current company has granted rights to schedule a Title in one or several Platforms.
+An Availability Window, a.k.a Right Window, is the period where the current company has granted rights to schedule a Title in one or several Platforms.
 
 This is how an Availability Window looks through the API:
 
