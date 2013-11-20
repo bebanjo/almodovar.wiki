@@ -152,3 +152,5 @@ You can also delete an asset using DELETE request to each asset URI:
 ```bash
 curl --digest -u robot_user:password -X DELETE "https://movida.example.com/api/assets/37366"
 ```
+
+Those schedulings and linear schedulings associated to this asset will be updated and associated to no asset.
