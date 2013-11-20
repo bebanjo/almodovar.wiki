@@ -122,9 +122,7 @@ $ curl --digest -u roboot_user:password http://movida.example.com/api/publicatio
 
 ```bash
 $ curl --digest -u roboot_user:password http://movida.example.com/api/publication/33/log
-```
 
-```bash
 Connected to ftp.example.com
 Uploaded HARRYPOTTERW0057946_cover.jpg
 Uploaded HARRYPOTTERW0057946.xml
