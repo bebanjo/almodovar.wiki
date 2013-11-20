@@ -41,7 +41,7 @@ $ curl --digest -u robot_user:password https://movida.example.com/api/brands
   <link rel="next" href="https://movida.bebanjo.net/api/brands?page=1"/>
   <link rel="prev" href="https://movida.bebanjo.net/api/brands?page=3"/>
   <brand>
-  <id type="integer">123</id>
+    <id type="integer">123</id>
     <name>The Wire</name>
     <external-id>TW</external-id>
     <link rel="self" href="https://movida.example.com/api/brands/123"/>
