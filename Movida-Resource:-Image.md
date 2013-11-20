@@ -166,3 +166,5 @@ $ curl -u robot_user:password --digest -H "Content-Type: application/xml" -X DEL
 ```
 
 The DELETE request doesn’t return anything, as that image is now gone.
+
+Deleting an image won't have any side-effect on linked resources such as the title or the series.
