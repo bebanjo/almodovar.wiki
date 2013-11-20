@@ -4,5 +4,4 @@ If you are new to our APIs, you should first read the [[Introduction and Convent
 
 * The [[Movida API]] page
 * The [[Sequence API]] page
-* The [[Metadata API]] page 
 * Or for more info on Almodovar, check out our "Readme":http://github.com/bebanjo/almodovar or his "IMDB page":http://www.imdb.es/name/nm0000264/ :-)
