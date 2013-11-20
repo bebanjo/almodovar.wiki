@@ -21,7 +21,7 @@ This is how a Subtitle looks like when accessed via the Movida API:
 
 ### GET a list of all subtitles for a rendition
 
-Subtitles are accessed via the Rendition they belong to, as in the example below, through the link identified by the rel="subtitles" attribute. Refer to the [[Movida Resource: Rendition]] page to find out how to access a Rendition. 
+Subtitles are accessed via the Rendition they belong to, as in the example below, through the link identified by the `rel="subtitles"` attribute. Refer to the [[Movida Resource: Rendition]] page to find out how to access a Rendition. 
 
 ```xml
 <?xml version='1.0' encoding='utf-8' ?>
