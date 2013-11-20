@@ -1,4 +1,4 @@
-h3. Movida Resource: Metadata
+h3. Introduction
 
 The Metadata resource represents all of the text fields associated to a title or title group, like synopsis, descriptions, compliance information, etc. Those fields can be configured as readonly and, in that case, the tag will contain an attribute named @readonly@ set to "true" (you can see an example above in the tag @rating@).
 
