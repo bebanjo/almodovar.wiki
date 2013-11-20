@@ -29,6 +29,3 @@
   * [[Problem|Sequence Resource: Problem]]
   * [[Task|Sequence Resource: Task]]
   * [[Events feed|Sequence Events Feed]]
-6. [[Metadata API]]
-  * [[Logiways profile|Metadata API: Logiways profile]]
-  * [[Use Case: Accessing Metadata through the Schedule]]
