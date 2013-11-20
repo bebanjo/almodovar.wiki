@@ -106,3 +106,5 @@ $ curl -u robot_user:password --digest -H "Content-Type: application/xml" -X DEL
 ```
 
 The DELETE request doesn’t return anything, as that target platform is now gone.
+
+Deleting a target platform doesn't delete the targeted content nor the platform.
