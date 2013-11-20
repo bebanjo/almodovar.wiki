@@ -2,11 +2,13 @@ h3. Introduction
 
 A Licensor of a given Title is normally the rights owner, the company who is licensing the rights for that particular title. Currently, the Licensor is only informational and it is not required in Movida - the name is the only attribute stored at the moment. This is how it looks like:
 
-bc. <licensor>
+```xml
+<licensor>
   <id type="integer">5</id>
   <name>Disney</name>
   <link rel="self" href="https://movida.example.com/api/licensors/5"/>
 </licensor>
+```
 
 h3. GET a List of all licensors
 
@@ -16,7 +18,8 @@ bc. $ curl --digest -u robot:password "https://movida.example.com/api/licensors"
 
 Which would return:
 
-bc. <?xml version="1.0" encoding="UTF-8"?>
+```xml
+<?xml version="1.0" encoding="UTF-8"?>
 <licensors type="array">
   <licensor>
     <id type="integer">3</id>
@@ -34,6 +37,7 @@ bc. <?xml version="1.0" encoding="UTF-8"?>
     <link rel="self" href="http://movida.example.com/api/licensors/4"/>
   </licensor>
 </licensors>
+```
 
 h3. Finding a specific licensor
 
@@ -43,7 +47,8 @@ bc. $ curl --digest -u robot:password "https://movida.example.com/api/licensors?
 
 Which would return:
 
-bc. <?xml version="1.0" encoding="UTF-8"?>
+```xml
+<?xml version="1.0" encoding="UTF-8"?>
 <licensors type="array">
   <licensor>
     <id type="integer">5</id>
@@ -51,6 +56,7 @@ bc. <?xml version="1.0" encoding="UTF-8"?>
     <link rel="self" href="http://movida.example.com/api/licensors/5"/>
   </licensor>
 </licensors>
+```
 
 h3. Creating a new Licensor
 
@@ -67,10 +73,12 @@ bc. curl --digest -u robot:secret -H "Content-Type: application/xml" -X POST -d 
 
 Which will return the XML of the newly created licensor:
 
-bc. <?xml version="1.0" encoding="UTF-8"?>
+```xml
+<?xml version="1.0" encoding="UTF-8"?>
 <licensor>
   <id type="integer">6</id>
   <name>Paramount</name>
   <link rel="self" href="http://movida.example.com/api/licensors/6"/>
 </licensor>
+```
 
