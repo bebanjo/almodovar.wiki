@@ -4,27 +4,33 @@ The Schedule is a very special resource. It contains all of the 'schedulings' or
 
 This is how the schedule, as seen from a platform looks:
 
-bc. <?xml version='1.0' encoding='utf-8' ?>
+```xml
+<?xml version='1.0' encoding='utf-8' ?>
 <schedule>
   <link href="https://movida.example.com/api/platforms/1/schedule/schedulings" rel="schedulings"></link>
   <link href="https://movida.example.com/api/platforms/1" rel="platform"></link>
 </schedule>
+```
 
 This is how it would look, if you would access the schedule of a title group:
 
-bc. <?xml version='1.0' encoding='utf-8' ?>
+```xml
+<?xml version='1.0' encoding='utf-8' ?>
 <schedule>
   <link href="https://movida.example.com/api/title_groups/181/schedule/schedulings" rel="schedulings"></link>
   <link href="https://movida.example.com/api/title_groups/181" rel="title_group"></link>
 </schedule>
+```
 
 And finally, from a title:
 
-bc. <?xml version='1.0' encoding='utf-8' ?>
+```xml
+<?xml version='1.0' encoding='utf-8' ?>
 <schedule>
   <link href="https://movida.example.com/api/titles/578/schedule/schedulings" rel="schedulings"></link>
   <link href="https://movida.example.com/api/titles/578" rel="title"></link>
 </schedule>
+```
 
 Notice how, in each case, it references its "scope"; whether you are looking at the schedule of a platform, a title or a title group.
 
@@ -34,7 +40,8 @@ bc. $ curl --digest -u bapi http://movida.example.com/api/titles/578/schedule?ex
 
 Would yield something like:
 
-bc. <?xml version='1.0' encoding='utf-8' ?>
+```xml
+<?xml version='1.0' encoding='utf-8' ?>
 <schedule>
   <link href="https://movida.example.com/api/titles/578/schedule/schedulings" rel="schedulings">
     <schedulings type="array">
@@ -43,3 +50,4 @@ bc. <?xml version='1.0' encoding='utf-8' ?>
   </link>
   <link href="https://movida.example.com/api/titles/578" rel="title"></link>
 </schedule>
+```
