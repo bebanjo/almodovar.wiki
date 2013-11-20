@@ -135,7 +135,7 @@ In case your company is using BeBanjo's Sequence product, in each scheduling you
 
 Please refer to [[Movida-Resource:-Workflow]] for more details about that link.
 
-h4. DELETE a scheduling
+h3. DELETE a scheduling
 
 The following example shows how to destroy a particular scheduling. Only a DELETE HTTP request to its URL is required:
 
