@@ -1,6 +1,6 @@
 ## Introduction
 
-A title_group is exactly that, a group of titles. Currently in Movida there are two types:
+A Title Group is exactly that, a group of titles. Currently in Movida there are two types:
 
 ### series 
 
@@ -381,6 +381,9 @@ $ curl -u robot:yourpassword --digest -H "Content-Type: application/xml" -X PUT 
 ```bash
 $ curl -u robot:yourpassword --digest -H "Content-Type: application/xml" -X DELETE "http://movida.example.com/api/title_groups/9"
 ```
+
+If the Title Group removed is a *series*, the episodes associated to it will be removed.
+
 
 ## Series and Brands
 
