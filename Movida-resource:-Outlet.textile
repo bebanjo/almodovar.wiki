@@ -2,7 +2,7 @@ h3. Introduction
 
 An Outlet represents the means by which Movida talks to a particular real Platform.
 
-In Movida land, an oulets looks like this:
+In Movida land, an oulet looks like this:
 
 bc. <?xml version='1.0' encoding='utf-8' ?>
 <outlet>
