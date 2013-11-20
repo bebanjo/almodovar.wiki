@@ -384,4 +384,26 @@ $ curl -u robot:yourpassword --digest -H "Content-Type: application/xml" -X DELE
 
 ## Series and Brands
 
-Series (i.e. Title Groups where `title_group_type=series`) can optionally belong to a [[Brand|Movida Resource: Brand]].
+> ***IMPORTANT:*** What it is described in this section is not yet available in the API and it is tentative and subject to change.
+
+Series (i.e. Title Groups where `title_group_type=series`) can optionally belong to a [[Brand|Movida Resource: Brand]]. This is how a Series belonging to a Brand will look like in the API:
+
+```xml
+<?xml version="1.0" encoding="UTF-8"?>
+<title-group>
+  <id type="integer">9</id>
+  <name>IT Crowd Season 1</name>
+  <external-id>12300000</external-id>
+  <title-group-type>series</title-group-type>
+  <link rel="brand" href="http://movida.example.com/api/brands/123"/>
+  <link rel="titles" href="http://movida.example.com/api/title_groups/9/titles"/>
+  <link rel="schedule" href="http://movida.example.com/api/title_groups/9/schedule"/>
+  <link rel="self" href="http://movida.example.com/api/title_groups/9"/>
+  <link rel="metadata" href="http://movida.example.com/api/title_groups/9/metadata"/>
+  <link rel="images" href="http://movida.example.com/api/title_groups/9/images"/>
+</title-group>
+```
+
+Note the additional link `rel="brands"` only present when the Title Group is a Series belonging to a Brand.
+
+You can make a Series belong to a Brand using the API just by including the link `rel="brand"` pointing to an existing Brand when you create or update the Title Group as described earlier in this page. Alternatively, if you create the Title Group by POSTing the XML representation of a Series to the link `rel="series"` of an existing Brand, then the new Series created will belong to that Brand.
