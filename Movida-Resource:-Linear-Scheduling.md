@@ -89,7 +89,7 @@ You can filter the list of Linear Schedulings returned using the following param
 
 **per_page** – Number of elements returned in each page. The maximum value allowed is 200 and the default is 50.
 
-These three parameters can be combined and, when so, only the Linear Schedulings satisfying _all_ the filters will be returned.
+The three first parameters can be combined and, when so, only the Linear Schedulings satisfying _all_ the filters will be returned.
 
 ### GET a single Linear Scheduling given its URL
 
