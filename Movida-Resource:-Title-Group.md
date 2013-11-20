@@ -407,6 +407,6 @@ Series (i.e. Title Groups where `title_group_type=series`) can optionally belong
 </title-group>
 ```
 
-Note the additional link `rel="brands"` only present when the Title Group is a Series belonging to a Brand.
+Note the additional link `rel="brand"` only present when the Title Group is a Series belonging to a Brand.
 
 You can make a Series belong to a Brand using the API just by including the link `rel="brand"` pointing to an existing Brand when you create or update the Title Group as described earlier in this page. Alternatively, if you create the Title Group by POSTing the XML representation of a Series to the link `rel="series"` of an existing Brand, then the new Series created will belong to that Brand.
