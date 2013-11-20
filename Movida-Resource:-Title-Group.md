@@ -382,7 +382,7 @@ $ curl -u robot:yourpassword --digest -H "Content-Type: application/xml" -X PUT 
 $ curl -u robot:yourpassword --digest -H "Content-Type: application/xml" -X DELETE "http://movida.example.com/api/title_groups/9"
 ```
 
-If the Title Group removed is a *series*, the episodes associated to it will be removed.
+If the type of the Title Group removed is *series*, then associated episodes will also be removed.
 
 
 ## Series and Brands
