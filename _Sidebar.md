@@ -5,7 +5,6 @@
   * [[Asset|Movida Resource: Asset]]
   * [[Audio Track|Movida Resource: Audio Track]]
   * [[Availability Window|Movida Resource: Availability Window]]
-  * [[Brand|Movida Resource: Brand]]
   * [[Events feed|Movida Events Feed]]
   * [[Image|Movida Resource: Image]]
   * [[Licensor|Movida Resource: Licensor]]

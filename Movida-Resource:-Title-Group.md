@@ -1,14 +1,15 @@
-h2. Introduction
+## Introduction
 
 A title_group is exactly that, a group of titles. Currently in Movida there are two types:
 
-h3. series 
+### series 
 
 This is generally a "season", and a title can only belong to one series. An example would be "Season 1 of CSI: Crime Scene Investigation". A specific episode (say, where Grissom, through a long shot extrapolation discovers who the killer was), can only belong to one season at a time. Hmmm... Ok, bad example. 
 
 It looks like this (notice the title-group-type):
 
-bc. <title-group>
+```xml
+<title-group>
   <id type='integer'>180</id>
   <name>CSI: Crime Scene Investigation</name>
   <external-id>14320</external-id>
@@ -18,14 +19,16 @@ bc. <title-group>
   <link href="https://movida.example.com/api/title_groups/180/metadata" rel="metadata"></link>
   <link href="https://movida.example.com/api/title_groups/180/images" rel="images"></link>
 </title-group>
+```
 
-h3. title_group 
+### title_group 
 
 This is a generic group of titles, and a title can belong or not to one or many title groups. Like this, Movida enables its users to package titles of different series together so that they can be scheduled on VoD. An example would be "CSI: Trilogy", an special that contains three episodes, one from each strand (Vegas, Miami and New York). Those episodes belong to their specific series, but they can be packaged in various ways.
 
 It looks like this:
 
-bc. <title-group>
+```xml
+<title-group>
   <id type='integer'>215</id>
   <name>CSI: Trilogies</name>
   <external-id></external-id>
@@ -35,20 +38,24 @@ bc. <title-group>
   <link href="https://movida.example.com/api/title_groups/215/metadata" rel="metadata"></link>
   <link href="https://movida.example.com/api/title_groups/215/images" rel="images"></link>
 </title-group>
+```
 
-h2. Accessing Title Groups
+## Accessing Title Groups
 
 Title groups can be accessed always by navigating the corresponding nodes, and the current options are:
 
-h3. GET A list of all title groups
+### GET A list of all title groups
 
 To returns a list of all title groups in your account (this can be a bit massive - note that at the moment there is no paging available), it would go like this:
 
-bc. $ curl --digest -u robot_user https://movida.example.com/api/title_groups
+```bash
+$ curl --digest -u robot_user https://movida.example.com/api/title_groups
+```
 
 And would yield something like:
 
-bc. <?xml version='1.0' encoding='utf-8' ?>
+```xml
+<?xml version='1.0' encoding='utf-8' ?>
 <title-groups type='array'>
   <title-group>
     <id type='integer'>1</id>
@@ -71,18 +78,22 @@ bc. <?xml version='1.0' encoding='utf-8' ?>
     <link href="https://movida.example.com/api/title_groups/2/images" rel="images"></link>
   </title-group>
 </title-groups>
+```
 
-h4. Accepted Parameters
+#### Accepted Parameters
 
-*external_id* - You can filter the list of title groups by passing in an external_id. Because Movida was designed to integrate with external content management systems, it has an attribute called 'external_id' for every series and every title. This attribute can be used to store the ID of that specific item in an external system.
+**external_id** - You can filter the list of title groups by passing in an external_id. Because Movida was designed to integrate with external content management systems, it has an attribute called 'external_id' for every series and every title. This attribute can be used to store the ID of that specific item in an external system.
 
 If you needed to access a title_group by external_id, you can do so by passing the parameter external_id to the list of title_groups, like this:
 
-bc. $ curl --digest -u robot_user https://movida.example.com/api/title_groups?external_id=11523
+```bash
+$ curl --digest -u robot_user https://movida.example.com/api/title_groups?external_id=11523
+```
 
 Which would filter by the passed external_id like:
 
-bc. <?xml version='1.0' encoding='utf-8' ?>
+```xml
+<?xml version='1.0' encoding='utf-8' ?>
 <title-groups type='array'>
   <title-group>
     <id type='integer'>2</id>
@@ -95,14 +106,18 @@ bc. <?xml version='1.0' encoding='utf-8' ?>
     <link href="https://movida.example.com/api/title_groups/2/images" rel="images"></link> 
   </title-group>
 </title_groups>
+```
 
-h3. GET a specific title group
+### GET a specific title group
 
 This is a good way to recover information about a specific title_group. We recommend that you use its full URL as the ID that you store in your systems, if you ever need to re-access it. Following the previous example:
 
-bc. $ curl --digest -u robot_user https://movida.example.com/api/title_groups/2
+```bash
+$ curl --digest -u robot_user https://movida.example.com/api/title_groups/2
+```
 
-bc. <?xml version='1.0' encoding='utf-8' ?>
+```xml
+<?xml version='1.0' encoding='utf-8' ?>
 <title-group>
   <id type='integer'>2</id>
   <name>Peppa Pig: S02</name>
@@ -113,14 +128,18 @@ bc. <?xml version='1.0' encoding='utf-8' ?>
   <link href="https://movida.example.com/api/title_groups/2/metadata" rel="metadata"></link>
   <link href="https://movida.example.com/api/title_groups/2/images" rel="images"></link>
 </title-group>
+```
 
 Remember you can use the 'expand me some nodes trick' if you want to, for instance, find out what is the schedule of a particular title_group
 
-bc. $ curl --digest -u robot_user https://movida.example.com/api/title_groups/2?expand=schedule,schedulings
+```bash
+$ curl --digest -u robot_user https://movida.example.com/api/title_groups/2?expand=schedule,schedulings
+```
 
 This would expand the 'rel=schedule' link, and then would also expand the 'rel=schedulings' link inside the schedule, yielding something like:
 
-bc. <?xml version='1.0' encoding='utf-8' ?>
+```xml
+<?xml version='1.0' encoding='utf-8' ?>
 <title-group>
   <id type='integer'>2</id>
   <name>Peppa Pig: S02</name>
@@ -144,29 +163,46 @@ bc. <?xml version='1.0' encoding='utf-8' ?>
     </link>
   </link>
 </title-group>
+```
 
-h2. Creating title groups
+## Creating title groups
 
-Creating new title groups is easy, you just have to post a title group resource (like the ones you get when retrieving title groups) to the URL of a @link@ whose @rel@ is @title_groups@, like the one you'll find in the API root:
+Creating new title groups is easy, you just have to post a title group resource (like the ones you get when retrieving title groups) to the URL of a `link` whose `rel` is `title_groups`, like the one you'll find in the API root:
 
-bc. $ curl -u robot:yourpassword --digest "http://localhost:3000/api"
+```bash
+$ curl -u robot:yourpassword --digest "http://localhost:3000/api"
+```
+
+```xml
 <?xml version="1.0" encoding="UTF-8"?>
 <movida>
   <link rel="titles" href="http://localhost:3000/api/titles"/>
   <link rel="platforms" href="http://localhost:3000/api/platforms"/>
   <link rel="title_groups" href="http://localhost:3000/api/title_groups"/>
   <link rel="schedule" href="http://localhost:3000/api/schedule"/>
+  <!-- ... -->
 </movida>
+```
 
-The only mandatory field is the name of the title group, all the rest of the fields are optional (but remember that @title-group-type@ defaults to @title_group@).
+The only mandatory field is the name of the title group, all the rest of the fields are optional (but remember that `title-group-type` defaults to `title_group`).
 
-So we can create a new empty title group just like this (we'll be using curl's @@@ option, which reads data to be posted from a file):
+So we can create a new empty title group just like this (we'll be using curl's `@` option, which reads data to be posted from a file):
 
-bc. $ cat title_group.xml 
+```bash
+$ cat title_group.xml 
+```
+
+```xml
 <title-group>
   <name>The Best War Movies</name>
 </title-group>
+```
+
+```bash
 $ curl -u robot:yourpassword --digest -H "Content-Type: application/xml" -X POST -d @title_group.xml "http://movida.example.com/api/title_groups"
+```
+
+```xml
 <?xml version="1.0" encoding="UTF-8"?>
 <title-group>
   <id type="integer">4</id>
@@ -179,15 +215,26 @@ $ curl -u robot:yourpassword --digest -H "Content-Type: application/xml" -X POST
   <link rel="metadata" href="http://movida.example.com/api/title_groups/4/metadata"/>
   <link rel="images" href="https://movida.example.com/api/title_groups/4/images"/>
 </title-group>
+```
 
-In the case of a series, we just need to add the proper @type@:
+In the case of a series, we just need to add the proper `type`:
 
-bc. $ cat series.xml 
+```bash
+$ cat series.xml 
+```
+
+```xml
 <title-group>
   <name>IT Crowd</name>
   <title-group-type>series</title-group-type>
 </title-group>
+```
+
+```bash
 $ curl -u robot:yourpassword --digest -H "Content-Type: application/xml" -X POST -d @series.xml "http://movida.example.com/api/title_groups"
+```
+
+```xml
 <?xml version="1.0" encoding="UTF-8"?>
 <title-group>
   <id type="integer">6</id>
@@ -200,12 +247,17 @@ $ curl -u robot:yourpassword --digest -H "Content-Type: application/xml" -X POST
   <link rel="metadata" href="http://movida.example.com/api/title_groups/6/metadata"/>
   <link rel="images" href="http://movida.example.com/api/title_groups/6/images"/>
 </title-group>
+```
 
-h3. Creating series with episodes
+### Creating series with episodes
 
-In the case of a series, you can include the episodes and create them all together with the series. It can be done in a similar fashion to expanding the @titles@ link when fetching a series:
+In the case of a series, you can include the episodes and create them all together with the series. It can be done in a similar fashion to expanding the `titles` link when fetching a series:
 
-bc. $ cat series.xml
+```bash
+$ cat series.xml
+```
+
+```xml
 <title-group>
   <name>IT Crowd</name>
   <title-group-type>series</title-group-type>
@@ -230,7 +282,13 @@ bc. $ cat series.xml
     </titles>
   </link>
 </title-group>
+```
+
+```bash
 $ curl -u robot:yourpassword --digest -H "Content-Type: application/xml" -X POST -d @series.xml "http://movida.example.com/api/title_groups?expand=titles"
+```
+
+```xml
 <?xml version="1.0" encoding="UTF-8"?>
 <title-group>
   <id type="integer">9</id>
@@ -285,16 +343,27 @@ $ curl -u robot:yourpassword --digest -H "Content-Type: application/xml" -X POST
   <link rel="metadata" href="http://movida.example.com/api/title_groups/9/metadata"/>
   <link rel="images" href="http://movida.example.com/api/title_groups/9/images"/>
 </title-group>
+```
 
-h2. Updating and deleting title groups
+## Updating and deleting title groups
 
 As our [[Introduction and Conventions]] suggests, you can update and delete title groups issuing PUT and DELETE requests to each title groups URL:
 
-bc. $ cat series.xml 
+```bash
+$ cat series.xml 
+```
+
+```xml
 <title-group>
   <name>IT Crowd Season 1</name>
 </title-group>
+```
+
+```bash
 $ curl -u robot:yourpassword --digest -H "Content-Type: application/xml" -X PUT -d @series.xml "http://movida.example.com/api/title_groups/9"
+```
+
+```xml
 <?xml version="1.0" encoding="UTF-8"?>
 <title-group>
   <id type="integer">9</id>
@@ -307,5 +376,12 @@ $ curl -u robot:yourpassword --digest -H "Content-Type: application/xml" -X PUT 
   <link rel="metadata" href="http://movida.example.com/api/title_groups/9/metadata"/>
   <link rel="images" href="http://movida.example.com/api/title_groups/9/images"/>
 </title-group>
+```
 
-bc. $ curl -u robot:yourpassword --digest -H "Content-Type: application/xml" -X DELETE "http://movida.example.com/api/title_groups/9"
+```bash
+$ curl -u robot:yourpassword --digest -H "Content-Type: application/xml" -X DELETE "http://movida.example.com/api/title_groups/9"
+```
+
+## Series and Brands
+
+Series (i.e. Title Groups where `title_group_type=series`) can optionally belong to a [[Brand|Movida Resource: Brand]].
