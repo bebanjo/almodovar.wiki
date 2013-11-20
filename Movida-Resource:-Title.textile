@@ -4,7 +4,8 @@ A title is an individual title, like a specific program or movie, or an episode 
 
 It looks like this:
 
-bc. <?xml version="1.0" encoding="UTF-8"?>
+```xml
+<?xml version="1.0" encoding="UTF-8"?>
 <title>
   <id type="integer">1</id>
   <title>Forrest Gump</title>
@@ -18,6 +19,7 @@ bc. <?xml version="1.0" encoding="UTF-8"?>
   <link href="http://movida.example.com/api/titles/1/images" rel="images"/>
   <link href="http://movida.example.com/api/titles/1/metadata" rel="metadata"/>
 </title>
+```
 
 As you can see, a title has a schedule (which will contain all of the instances of that title in any of the available VoD platforms), and it also references its "series", its "licensor" and its "metadata". The "self" link is pointing to the title itself, and it is a unique URL that will not change overtime.
 
@@ -29,7 +31,8 @@ bc. $ curl --digest -u robot_user http://movida.example.com/api/titles
 
 And would yield something like:
 
-bc. <?xml version='1.0' encoding='utf-8' ?>
+```xml
+<?xml version='1.0' encoding='utf-8' ?>
 <titles type='array'>
   <title>
     <id type="integer">73</id>
@@ -58,6 +61,7 @@ bc. <?xml version='1.0' encoding='utf-8' ?>
     <link href="http://movida.example.com/api/titles/30391/metadata" rel="metadata"/>
   </title>
 </titles>
+```
 
 h4. Accepted Parameters
 
@@ -69,7 +73,8 @@ bc. $ curl --digest -u robot_user http://movida.example.com/api/titles?external_
 
 Which would filter by the passed external_id like:
 
-bc. <?xml version="1.0" encoding="UTF-8"?>
+```xml
+<?xml version="1.0" encoding="UTF-8"?>
 <titles type="array">
   <title>
     <id type="integer">73</id>
@@ -86,6 +91,7 @@ bc. <?xml version="1.0" encoding="UTF-8"?>
     <link href="http://movida.example.com/api/titles/73/metadata" rel="metadata"/>
   </title>
 </titles>
+```
 
 h3. GET a specific title
 
@@ -93,7 +99,8 @@ This is a good way to recover information about a specific title. We recommend t
 
 bc. $ curl --digest -u robot_user http://movida.example.com/api/titles/73
 
-bc. <?xml version='1.0' encoding='utf-8' ?>
+```xml
+<?xml version='1.0' encoding='utf-8' ?>
 <title>
   <id type="integer">73</id>
   <title>E01, Episode 1</title>
@@ -109,6 +116,7 @@ bc. <?xml version='1.0' encoding='utf-8' ?>
   <link href="http://movida.example.com/api/titles/73/images" rel="images"/>
   <link href="http://movida.example.com/api/titles/73/metadata" rel="metadata"/>
 </title>
+```
 
 Remember you can use the 'expand me some nodes trick' if you want to, for instance, find out what is the schedule of a particular title
 
@@ -116,7 +124,8 @@ bc. $ curl --digest -u robot_user http://movida.example.com/api/titles/73?expand
 
 This would expand the 'rel=schedule' link, and then would also expand the 'rel=schedulings' link inside the schedule, yielding something like:
 
-bc. <?xml version="1.0" encoding="UTF-8"?>
+```xml
+<?xml version="1.0" encoding="UTF-8"?>
 <title>
   <id type="integer">73</id>
   <title>E01, Episode 1</title>
@@ -153,6 +162,7 @@ bc. <?xml version="1.0" encoding="UTF-8"?>
   <link href="http://movida.example.com/api/titles/73/images" rel="images"/>
   <link href="http://movida.example.com/api/titles/73/metadata" rel="metadata"/>
 </title>
+```
 
 h3. Creating titles
 
@@ -161,11 +171,14 @@ For creating titles, you just need to POST a proper XML title representation (si
 For example, this POST would create a film (we'll use curl's @@@ option, which reads data to be posted from a file):
 
 bc. $ cat title.xml 
+
+```xml
 <title>
   <name>13 Assassins</name>
   <external-id>123456</external-id>
   <link rel="licensor" href="http://movida.example.com/api/licensors/4"/>
 </title>
+```
 
 Note that the licensor URL must be of one licensor that already exists in the system, otherwise it will default to "No Licensor", since it is optional. See how to create licensors in the [[Movida Resource: Licensor]] page
 
@@ -173,7 +186,8 @@ bc. $ curl -u robot:yourpassword --digest -H "Content-Type: application/xml" -X 
 
 Movida will return the full XML of the title just created:
 
-bc. <?xml version="1.0" encoding="UTF-8"?>
+```xml
+<?xml version="1.0" encoding="UTF-8"?>
 <title>
   <id type="integer">4</id>
   <title>13 Assassins</title>
@@ -185,15 +199,19 @@ bc. <?xml version="1.0" encoding="UTF-8"?>
   <link rel="images"   href="http://movida.example.com/api/titles/4/images"/>
   <link rel="metadata" href="http://movida.example.com/api/titles/4/metadata"/>
 </title>
+```
 
 And, to create an episode of a series, you only need to POST the title XML to the "titles" URL for a given series. Assuming the URL for the episodes of a series is @http://localhost:3000/api/title_groups/1/titles@) and the following XML:
 
 bc. $ cat episode.xml 
+
+```xml
 <title>
   <name>Episode 1</name>
   <external-id>123456</external-id>
   <episode-number>1</episode-number>
 </title>
+```
 
 The following command would create it as part of the series' episodes:
 
@@ -201,7 +219,8 @@ bc. $ curl -u robot:yourpassword --digest -H "Content-Type: application/xml" -X 
 
 This would return the XML of the new episode - note how it references the series we've just associated it to:
 
-bc. <?xml version="1.0" encoding="UTF-8"?>
+```xml
+<?xml version="1.0" encoding="UTF-8"?>
 <title>
   <id type="integer">30392</id>
   <title>E01, Episode 1</title>
@@ -217,15 +236,19 @@ bc. <?xml version="1.0" encoding="UTF-8"?>
   <link href="http://movida.example.com/api/titles/30392/images" rel="images"/>
   <link href="http://movida.example.com/api/titles/30392/metadata" rel="metadata"/>
 </title>
+```
 
 h3. Updating titles
 
 You can update titles issuing a PUT request to the URL of a given title, as the following example illustrates. This example only updates the title's name, but also the external-id, the licensor and the episode number can be updated.
 
 bc. $ cat title.xml 
+
+```xml
 <title>
   <name>13 Assassins (English version)</name>
 </title>
+```
 
 Now we send the XML as the body of a PUT request to the title's URL
 
@@ -233,7 +256,7 @@ bc. $ curl -u robot:yourpassword --digest -H "Content-Type: application/xml" -X 
 
 The PUT request would return the updated XML of the title:
 
-bc. <?xml version="1.0" encoding="UTF-8"?>
+```xml
 <?xml version="1.0" encoding="UTF-8"?>
 <title>
   <id type="integer">4</id>
@@ -248,6 +271,7 @@ bc. <?xml version="1.0" encoding="UTF-8"?>
   <link href="http://movida.example.com/api/titles/4/images" rel="images"/>
   <link href="http://movida.example.com/api/titles/4/metadata" rel="metadata"/>
 </title>
+```
 
 h4. Deleting titles
 
@@ -256,3 +280,10 @@ The following example shows how to destroy a particular title. Only a DELETE HTT
 bc. $ curl -u robot:yourpassword --digest -H "Content-Type: application/xml" -X DELETE "http://movida.example.com/api/titles/4"
 
 The DELETE request doesn't return anything, as that title is now gone.
+
+Deleting a title causes some of its related resources to be removed:
+
+  * linear schedulings
+  * schedulings
+  * assets
+  * availability windows
