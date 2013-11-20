@@ -160,6 +160,10 @@ You can also delete an audio track using DELETE request to each audio track URI:
 curl --digest -u robot_user:password -X DELETE "https://movida.example.com/api/audio_tracks/17"
 ```
 
+The DELETE request doesn’t return anything, as that audio track is now gone.
+
+Deleting an audio track won't have any side-effect on the parent rendition.
+
 ### Valid Attributes 
 
 The 'language' attribute is validated and mandatory. List of possible languages as per ISO ISO 639-2/T codes by name. 
