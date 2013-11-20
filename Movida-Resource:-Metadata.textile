@@ -1,30 +1,3 @@
-h3. Important!!
-
-Movida has some basic support for Metadata, including API support, which is what we describe in this page. However, we are currently developing a whole new Metadata product that can be used as an extension to Movida. This new product is already being used by some of our customers; if you are one of them and you are interested in the APIs for it, you should head to [[Metadata API]] page instead. If you are not sure, read on.
-
-h3. How to tell if your account uses Movida's Metadata or the New Metadata product.
-
-When accessing a Title or Series through the API, one of the related link nodes you will see is the metadata node, identified by the "rel=metadata" attribute. Like here:
-
-bc. curl --digest -u metadata_testing "https://movida.example.com/api/titles/19430"
-
-```xml
-<?xml version='1.0' encoding='utf-8' ?>
-<title>
-  <id type='integer'>19430</id>
-  <title>E01, Les Exilés</title>
-  <name>Les Exilés</name>
-  <episode-number type='integer'>1</episode-number>
-  <external-id>SLOSTS5E1</external-id>
-  <link href="https://movida.example.com/api/titles/19430/schedule" rel="schedule"></link>
-  <link href="https://movida.example.com/api/title_groups/3561" rel="series"></link>
-  <link href="https://movida.example.com/api/licensors/214" rel="licensor"></link>
-  <link href="https://movida.example.com/api/titles/19430/metadata" rel="metadata" />
-</title>
-```
-
-Notice the URL, which points to Movida. Accessing that URL will show you Movida's Metadata (example at the end of this page). For an example of the how it would look like when using BeBanjo's new metadata product, go to the [[Metadata API]] page
-
 h3. Movida Resource: Metadata
 
 The Metadata resource represents all of the text fields associated to a title or title group, like synopsis, descriptions, compliance information, etc. Those fields can be configured as readonly and, in that case, the tag will contain an attribute named @readonly@ set to "true" (you can see an example above in the tag @rating@).
