@@ -205,7 +205,9 @@ Movida will return the full XML of the title just created:
 
 h4. Creating an episode to an existing series
 
-To create an episode of a series, you only need to POST the title XML to the "titles" URL for a given series. Assuming the URL for the episodes of a series is @http://localhost:3000/api/title_groups/1/titles@) and the following XML:
+To create an episode of a series, you only need to POST the title XML to the URL in the link @rel=titles@ of the series you want to add the episode to. 
+
+Assuming the URL for the episodes of a series is @http://localhost:3000/api/title_groups/1/titles@ and the following XML:
 
 bc. $ cat episode.xml 
 
