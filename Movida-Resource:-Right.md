@@ -10,18 +10,18 @@ Given an existing Deal, for example:
 
 ```xml
 <deal>
-  <id type="integer">123</id>
+  <id type="integer">2</id>
   <name>Marvel Deal 2013</name>
   <external-id>Marvel2013</external-id>
   <right-type>archive</right-type>
-  <link rel="self" href="https://movida.example.com/deals/123"/>
-  <link rel="rights" href="https://movida.example.com/deals/123/rights"/>
+  <link rel="self" href="https://movida.example.com/deals/2"/>
+  <link rel="rights" href="https://movida.example.com/deals/2/rights"/>
 </deal>
 ```
 
 All the rights of that deal can be obtained by following the link `rel="rights"`:
 
-`curl --digest -u robot_user https://movida.example.com/api/deals/123/rights`
+`curl --digest -u robot_user https://movida.example.com/api/deals/2/rights`
 
 ```xml
 <rights type="array">
