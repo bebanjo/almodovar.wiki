@@ -11,16 +11,58 @@ This is how a Deal looks through the API:
   <id type="integer">123</id>
   <name>Marvel Deal 2013</name>
   <external-id>Marvel2013</external-id>
-  <archive_fixed_end>false</archive_fixed_end>
-  <archive_starts_on type="datetime">2008-10-01T00:00:00+01:00</archive_starts_on>
-  <archive_ends_on type="datetime">2013-10-01T00:00:00+01:00</archive_ends_on>
-  <requirements>
-    <requirement type="business_model">SVoD</requirement>
-    <requirement type="business_model">DTO</requirement>
-  </requirements>
-  <platform-scope>any</platform-scope>
-  <specific-platforms type="array"></specific-platforms>
-  <link rel="self" href="https://movida.example.com/api/deals/123"/>
-  <link rel="licensor" href="http://movida.example.com/api/licensors/114"/>
+  <right-type>archive</right-type>
+  <link rel="self" href="https://movida.example.com/deals/123"/>
+  <link rel="rights" href="https://movida.example.com/deals/123/rights"/>
+</deal>
+```
+
+h3. GET a List of all deals
+
+As you would expect, just do a GET to /api/deals:
+
+bc. curl --digest -u robot_user https://movida.example.com/api/deals
+
+And:
+
+```xml
+<?xml version='1.0' encoding='utf-8' ?>
+<deals type='array'>
+  <deal>
+    <id type="integer">2</id>
+    <name>Marvel Deal 2013</name>
+    <external-id>Marvel2013</external-id>
+    <right-type>archive</right-type>
+    <link rel="self" href="https://movida.example.com/deals/2"/>
+    <link rel="rights" href="https://movida.example.com/deals/2/rights"/>
+  </deal>
+  <deal>
+    <id type="integer">4</id>
+    <name>Supply License #1 : A3MI </name>
+    <external-id></external-id>
+    <right-type>archive</right-type>
+    <link rel="self" href="https://movida.example.com/deals/4"/>
+    <link rel="rights" href="https://movida.example.com/deals/4/rights"/>
+  </deal>
+</deals>
+```
+
+h3. GET a single Deal
+
+Just do a GET to the URI of the Deal (the one in the attribute `rel="self"`):
+
+bc. curl --digest -u robot_user https://movida.example.com/api/deals/2
+
+And:
+
+```xml
+<?xml version='1.0' encoding='utf-8' ?>
+<deal>
+  <id type="integer">2</id>
+  <name>Marvel Deal 2013</name>
+  <external-id>Marvel2013</external-id>
+  <right-type>archive</right-type>
+  <link rel="self" href="https://movida.example.com/deals/2"/>
+  <link rel="rights" href="https://movida.example.com/deals/2/rights"/>
 </deal>
 ```
