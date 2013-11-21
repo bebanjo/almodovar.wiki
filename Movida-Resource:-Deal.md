@@ -23,8 +23,6 @@ As you would expect, just do a GET to /api/deals:
 
 `curl --digest -u robot_user https://movida.example.com/api/deals`
 
-And:
-
 ```xml
 <?xml version='1.0' encoding='utf-8' ?>
 <deals type='array'>
@@ -47,13 +45,33 @@ And:
 </deals>
 ```
 
+#### Accepted parameters
+
+**external_id** – You can filter the list ofdeals by passing in an `external_id`. This attribute can be used to store the ID of that specific deal in an external system.
+
+```bash
+$ curl --digest -u robot_user http://movida.example.com/api/deals?external_id=Marvel2013
+```
+
+```xml
+<?xml version='1.0' encoding='utf-8' ?>
+<deals type='array'>
+  <deal>
+    <id type="integer">2</id>
+    <name>Marvel Deal 2013</name>
+    <external-id>Marvel2013</external-id>
+    <right-type>archive</right-type>
+    <link rel="self" href="https://movida.example.com/deals/2"/>
+    <link rel="rights" href="https://movida.example.com/deals/2/rights"/>
+  </deal>
+</deals>
+```
+
 ### GET a single Deal
 
 Just do a GET to the URI of the Deal (the one in the attribute `rel="self"`):
 
 `curl --digest -u robot_user https://movida.example.com/api/deals/2`
-
-And:
 
 ```xml
 <?xml version='1.0' encoding='utf-8' ?>
