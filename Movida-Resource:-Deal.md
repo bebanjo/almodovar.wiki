@@ -17,11 +17,11 @@ This is how a Deal looks through the API:
 </deal>
 ```
 
-h3. GET a List of all deals
+### GET a List of all deals
 
 As you would expect, just do a GET to /api/deals:
 
-bc. curl --digest -u robot_user https://movida.example.com/api/deals
+`curl --digest -u robot_user https://movida.example.com/api/deals`
 
 And:
 
@@ -47,11 +47,11 @@ And:
 </deals>
 ```
 
-h3. GET a single Deal
+### GET a single Deal
 
 Just do a GET to the URI of the Deal (the one in the attribute `rel="self"`):
 
-bc. curl --digest -u robot_user https://movida.example.com/api/deals/2
+`curl --digest -u robot_user https://movida.example.com/api/deals/2`
 
 And:
 
