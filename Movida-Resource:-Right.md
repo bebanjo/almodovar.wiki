@@ -55,8 +55,6 @@ All the rights of that deal can be obtained by following the link `rel="rights"`
     <right-type>archive</right-type>
     <starts type="datetime">2013-01-10T10:30</starts>
     <ends type="datetime">2015-01-00T00:00</ends>
-    <episode-selection-type>except</episode-selection-type>
-    <episode-selection>1,2-7,8,10</episode-selection>
     <link rel="self" href="https://movida.example.com/rights/6"/>
     <link rel="licensable" href="http://movida.example.com/titles/3"/>
     <link rel="deal" href="http://movida.example.com/deals/2"/>
