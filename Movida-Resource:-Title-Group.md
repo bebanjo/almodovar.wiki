@@ -22,7 +22,7 @@ It looks like this (notice the title-group-type):
 </title-group>
 ```
 
-(**Important**: _`<season-number>` attribute is not available yet through the API_)
+(**Important**: `<season-number>` _attribute is not available yet through the API_)
 
 ### title_group 
 
