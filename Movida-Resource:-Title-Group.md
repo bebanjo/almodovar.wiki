@@ -47,7 +47,7 @@ Title groups can be accessed always by navigating the corresponding nodes, and t
 
 ### GET A list of all title groups
 
-To returns a list of all title groups in your account (this can be a bit massive - note that at the moment there is no paging available), it would go like this:
+To return a list of all title groups in your account (this can be a bit massive - note that at the moment there is no paging available), it would go like this:
 
 ```bash
 $ curl --digest -u robot_user https://movida.example.com/api/title_groups
