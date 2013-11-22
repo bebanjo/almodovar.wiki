@@ -10,8 +10,8 @@ In Movida land, a Segment looks like this:
   <id type="integer">245</id>
   <start>00:00:10</start>
   <end>00:01:20</end>
-  <link rel="self" href="http://movida.bebanjo.net/api/segments/245"/>
-  <link rel="asset" href="http://movida.bebanjo.net/api/assets/123"/>
+  <link rel="self" href="http://movida.example.com/api/segments/245"/>
+  <link rel="asset" href="http://movida.example.com/api/assets/123"/>
 </segment>
 ```
 
@@ -31,7 +31,7 @@ rel attribute. Like here:
 ```xml
 <asset>
   <!-- ... -->
-  <link rel="segments" href="http://movida.bebanjo.net/api/assets/123/segments"/>
+  <link rel="segments" href="http://movida.example.com/api/assets/123/segments"/>
 </asset>
 ```
 
@@ -48,15 +48,15 @@ $ curl --digest -u robot_user:password https://movida.example.com/api/assets/123
     <id type="integer">245</id>
     <start>00:00:10</start>
     <end>00:01:20</end>
-    <link rel="self" href="http://movida.bebanjo.net/api/segments/245"/>
-    <link rel="asset" href="http://movida.bebanjo.net/api/assets/123"/>
+    <link rel="self" href="http://movida.example.com/api/segments/245"/>
+    <link rel="asset" href="http://movida.example.com/api/assets/123"/>
   </segment>
   <segment>
     <id type="integer">246</id>
     <start>00:02:10</start>
     <end>00:03:20</end>
-    <link rel="self" href="http://movida.bebanjo.net/api/segments/246"/>
-    <link rel="asset" href="http://movida.bebanjo.net/api/assets/123"/>
+    <link rel="self" href="http://movida.example.com/api/segments/246"/>
+    <link rel="asset" href="http://movida.example.com/api/assets/123"/>
   </segment>
 </segments>
 ```
@@ -92,8 +92,8 @@ Movida will return the full XML of the segment just created:
   <id type="integer">246</id>
   <start>00:02:10</start>
   <end>00:03:20</end>
-  <link rel="self" href="http://movida.bebanjo.net/api/segments/246"/>
-  <link rel="asset" href="http://movida.bebanjo.net/api/assets/123"/>
+  <link rel="self" href="http://movida.example.com/api/segments/246"/>
+  <link rel="asset" href="http://movida.example.com/api/assets/123"/>
 </segment>
 ```
 
@@ -122,8 +122,8 @@ The PUT request would return the updated XML of the segment:
   <id type="integer">246</id>
   <start>00:02:20</start>
   <end>00:03:20</end>
-  <link rel="self" href="http://movida.bebanjo.net/api/segments/246"/>
-  <link rel="asset" href="http://movida.bebanjo.net/api/assets/123"/>
+  <link rel="self" href="http://movida.example.com/api/segments/246"/>
+  <link rel="asset" href="http://movida.example.com/api/assets/123"/>
 </segment>
 ```
 
