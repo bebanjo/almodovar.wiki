@@ -4,6 +4,38 @@
 
 Movida Rights represent the time window in which a content can be displayed. They are part of a Deal and apply on a feature or a series.
 
+This is how a Movida Right looks like:
+
+```xml
+<right>
+  <id type="integer">4</id>
+  <external-id>RR12-4</external-id>
+  <right-type>archive</right-type>
+  <starts type="datetime">2010-10-10T10:30</starts>
+  <ends type="datetime">2011-10-10T12:30</ends>
+  <episode-selection-type>except</episode-selection-type>
+  <episode-selection>1,7-9</episode-selection>
+  <link rel="self" href="https://movida.example.com/rights/4"/>
+  <link rel="licensable" href="http://movida.example.com/title_groups/1"/>
+  <link rel="deal" href="http://movida.example.com/deals/2"/>
+</right>
+```
+
+### Right attributes
+
+* **id** (_mandatory_): Movida internal identifier of the deal.
+* **external_id** (_optional_): the identifier of the right in the external system.
+* **right-type** (_mandatory_): the type of the right. There are two valid types: `archive` and `catchup`.
+* **starts** (_mandatory_): a timestamp representing when the right starts to be applied.
+* **ends** (_mandatory_): a timestamp representing when the end of the right.
+* **episode-selection-type** (_optional_): this attribute only makes sense for rights defined on series. Can take three different values:
+  * `all`: the right applies to all episodes.
+  * `only`: the right applies to the episode specified in the attribute `<episode-selection>`.
+  *`except`: the right applies to all episodes, except those specified in the attribute `<episode-selection>`.
+* **episode-selection** (_optional_): this attribute only makes sense when `<episode-selection-type>` has the values `only` or `except`. Its purpose is to specify a range of episodes, separating the episode numbers by commas or by a dash. A dash range means that all the episodes in that range are included. For example:
+  * `1,3-5,7,9` range includes the episodes 1, 3, 4, 5, 7 and 9
+  * `1-3,9,11-13` range includes the episodes 1, 2, 3, 9, 11, 12 and 13
+
 ### Get a list of rights from a Deal
 
 Given an existing Deal, for example:
@@ -60,3 +92,5 @@ All the rights of that deal can be obtained by following the link `rel="rights"`
   </right>
 </rights>
 ```
+
+###
