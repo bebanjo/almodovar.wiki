@@ -53,7 +53,9 @@ Given an existing Deal, for example:
 
 All the rights of that deal can be obtained by following the link `rel="rights"`:
 
-`curl --digest -u robot_user https://movida.example.com/api/deals/2/rights`
+```bash
+curl --digest -u robot_user https://movida.example.com/api/deals/2/rights
+```
 
 ```xml
 <rights type="array">
@@ -96,7 +98,9 @@ All the rights of that deal can be obtained by following the link `rel="rights"`
 
 Just do a GET to the URI of the Right (the one in the attribute `rel="self"`):
 
-`curl --digest -u robot_user https://movida.example.com/rights/6`
+```bash
+curl --digest -u robot_user https://movida.example.com/rights/6
+```
 
 ```xml
 <right>
@@ -133,7 +137,7 @@ cat right.xml
 ```
 
 ```bash
-$ curl --digest -u robot_user:password -H "Content-Type: application/xml" -X POST -d @subtitle.xml "https://movida.example.com/api/deals/9/rights"
+curl --digest -u robot_user:password -H "Content-Type: application/xml" -X POST -d @subtitle.xml "https://movida.example.com/api/deals/9/rights"
 ```
 
 Movida will return the full XML of the right just created:
