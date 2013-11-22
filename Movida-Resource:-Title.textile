@@ -31,7 +31,7 @@ h3. Title attributes
 * **title-type** (_mandatory_): the type of title. Possible values are "episode", "feature", "open", "promo", "ad" and "bumper".
 * **episode-number** (_optional_): the number of episode. This attribute only makes sense when the title is an episode and belongs to a series.
 
-> **Important**: `<title-type>` attribute is not available in the API yet
+**Important**: `<title-type>` attribute is not available in the API yet
 
 h3. GET A list of all titles
 
