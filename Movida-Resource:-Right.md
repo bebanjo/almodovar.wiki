@@ -25,7 +25,7 @@ This is how a Movida Right looks like:
 
 * **id** (_mandatory_): Movida internal identifier of the right.
 * **external-id** (_optional_): the identifier of the right in the external system.
-* **right-type** (_mandatory_): the type of the right. There are two valid types: `archive` and `catchup`.
+* **right-type** (_mandatory_): the type of the right. Possible values are "archive" and "catchup".
 * **starts** (_mandatory_): a timestamp representing when the right starts.
 * **ends** (_mandatory_): a timestamp representing when the right ends.
 * **episode-selection-type** (_optional_): this attribute only makes sense for rights defined on series. Can take three different values:
