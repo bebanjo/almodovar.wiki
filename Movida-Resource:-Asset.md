@@ -28,6 +28,7 @@ Assets can be accessed via the Title they belong to, as in the example below, th
   <name>Episode 1</name>
   <episode-number type="integer">1</episode-number>
   <external-id>C5155250234</external-id>
+  <title-type>episode</title-type>
   <link rel="self" href="https://movida.example.com/api/titles/30530"/>
   <link rel="schedule" href="https://movida.example.com/api/titles/30530/schedule"/>
   <link rel="availability_windows" href="https://movida.example.com/api/titles/30530/availability_windows"/>
