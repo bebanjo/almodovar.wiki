@@ -14,6 +14,7 @@ This is how an Asset looks through the API:
   <link rel="metadata" href="https://movida.example.com/api/assets/1/metadata"/>
   <link rel="title" href="https://movida.example.com/api/titles/1"/>
   <link rel="renditions" href="https://movida.example.com/api/assets/1/renditions"/>
+  <link rel="segments" href="https://movida.example.com/api/assets/1/segments"/>
 </asset>
 ```
 
@@ -58,6 +59,7 @@ $ curl --digest -u roboot_user:password https://movida.example.com/api/titles/30
     <link rel="metadata" href="https://movida.example.com/api/assets/29583/metadata"/>
     <link rel="title" href="https://movida.example.com/api/titles/30530"/>
     <link rel="renditions" href="https://movida.example.com/api/assets/29583/renditions"/>
+    <link rel="segments" href="https://movida.example.com/api/assets/29583/segments"/>
   </asset>
 </assets>
 ```
@@ -80,6 +82,7 @@ $ curl --digest -u roboot_user:password https://movida.example.com/api/assets/29
   <link rel="metadata" href="https://movida.example.com/api/assets/29583/metadata"/>
   <link rel="title" href="https://movida.example.com/api/titles/30530"/>
   <link rel="renditions" href="https://movida.example.com/api/assets/29583/renditions"/>
+  <link rel="segments" href="https://movida.example.com/api/assets/29583/segments"/>
 </asset>
 ```
 
@@ -117,6 +120,7 @@ Movida will return the full XML of the asset just created:
   <link rel="metadata" href="https://movida.example.com/api/assets/37366/metadata"/>
   <link rel="title" href="https://movida.example.com/api/titles/30530"/>
   <link rel="renditions" href="https://movida.example.com/api/assets/37366/renditions"/>
+  <link rel="segments" href="https://movida.example.com/api/assets/37366/segments"/>
 </asset>
 ```
 
@@ -149,7 +153,7 @@ As always Movida will return the full XML of the rendition just updated:
   <link rel="self" href="https://movida.example.com/api/assets/37366"/>
   <link rel="metadata" href="https://movida.example.com/api/assets/37366/metadata"/>
   <link rel="title" href="https://movida.example.com/api/titles/30530"/>
-  <link rel="renditions" href="https://movida.example.com/api/assets/37366/renditions"/>
+  <link rel="segments" href="https://movida.example.com/api/assets/37366/segments"/>
 </asset>
 ```
 

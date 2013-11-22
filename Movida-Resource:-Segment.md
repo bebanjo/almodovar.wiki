@@ -1,1 +1,141 @@
 ### Introduction
+
+The Segment resource represent a segment of an Asset.
+
+In Movida land, a Segment looks like this:
+
+```xml
+<?xml version='1.0' encoding='utf-8' ?>
+<segment>
+  <id type="integer">245</id>
+  <start>00:00:10</start>
+  <end>00:01:20</end>
+  <link rel="self" href="http://movida.bebanjo.net/api/segments/245"/>
+  <link rel="asset" href="http://movida.bebanjo.net/api/assets/123"/>
+</segment>
+```
+
+### Segment attributes
+
+* **id** (_mandatory_): Movida internal identifier of the segment.
+* **start** (_optional): timecode representing the beginning of the segment.
+* **end** (_optional_): timecode representing the end of the segment.
+
+### Get a List of all segments of an Asset
+
+Segments are accessed via an Asset. Refere to the [Movida Resource: Asset
+page](https://github.com/bebanjo/almodovar/wiki/Movida-Resource%3A-Asset) to find out how to access
+to an Asset. Inside an Asset, one of the related link nodes is the segments node, identified by the
+rel attribute. Like here:
+
+```xml
+<asset>
+  <!-- ... -->
+  <link rel="segments" href="http://movida.bebanjo.net/api/assets/123/segments"/>
+</asset>
+```
+
+If we follow that link, we can fetch the list of all segments for that asset.
+
+```bash
+$ curl --digest -u robot_user:password https://movida.example.com/api/assets/123/segments
+```
+
+```xml
+<?xml version='1.0' encoding='utf-8' ?>
+<segments type="array">
+  <segment>
+    <id type="integer">245</id>
+    <start>00:00:10</start>
+    <end>00:01:20</end>
+    <link rel="self" href="http://movida.bebanjo.net/api/segments/245"/>
+    <link rel="asset" href="http://movida.bebanjo.net/api/assets/123"/>
+  </segment>
+  <segment>
+    <id type="integer">246</id>
+    <start>00:02:10</start>
+    <end>00:03:20</end>
+    <link rel="self" href="http://movida.bebanjo.net/api/segments/246"/>
+    <link rel="asset" href="http://movida.bebanjo.net/api/assets/123"/>
+  </segment>
+</segments>
+```
+
+
+### Creating segments for an Asset
+
+To create segments, you just need to POST proper XML segment representation (similar to the ones you
+get when fetching a segment) to the segments URL of an asset. That URL can be found in a link which
+'rel' attribute equals to 'segments'.
+
+For example, this POST would create an segment (we’ll use curl’s @ option, which reads data to be posted from a file):
+
+```bash
+$ cat segment.xml
+
+<segment>
+  <start>00:02:10</start>
+  <end>00:03:20</end>
+</segment>
+```
+
+```bash
+$ curl -u robot_user:password --digest -H "Content-Type: application/xml" -X POST -d @segment.xml
+"http://movida.example.com/api/assets/123/segments"
+```
+
+Movida will return the full XML of the segment just created:
+
+```xml
+<?xml version="1.0" encoding="UTF-8"?>
+<segment>
+  <id type="integer">246</id>
+  <start>00:02:10</start>
+  <end>00:03:20</end>
+  <link rel="self" href="http://movida.bebanjo.net/api/segments/246"/>
+  <link rel="asset" href="http://movida.bebanjo.net/api/assets/123"/>
+</segment>
+```
+
+### Updating a segment
+
+You can update segments issuing a PUT request to the URL of a given segment, as the following example
+illustrates. This example only updates the segments’s start timecode.
+
+```bash
+$ cat segment.xml 
+<segment>
+  <start>00:02:20</start>
+</segment>
+```
+Now we send the XML as the body of a PUT request to the segments’s URL
+
+```bash
+$ curl -u robot_user:password --digest -H "Content-Type: application/xml" -X PUT -d @segments.xml
+"http://movida.example.com/api/segments/246"
+```
+
+The PUT request would return the updated XML of the segment:
+
+```xml
+<segment>
+  <id type="integer">246</id>
+  <start>00:02:20</start>
+  <end>00:03:20</end>
+  <link rel="self" href="http://movida.bebanjo.net/api/segments/246"/>
+  <link rel="asset" href="http://movida.bebanjo.net/api/assets/123"/>
+</segment>
+```
+
+### DELETE a segment of an asset
+
+The following example shows how to destroy a particular segment. Only a DELETE HTTP request to its URL is required:
+
+```bash
+$ curl -u robot_user:password --digest -H "Content-Type: application/xml" -X DELETE
+"http://movida.example.com/api/segments/246"
+```
+
+The DELETE request doesn’t return anything, as that segment is now gone.
+
+Deleting an segment won't have any side-effect on linked resources such as the parent asset.
