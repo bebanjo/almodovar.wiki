@@ -268,16 +268,19 @@ $ cat series.xml
         <name>Episode 1</name>
         <episode-number>1</episode-number>
         <external-id>12300001</external-id>
+        <title-type>episode</title-type>
       </title>
       <title>
         <name>Episode 2</name>
         <episode-number>2</episode-number>
         <external-id>12300002</external-id>
+        <title-type>episode</title-type>
       </title>
       <title>
         <name>Episode 3</name>
         <episode-number>3</episode-number>
         <external-id>12300003</external-id>
+        <title-type>episode</title-type>
       </title>
     </titles>
   </link>
@@ -303,6 +306,7 @@ $ curl -u robot:yourpassword --digest -H "Content-Type: application/xml" -X POST
         <name>Episode 1</name>
         <episode-number type="integer">1</episode-number>
         <external-id>12300001</external-id>
+        <title-type>episode</title-type>
         <link rel="schedule" href="http://movida.example.com/api/titles/13/schedule"/>
         <link rel="series" href="http://movida.example.com/api/title_groups/9"/>
         <link rel="licensor" href="http://movida.example.com/api/licensors/3"/>
@@ -329,6 +333,7 @@ $ curl -u robot:yourpassword --digest -H "Content-Type: application/xml" -X POST
         <name>Episode 3</name>
         <episode-number type="integer">3</episode-number>
         <external-id>12300003</external-id>
+        <title-type>episode</title-type>
         <link rel="schedule" href="http://movida.example.com/api/titles/15/schedule"/>
         <link rel="series" href="http://movida.example.com/api/title_groups/9"/>
         <link rel="licensor" href="http://movida.example.com/api/licensors/3"/>
