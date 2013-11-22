@@ -9,6 +9,7 @@ This is how an Asset looks through the API:
 <asset>
   <name>C5157460053A</name>
   <description nil="true"></description>
+  <runtime>00:34:20</runtime>
   <link rel="self" href="https://movida.example.com/api/assets/1"/>
   <link rel="metadata" href="https://movida.example.com/api/assets/1/metadata"/>
   <link rel="title" href="https://movida.example.com/api/titles/1"/>
@@ -52,6 +53,7 @@ $ curl --digest -u roboot_user:password https://movida.example.com/api/titles/30
   <asset>
     <name>C5155250234A</name>
     <description nil="true"></description>
+    <runtime>00:34:20</runtime>
     <link rel="self" href="https://movida.example.com/api/assets/29583"/>
     <link rel="metadata" href="https://movida.example.com/api/assets/29583/metadata"/>
     <link rel="title" href="https://movida.example.com/api/titles/30530"/>
@@ -73,6 +75,7 @@ $ curl --digest -u roboot_user:password https://movida.example.com/api/assets/29
 <asset>
   <name>C5155250234A</name>
   <description nil="true"></description>
+  <runtime>01:34:00</runtime>
   <link rel="self" href="https://movida.example.com/api/assets/29583"/>
   <link rel="metadata" href="https://movida.example.com/api/assets/29583/metadata"/>
   <link rel="title" href="https://movida.example.com/api/titles/30530"/>
@@ -95,6 +98,7 @@ cat asset.xml
 <asset>
   <name>C5151515151</name>
   <description></description>
+  <runtime>01:34:00</runtime>
 </asset>
 ```
 
@@ -108,6 +112,7 @@ Movida will return the full XML of the asset just created:
 <asset>
   <name>C5151515151</name>
   <description nil="true"></description>
+  <runtime>01:34:00</runtime>
   <link rel="self" href="https://movida.example.com/api/assets/37366"/>
   <link rel="metadata" href="https://movida.example.com/api/assets/37366/metadata"/>
   <link rel="title" href="https://movida.example.com/api/titles/30530"/>
@@ -125,6 +130,7 @@ cat asset_update.xml
 
 ```xml
 <asset>
+  <runtime>00:34:00</runtime>
   <description>This is the new description</description>
 </asset>
 ```
@@ -139,6 +145,7 @@ As always Movida will return the full XML of the rendition just updated:
 <asset>
   <name>C5151515151</name>
   <description>This is the new description</description>
+  <runtime>00:34:00</runtime>
   <link rel="self" href="https://movida.example.com/api/assets/37366"/>
   <link rel="metadata" href="https://movida.example.com/api/assets/37366/metadata"/>
   <link rel="title" href="https://movida.example.com/api/titles/30530"/>
