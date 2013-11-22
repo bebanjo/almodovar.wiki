@@ -90,4 +90,4 @@ Just do a GET to the URI of the Deal (the one in the attribute `rel="self"`):
 * **id** (_mandatory_): Movida internal identifier of the deal.
 * **name** (_mandatory_): the name of the deal.
 * **external-id** (_optional_): the identifier of the deal in the external system.
-* **right-type** (_mandatory_): the type of the rights the deal is composed of. There are two valid types: `archive` and `catchup`.
+* **right-type** (_mandatory_): the type of the rights the deal is composed of. Possible values are "archive" and "catchup".
