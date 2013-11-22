@@ -11,33 +11,70 @@ A Playlist looks like this:
 <?xml version='1.0' encoding='utf-8' ?>
 <playlist>
   <id type="integer">10</id>
-  <link rel="self" href="http://movida.bebanjo.net/api/playlists/10"/>
-  <link rel="playlist-entries" href="http://movida.bebanjo.net/api/playlists/10/playlist-entries">
+  <link rel="self" href="https://movida.example.com/api/playlists/10"/>
+  <link rel="playlist-entries" href="https://movida.example.com/api/playlists/10/playlist-entries">
 </playlist>
 ```
 
-### Get a List of playlists
+### Get a Playlist
 
-To return a list of all the playlists of your account, it would go like this:
+Playlists are linked in Scheduling resource ([see Movida Scheduling
+page](https://github.com/bebanjo/almodovar/wiki/Movida-Resource:-Scheduling) for more information). Like here:
+
+```xml
+<?xml version='1.0' encoding='utf-8' ?>
+<scheduling>
+  <!-- ... -->
+  <link rel="playlist" href="https://movida.example.com/api/playlists/10"/>
+</scheduling>
+```
+
+Follow that resource URL:
 
 ```bash
-$ curl --digest -u robot_user https://movida.example.com/api/playlists
+$ curl --digest -u robot_user https://movida.example.com/api/playlists/10
+```
+
+Would yield something like:
+
+```xml
+<?xml version='1.0' encoding='utf-8' ?>
+<playlist>
+  <id type="integer">10</id>
+  <link rel="self" href="https://movida.example.com/api/playlists/10"/>
+  <link rel="playlist-entries" href="https://movida.example.com/api/playlists/11/playlist-entries">
+</playlist>
+```
+
+### Get a List of Playlist Entries from a Playlist
+
+To get the list of entries of a playlist, the node with the rel attribute identified with the value
+"playlist-entries" should be followed:
+
+```bash
+$ curl --digest -u robot_user:password https://movida.example.com/api/playlists/10/playlist-entries
 ```
 
 And would yield something like:
 
 ```xml
 <?xml version='1.0' encoding='utf-8' ?>
-<playlists type="array">
-  <playlist>
+<playlist-entries>
+  <playlist-entry>
     <id type="integer">10</id>
-    <link rel="self" href="http://movida.bebanjo.net/api/playlists/10"/>
-    <link rel="playlist-entries" href="http://movida.bebanjo.net/api/playlists/11/playlist-entries">
-  </playlist>
-  <playlist>
+    <position>1</position>
+    <link rel="self" href="https://movida.example.com/api/playlist-entries/10"/>
+    <link rel="playlist" href="https://movida.example.com/api/playlists/13"/>
+    <link rel="asset" href="https://movida.example.com/api/asset/23"/>
+    <link rel="segment" href="https://movida.example.com/api/segment/2"/>
+  </playlist-entry>
+  <playlist-entry>
     <id type="integer">11</id>
-    <link rel="self" href="http://movida.bebanjo.net/api/playlists/11"/>
-    <link rel="playlist-entries" href="http://movida.bebanjo.net/api/playlists/11/playlist-entries">
-  </playlist>
-</playlists>
+    <position>2</position>
+    <link rel="self" href="https://movida.example.com/api/playlist-entries/10"/>
+    <link rel="playlist" href="https://movida.example.com/api/playlists/13"/>
+    <link rel="asset" href="https://movida.example.com/api/asset/23"/>
+  </playlist-entry>
+</playlist-entries>
 ```
+
