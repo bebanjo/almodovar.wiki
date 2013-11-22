@@ -111,3 +111,46 @@ Just do a GET to the URI of the Right (the one in the attribute `rel="self"`):
 </right>
 ```
 
+### Creating rights for a deal
+
+To create a right, you just need to POST a proper XML Right representation (similar to the ones you get when fetching a deal) to the rights URL of a given deal. As explained above, that URL is in the link node whose 'rel' attribute equals 'rights'.
+
+For example, the following XML issued as a POST to the rights URL of a deal would create a right (we’ll use curl’s @ option, which reads data to be posted from a file):
+
+```bash
+cat right.xml
+```
+```xml
+<right>
+  <external-id>RR12-4</external-id>
+  <right-type>archive</right-type>
+  <starts type="datetime">2010-10-10T10:30</starts>
+  <ends type="datetime">2011-10-10T12:30</ends>
+  <episode-selection-type>except</episode-selection-type>
+  <episode-selection>1,3</episode-selection>
+  <link rel="licensable" href="http://movida.example.com/title_groups/1"/>
+</right>
+```
+
+```bash
+$ curl --digest -u robot_user:password -H "Content-Type: application/xml" -X POST -d @subtitle.xml "https://movida.example.com/api/deals/9/rights"
+```
+
+Movida will return the full XML of the right just created:
+
+```xml
+<?xml version="1.0" encoding="UTF-8"?>
+<right>
+  <id type="integer">13</id>
+  <external-id>RR12-4</external-id>
+  <right-type>archive</right-type>
+  <starts type="datetime">2010-10-10T10:30</starts>
+  <ends type="datetime">2011-10-10T12:30</ends>
+  <episode-selection-type>except</episode-selection-type>
+  <episode-selection>1,3</episode-selection>
+  <link rel="self" href="http://movida.example.com/api/rights/13"/>
+  <link rel="deal" href="http://movida.example.com/deals/9"/>
+  <link rel="licensable" href="http://movida.example.com/title_groups/1"/>
+</right>
+```
+
