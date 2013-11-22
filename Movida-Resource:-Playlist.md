@@ -52,7 +52,7 @@ To get the list of entries of a playlist, the node with the rel attribute identi
 "playlist-entries" should be followed:
 
 ```bash
-$ curl --digest -u robot_user:password https://movida.example.com/api/playlists/10/playlist-entries
+$ curl --digest -u robot_user:password https://movida.example.com/api/playlists/13/playlist-entries
 ```
 
 And would yield something like:
@@ -71,7 +71,7 @@ And would yield something like:
   <playlist-entry>
     <id type="integer">11</id>
     <position>2</position>
-    <link rel="self" href="https://movida.example.com/api/playlist-entries/10"/>
+    <link rel="self" href="https://movida.example.com/api/playlist-entries/11"/>
     <link rel="playlist" href="https://movida.example.com/api/playlists/13"/>
     <link rel="asset" href="https://movida.example.com/api/asset/23"/>
   </playlist-entry>
