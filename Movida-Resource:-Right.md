@@ -23,7 +23,7 @@ This is how a Movida Right looks like:
 
 ### Right attributes
 
-* **id** (_mandatory_): Movida internal identifier of the deal.
+* **id** (_mandatory_): Movida internal identifier of the right.
 * **external-id** (_optional_): the identifier of the right in the external system.
 * **right-type** (_mandatory_): the type of the right. There are two valid types: `archive` and `catchup`.
 * **starts** (_mandatory_): a timestamp representing when the right starts.
