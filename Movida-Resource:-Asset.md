@@ -18,7 +18,7 @@ This is how an Asset looks through the API:
 </asset>
 ```
 
-(**Important**: `<runtime>` _attribute is not available yet through the API_)
+**Important**: `<runtime>` attribute is not available through the API yet.
 
 ### GET a list for all Assets of a Title
 
