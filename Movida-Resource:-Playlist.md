@@ -29,7 +29,7 @@ page](https://github.com/bebanjo/almodovar/wiki/Movida-Resource:-Scheduling) for
 </scheduling>
 ```
 
-Follow that resource URL:
+Follow that URL:
 
 ```bash
 $ curl --digest -u robot_user https://movida.example.com/api/playlists/10
