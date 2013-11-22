@@ -116,6 +116,7 @@ Lo and behold!
         <id type='integer'>1</id>
         <name>E01, No title</name>
         <external-id>C5080530001</external-id>
+        <title-type>episode</title-type>
         <link href="https://movida.example.com/api/titles/1/schedule" rel="schedule"></link>
         <link href="https://movida.example.com/api/title_groups/1" rel="series"></link>
         <link href="https://movida.example.com/api/licensors/103" rel="licensor"></link>
@@ -159,6 +160,7 @@ I insist, lo and behold!
         <id type='integer'>1</id>
         <name>E01, No title</name>
         <external-id>C5080530001</external-id>
+        <title-type>episode</title-type>
         <link href="https://movida.example.com/api/titles/1/schedule" rel="schedule"></link>
         <link href="https://movida.example.com/api/title_groups/1" rel="series"></link>
         <link href="https://movida.example.com/api/licensors/103" rel="licensor"></link>
