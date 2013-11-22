@@ -28,7 +28,7 @@ h3. Title attributes
 
 * **id** (_mandatory_): Movida internal identifier of the title.
 * **external-id** (_optional_): the identifier of the title in the external system.
-* **title-type** (_mandatory_): the type of title. Possible values are "episode", "feature", "open", "promo", "ad" and "bumper". (_**Important**: this attribute is not available yet in the API_)
+* **title-type** (_mandatory_): the type of title. Possible values are "episode", "feature", "open", "promo", "ad" and "bumper". (**Important**: _this attribute is not available yet in the API_)
 * **episode-number** (_optional_): the number of episode. This attribute only makes sense when the title is an episode and belongs to a series.
 
 h3. GET A list of all titles
