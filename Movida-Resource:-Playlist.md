@@ -42,7 +42,7 @@ Would yield something like:
 <playlist>
   <id type="integer">10</id>
   <link rel="self" href="https://movida.example.com/api/playlists/10"/>
-  <link rel="playlist-entries" href="https://movida.example.com/api/playlists/11/playlist-entries">
+  <link rel="playlist-entries" href="https://movida.example.com/api/playlists/10/playlist-entries">
 </playlist>
 ```
 
