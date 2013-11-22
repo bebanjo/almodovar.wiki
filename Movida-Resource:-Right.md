@@ -137,7 +137,7 @@ cat right.xml
 ```
 
 ```bash
-curl --digest -u robot_user:password -H "Content-Type: application/xml" -X POST -d @subtitle.xml "https://movida.example.com/api/deals/9/rights"
+curl --digest -u robot_user:password -H "Content-Type: application/xml" -X POST -d @right.xml "https://movida.example.com/api/deals/9/rights"
 ```
 
 Movida will return the full XML of the right just created:
@@ -158,3 +158,48 @@ Movida will return the full XML of the right just created:
 </right>
 ```
 
+### Updating a right
+
+As our [[Introduction and Conventions]] page suggests, you can update a right issuing a PUT request to each right URI:
+
+```bash
+cat right_update.xml
+```
+
+```xml
+<right>
+  <episode-selection-type>only</episode-selection-type>
+  <episode-selection>1,2</episode-selection>
+</right>
+```
+
+```bash
+curl --digest -u robot_user:password -H "Content-Type: application/xml" -X PUT -d @right_update.xml "https://movida.example.com/api/rights/13"
+```
+As always Movida will return the full XML of the right just updated:
+
+```xml
+<?xml version="1.0" encoding="UTF-8"?>
+<right>
+  <id type="integer">13</id>
+  <external-id>RR12-4</external-id>
+  <right-type>archive</right-type>
+  <starts type="datetime">2010-10-10T10:30</starts>
+  <ends type="datetime">2011-10-10T12:30</ends>
+  <episode-selection-type>only</episode-selection-type>
+  <episode-selection>1,2</episode-selection>
+  <link rel="self" href="http://movida.example.com/api/rights/13"/>
+  <link rel="deal" href="http://movida.example.com/deals/9"/>
+  <link rel="licensable" href="http://movida.example.com/title_groups/1"/>
+</right>
+```
+
+### Deleting a right
+
+Also you can delete a right using DELETE request to each right URI:
+
+```bash
+curl --digest -u robot_user:password -X DELETE "https://movida.example.com/api/rights/13"
+```
+
+The DELETE request doesn’t return anything, as that right is now gone.
