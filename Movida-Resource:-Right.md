@@ -24,14 +24,14 @@ This is how a Movida Right looks like:
 ### Right attributes
 
 * **id** (_mandatory_): Movida internal identifier of the deal.
-* **external_id** (_optional_): the identifier of the right in the external system.
+* **external-id** (_optional_): the identifier of the right in the external system.
 * **right-type** (_mandatory_): the type of the right. There are two valid types: `archive` and `catchup`.
-* **starts** (_mandatory_): a timestamp representing when the right starts to be applied.
-* **ends** (_mandatory_): a timestamp representing when the end of the right.
+* **starts** (_mandatory_): a timestamp representing when the right starts.
+* **ends** (_mandatory_): a timestamp representing when the right ends.
 * **episode-selection-type** (_optional_): this attribute only makes sense for rights defined on series. Can take three different values:
-  * `all`: the right applies to all episodes.
+  * `all`: the right applies to all episodes in the series.
   * `only`: the right applies to the episode specified in the attribute `<episode-selection>`.
-  *`except`: the right applies to all episodes, except those specified in the attribute `<episode-selection>`.
+  * `except`: the right applies to all episodes except those specified in the attribute `<episode-selection>`.
 * **episode-selection** (_optional_): this attribute only makes sense when `<episode-selection-type>` has the values `only` or `except`. Its purpose is to specify a range of episodes, separating the episode numbers by commas or by a dash. A dash range means that all the episodes in that range are included. For example:
   * `1,3-5,7,9` range includes the episodes 1, 3, 4, 5, 7 and 9
   * `1-3,9,11-13` range includes the episodes 1, 2, 3, 9, 11, 12 and 13
@@ -70,7 +70,6 @@ All the rights of that deal can be obtained by following the link `rel="rights"`
   </right>
   <right>
     <id type="integer">5</id>
-    <external-id>RR12-5</external-id>
     <right-type>archive</right-type>
     <starts type="datetime">2011-11-10T10:30</starts>
     <ends type="datetime">2012-10-10T12:30</ends>
@@ -82,7 +81,7 @@ All the rights of that deal can be obtained by following the link `rel="rights"`
   </right>
   <right>
     <id type="integer">6</id>
-    <external-id></external-id>
+    <external-id>RR12-5</external-id>
     <right-type>archive</right-type>
     <starts type="datetime">2013-01-10T10:30</starts>
     <ends type="datetime">2015-01-00T00:00</ends>
@@ -93,4 +92,22 @@ All the rights of that deal can be obtained by following the link `rel="rights"`
 </rights>
 ```
 
-###
+### Get a single right
+
+Just do a GET to the URI of the Right (the one in the attribute `rel="self"`):
+
+`curl --digest -u robot_user https://movida.example.com/rights/6`
+
+```xml
+<right>
+  <id type="integer">6</id>
+  <external-id>RR12-5</external-id>
+  <right-type>archive</right-type>
+  <starts type="datetime">2013-01-10T10:30</starts>
+  <ends type="datetime">2015-01-00T00:00</ends>
+  <link rel="self" href="https://movida.example.com/rights/6"/>
+  <link rel="licensable" href="http://movida.example.com/titles/3"/>
+  <link rel="deal" href="http://movida.example.com/deals/2"/>
+</right>
+```
+
