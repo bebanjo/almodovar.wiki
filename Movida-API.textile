@@ -150,6 +150,7 @@ I insist, lo and behold!
         <name>Sopranos, S01</name>
         <external-id>08053</external-id>
         <title-group-type>series</title-group-type>
+        <season-number>1</season-number>
         <link href="https://movida.example.com/api/title_groups/1/titles" rel="titles"></link>
         <link href="https://movida.example.com/api/title_groups/1/schedule" rel="schedule"></link>
         <link href="https://movida.example.com/api/title_groups/1/metadata" rel="metadata"></link>

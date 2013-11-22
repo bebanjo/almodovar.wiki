@@ -14,6 +14,7 @@ It looks like this (notice the title-group-type):
   <name>CSI: Crime Scene Investigation</name>
   <external-id>14320</external-id>
   <title-group-type>series</title-group-type>
+  <season-number>1</season-number>
   <link href="https://movida.example.com/api/title_groups/180/titles" rel="titles"></link>
   <link href="https://movida.example.com/api/title_groups/180/schedule" rel="schedule"></link>
   <link href="https://movida.example.com/api/title_groups/180/metadata" rel="metadata"></link>
@@ -62,6 +63,7 @@ And would yield something like:
     <name>Sunrise</name>
     <external-id>23450</external-id>
     <title-group-type>series</title-group-type>
+    <season-number>1</season-number>
     <link href="https://movida.example.com/api/title_groups/1/titles" rel="titles"></link>
     <link href="https://movida.example.com/api/title_groups/1/schedule" rel="schedule"></link>
     <link href="https://movida.example.com/api/title_groups/1/metadata" rel="metadata"></link>
@@ -72,6 +74,7 @@ And would yield something like:
     <name>Peppa Pig: S02</name>
     <external-id>11512</external-id>
     <title-group-type>series</title-group-type>
+    <season-number>2</season-number>
     <link href="https://movida.example.com/api/title_groups/2/titles" rel="titles"></link>
     <link href="https://movida.example.com/api/title_groups/2/schedule" rel="schedule"></link>
     <link href="https://movida.example.com/api/title_groups/2/metadata" rel="metadata"></link>
@@ -100,6 +103,7 @@ Which would filter by the passed external_id like:
     <name>Peppa Pig: S02</name>
     <external-id>11512</external-id>
     <title-group-type>series</title-group-type>
+    <season-number>2</season-number>
     <link href="https://movida.example.com/api/title_groups/2/titles" rel="titles"></link>
     <link href="https://movida.example.com/api/title_groups/2/schedule" rel="schedule"></link>
     <link href="https://movida.example.com/api/title_groups/2/metadata" rel="metadata"></link>
@@ -123,6 +127,7 @@ $ curl --digest -u robot_user https://movida.example.com/api/title_groups/2
   <name>Peppa Pig: S02</name>
   <external-id>11512</external-id>
   <title-group-type>series</title-group-type>
+  <season-number>2</season-number>
   <link href="https://movida.example.com/api/title_groups/2/titles" rel="titles"></link>
   <link href="https://movida.example.com/api/title_groups/2/schedule" rel="schedule"></link>
   <link href="https://movida.example.com/api/title_groups/2/metadata" rel="metadata"></link>
@@ -145,6 +150,7 @@ This would expand the 'rel=schedule' link, and then would also expand the 'rel=s
   <name>Peppa Pig: S02</name>
   <external-id>11523</external-id>
   <title-group-type>series</title-group-type>
+  <season-number>2</season-number>
   <link href="https://movida.example.com/api/title_groups/2/titles" rel="titles"></link>
   <link href="https://movida.example.com/api/title_groups/2/metadata" rel="metadata"></link>
   <link href="https://movida.example.com/api/title_groups/2/images" rel="images"></link>
@@ -241,6 +247,7 @@ $ curl -u robot:yourpassword --digest -H "Content-Type: application/xml" -X POST
   <name>IT Crowd</name>
   <external-id nil="true"></external-id>
   <title-group-type>series</title-group-type>
+  <season-number>1</season-number>
   <link rel="titles" href="http://movida.example.com/api/title_groups/6/titles"/>
   <link rel="schedule" href="http://movida.example.com/api/title_groups/6/schedule"/>
   <link rel="self" href="http://movida.example.com/api/title_groups/6"/>
@@ -262,6 +269,7 @@ $ cat series.xml
   <name>IT Crowd</name>
   <title-group-type>series</title-group-type>
   <external-id>12300000</external-id>
+  <season-number>1</season-number>
   <link rel="titles">
     <titles type="array">
       <title>
@@ -298,6 +306,7 @@ $ curl -u robot:yourpassword --digest -H "Content-Type: application/xml" -X POST
   <name>IT Crowd</name>
   <external-id>12300000</external-id>
   <title-group-type>series</title-group-type>
+  <season-number>1</season-number>
   <link rel="titles" href="http://movida.example.com/api/title_groups/9/titles">
     <titles type="array">
       <title>
@@ -375,6 +384,7 @@ $ curl -u robot:yourpassword --digest -H "Content-Type: application/xml" -X PUT 
   <name>IT Crowd Season 1</name>
   <external-id>12300000</external-id>
   <title-group-type>series</title-group-type>
+  <season-number>1</season-number>
   <link rel="titles" href="http://movida.example.com/api/title_groups/9/titles"/>
   <link rel="schedule" href="http://movida.example.com/api/title_groups/9/schedule"/>
   <link rel="self" href="http://movida.example.com/api/title_groups/9"/>
@@ -403,6 +413,7 @@ Series (i.e. Title Groups where `title_group_type=series`) can optionally belong
   <name>IT Crowd Season 1</name>
   <external-id>12300000</external-id>
   <title-group-type>series</title-group-type>
+  <season-number>1</season-number>
   <link rel="brand" href="http://movida.example.com/api/brands/123"/>
   <link rel="titles" href="http://movida.example.com/api/title_groups/9/titles"/>
   <link rel="schedule" href="http://movida.example.com/api/title_groups/9/schedule"/>

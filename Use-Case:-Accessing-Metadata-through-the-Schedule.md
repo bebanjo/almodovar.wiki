@@ -120,6 +120,7 @@ Which would return something like the following (limited to one result, for clar
             <name>Ghost Whisperer S5</name>
             <external-id>SGHWHS5</external-id>
             <title-group-type>series</title-group-type>
+            <season-number>5</season-number>
             <link href="https://movida.example.com/api/title_groups/3562/titles" rel="titles"/>
             <link href="https://movida.example.com/api/title_groups/3562/schedule" rel="schedule"/>
             <link href="https://metadata.example.com/api?series=3562" rel="metadata"/>
