@@ -1,6 +1,6 @@
 ### Introduction
 
-The Segment resource represent a segment of an Asset.
+The Segment resource represents a portion of an Asset.
 
 In Movida land, a Segment looks like this:
 
@@ -23,7 +23,7 @@ In Movida land, a Segment looks like this:
 
 ### Get a List of all segments of an Asset
 
-Segments are accessed via an Asset. Refere to the [Movida Resource: Asset
+Segments are accessed via an Asset. Refer to the [Movida Resource: Asset
 page](https://github.com/bebanjo/almodovar/wiki/Movida-Resource%3A-Asset) to find out how to access
 to an Asset. Inside an Asset, one of the related link nodes is the segments node, identified by the
 rel attribute. Like here:
