@@ -84,3 +84,10 @@ Just do a GET to the URI of the Deal (the one in the attribute `rel="self"`):
   <link rel="rights" href="https://movida.example.com/deals/2/rights"/>
 </deal>
 ```
+
+### Deal attributes
+
+* **id** (_mandatory_): Movida internal identifier of the deal.
+* **name** (_mandatory_): the name of the deal.
+* **external_id** (_optional_): the identifier of the deal in the external system.
+* **right-type** (_mandatory_): the type of the rights the deal is composed of. There are two valid types: `archive` and `catchup`.
