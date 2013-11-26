@@ -143,7 +143,7 @@ Movida will return the full XML of the Brand just updated:
 ```xml
 <?xml version="1.0" encoding="UTF-8"?>
 <brand>
-  <id type="integer">125</id>
+  <id type="integer">126</id>
   <name>Breaking Good</name>
   <external-id>BB</external-id>
   <link rel="self" href="https://movida.example.com/api/brands/125"/>
