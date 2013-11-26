@@ -2,7 +2,7 @@
 
 In order to track changes in any resource ([[titles|Movida Resource: Title]], [[metadata|Movida Resource: Metadata]],…) you can use the Movida events feed. 
 
-Each entry in the feed represents a relevant event that happened on a specified resource at specified time. 
+Each entry in the feed represents a relevant event that happened on a specified resource at a specified time. 
 
 Currently, entries in the feed are generated for three types of events per resource:
 
