@@ -47,7 +47,7 @@ Assets can be accessed via the Title they belong to, as in the example below, th
 If we follow that link, we can fetch the list of all assets for that title.
 
 ```bash
-$ curl --digest -u roboot_user:password https://movida.example.com/api/titles/30530/assets
+$ curl --digest -u robot_user:password https://movida.example.com/api/titles/30530/assets
 ```
 
 ```xml
@@ -71,7 +71,7 @@ $ curl --digest -u roboot_user:password https://movida.example.com/api/titles/30
 This is a good way to recover information about a specific asset. 
  
 ```bash
-$ curl --digest -u roboot_user:password https://movida.example.com/api/assets/29583
+$ curl --digest -u robot_user:password https://movida.example.com/api/assets/29583
 ```
 
 ```xml
