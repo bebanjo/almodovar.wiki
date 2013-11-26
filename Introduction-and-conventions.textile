@@ -63,7 +63,7 @@ h3. Operations
 
 Each resource has its own URL, which you use to interact with it. There are 4 operations that you can use for a given URL: GET, POST, PUT and DELETE which semantics are, unsurprisingly, fetching, creating, updating or deleting the given resource. Keep in mind that some operations might not be available for some resources. Refer to the specific application API documentation in order to know which are the available operations.
 
-For PUT and POST operations the request must include in its body a XML representation of the resource that follows the same conventions as described above (i.e. the same XML that you fetch with a GET should work with a PUT). It's also required for these operations the inclusion of a @Content-Type: application/xml@ header. Here is an example of a POST curl request:
+For PUT and POST operations the request must include in its body an XML representation of the resource that follows the same conventions as described above (i.e. the same XML that you fetch with a GET should work with a PUT). It's also required for these operations the inclusion of a @Content-Type: application/xml@ header. Here is an example of a POST curl request:
 
 bc. $ cat title.xml 
 <title>
@@ -83,7 +83,7 @@ If you need to remember a specific resource (like a scheduling, or a platform), 
 
 h2. Error codes & responses
 
-Our APIs attempts to return appropriate "HTTP status codes":http://en.wikipedia.org/wiki/List_of_HTTP_status_codes for every request. In some requests, and depending on the error, the body of the request might contain a message explaining the problem.
+Our APIs attempt to return appropriate "HTTP status codes":http://en.wikipedia.org/wiki/List_of_HTTP_status_codes for every request. In some requests, and depending on the error, the body of the request might contain a message explaining the problem.
 
 The usual error codes are:
 
@@ -95,4 +95,4 @@ The usual error codes are:
 
 * @422 Unprocessable Entity@: the resource submitted in the request can't be processed. It might contain invalid attribute values, or validation errors.
 
-* @500  Internal Server Error@: something unexpected has happened. Double-check that the request is targeted to the proper resource with valid parameters. If the problem persist, notify "support@bebanjo.com":support@bebanjo.com
+* @500  Internal Server Error@: something unexpected has happened. Double-check that the request is targeted to the proper resource with valid parameters. If the problem persists, notify "support@bebanjo.com":support@bebanjo.com
