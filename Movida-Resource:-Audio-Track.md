@@ -19,7 +19,7 @@ This is how an Audio Track looks like through the API:
 
 ### GET a list for all audio tracks for a rendition
 
-Audio Track are accessed via the Rendition they belong to, as in the example below, through the link identified by the rel="audio_tracks" attribute. Refer to the [[Movida Resource: Rendition]] page to find out how to access a Rendition.  
+Audio Tracks are accessed via the Rendition they belong to, as in the example below, through the link identified by the rel="audio_tracks" attribute. Refer to the [[Movida Resource: Rendition]] page to find out how to access a Rendition.  
 
 ```xml
 <?xml version='1.0' encoding='utf-8' ?>
@@ -33,7 +33,7 @@ Audio Track are accessed via the Rendition they belong to, as in the example bel
 If we follow that link, we can fetch the list of all audio tracks for that rendition.
 
 ```bash
-$ curl --digest -u roboot_user:password https://movida.example.com/api/renditions/39/audio_tracks
+$ curl --digest -u robot_user:password https://movida.example.com/api/renditions/39/audio_tracks
 ```
 
 ```xml
@@ -65,7 +65,7 @@ $ curl --digest -u roboot_user:password https://movida.example.com/api/rendition
 This how you recover information about a specific audio track. 
  
 ```bash
-$ curl --digest -u roboot_user:password https://movida.example.com/api/audio_tracks/17
+$ curl --digest -u robot_user:password https://movida.example.com/api/audio_tracks/17
 ```
 
 ```xml
