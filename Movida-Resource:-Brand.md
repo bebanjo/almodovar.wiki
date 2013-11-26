@@ -70,7 +70,7 @@ You can filter the list of Brands returned using the following parameters:
 
 ### GET a single Brand given its URL
 
-The `self` link of a Brand contains a URL that will allow us to fetch that individual Linear Scheduling:
+The `self` link of a Brand contains a URL that will allow us to fetch that individual Brand:
 
 ```bash
 $ curl --digest -u robot_user:password https://movida.example.com/api/brands/123
@@ -89,7 +89,7 @@ $ curl --digest -u robot_user:password https://movida.example.com/api/brands/123
 
 ### Create a new Brand
 
-To create a Linear Scheduling, you just need to POST the proper XML representation of a Brand (similar to the ones you get when fetching) to the URL that you can find in the link `rel="brands"` of the root of the API.
+To create a Brand, you just need to POST the proper XML representation of a Brand (similar to the ones you get when fetching) to the URL that you can find in the link `rel="brands"` of the root of the API.
 
 For example, this POST would create a Brand: (we’ll use curl’s @ option, which reads the data that is to be posted to the URL from a file)
 
