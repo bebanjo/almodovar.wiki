@@ -1,5 +1,3 @@
-> ***IMPORTANT:*** This resource is not yet available in the API and what's described in this document is tentative and subject to change.
-
 ### Introduction
 
 A Brand is the higher level entity in the hierarchy of the Movida's Catalog. If a Series is generally a season, a Brand is the entity that groups the Series for all the seasons of the same show. For example, a Brand called "The Wire" will contain the Series "The Wire S1", "The Wire S2", etc…
