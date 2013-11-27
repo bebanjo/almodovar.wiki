@@ -404,8 +404,6 @@ If the type of the Title Group removed is *series*, then associated episodes wil
 
 ## Series and Brands
 
-> ***IMPORTANT:*** What it is described in this section is not yet available in the API and it is tentative and subject to change.
-
 Series (i.e. Title Groups where `title_group_type=series`) can optionally belong to a [[Brand|Movida Resource: Brand]]. This is how a Series belonging to a Brand will look like in the API:
 
 ```xml
