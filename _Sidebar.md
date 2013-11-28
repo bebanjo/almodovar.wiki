@@ -21,6 +21,7 @@
   * [[Right|Movida Resource: Right]]
   * [[Schedule|Movida Resource: Schedule]]
   * [[Scheduling|Movida Resource: Scheduling]]
+  * [[Segment|Movida Resource: Segment]]
   * [[Subtitle|Movida Resource: Subtitle]]
   * [[Target Platform|Movida Resource: Target Platform]]
   * [[Title|Movida Resource: Title]]
