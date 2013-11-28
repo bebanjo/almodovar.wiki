@@ -20,8 +20,8 @@ In Movida land, a Segment looks like this:
 ### Segment attributes
 
 * **id** (_mandatory_): Movida internal identifier of the segment.
-* **start** (_optional_): timecode representing the beginning of the segment.
-* **end** (_optional_): timecode representing the end of the segment.
+* **start** (_optional_): timecode representing the beginning of the segment. Mandatory only if **end** is present and it should be lesser than the **end**.
+* **end** (_optional_): timecode representing the end of the segment. Mandatory only if **start** is present and it should be greater than the **start**.
 
 ### Get a List of all segments of an Asset
 
