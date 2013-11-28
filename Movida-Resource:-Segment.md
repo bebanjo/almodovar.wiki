@@ -64,6 +64,7 @@ $ curl --digest -u robot_user:password https://movida.example.com/api/assets/123
 </segments>
 ```
 
+This is a paginated resource.
 
 ### Creating segments for an Asset
 
