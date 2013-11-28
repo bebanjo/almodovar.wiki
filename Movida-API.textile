@@ -180,3 +180,5 @@ You might be asking yourself... and what exactly is a title_group? You can find 
 !http://github.com/downloads/bebanjo/almodovar/movida_resources.png!
 
 As you can see, you can access the schedule of a platform, but also the schedule of a particular title or title_group, and each of those schedules can have a specific set of 'schedulings', which are essentially the period of time when a title is scheduled in a particular platform.
+
+**Note**: Unfortunately, not every resource in API supports the expand parameter. Those resources not supporting it are highlighted in the documentation.
