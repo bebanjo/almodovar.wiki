@@ -14,6 +14,8 @@ This is how a Brand looks through the API:
 </brand>
 ```
 
+> ***IMPORTANT:*** This resource links cannot be expanded using the (expand option)[https://github.com/bebanjo/almodovar/wiki/Movida-API#the-expand-me-some-nodes-trick]. If you are interested in use that option with this resource please contact us.
+
 ### GET a list of all brands in the current account
 
 Brands are linked from the root of the API, through the link identified with the `rel="brands"` attribute:
