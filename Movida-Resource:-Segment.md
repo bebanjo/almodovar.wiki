@@ -46,6 +46,7 @@ $ curl --digest -u robot_user:password https://movida.example.com/api/assets/123
 ```xml
 <?xml version='1.0' encoding='utf-8' ?>
 <segments type="array">
+  <total-entries>2</total-entries>
   <segment>
     <id type="integer">245</id>
     <start>00:00:10</start>
@@ -55,8 +56,8 @@ $ curl --digest -u robot_user:password https://movida.example.com/api/assets/123
   </segment>
   <segment>
     <id type="integer">246</id>
-    <start>00:02:10</start>
-    <end>00:03:20</end>
+    <start>00:01:20</start>
+    <end>00:03:23</end>
     <link rel="self" href="https://movida.example.com/api/segments/246"/>
     <link rel="asset" href="https://movida.example.com/api/assets/123"/>
   </segment>
