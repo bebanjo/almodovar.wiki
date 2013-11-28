@@ -1,5 +1,3 @@
-> ***IMPORTANT:*** This resource is not yet available in the API and what's described in this document is tentative and subject to change.
-
 ### Introduction
 
 A Linear Scheduling is an entry of the schedule of a [Linear Channel][1]. It represents a program broadcasted in a TV network in a specific time slot. The term Program can be used as a synonym of Linear Scheduling and it will in this documentation.
@@ -21,6 +19,8 @@ This is how a Linear Scheduling looks like in the API:
   <link rel="linear_channel" href="https://movida.example.com/api/linear_channels/3"/>
 </linear-scheduling>
 ```
+
+> ***IMPORTANT:*** This resource links cannot be expanded using the [expand option](https://github.com/bebanjo/almodovar/wiki/Movida-API#the-expand-me-some-nodes-trick). If you are interested in use that option with this resource please contact us.
 
 ### GET the list of all the Linear Schedulings of a Channel
 
