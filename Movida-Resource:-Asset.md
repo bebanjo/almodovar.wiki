@@ -18,8 +18,6 @@ This is how an Asset looks through the API:
 </asset>
 ```
 
-**Important**: `<runtime>` attribute is not available through the API yet.
-
 ### GET a list for all Assets of a Title
 
 Assets can be accessed via the Title they belong to, as in the example below, through the link identified by the `rel="assets"` attribute: 
