@@ -21,6 +21,7 @@ Since currently the API only deals with scheduling information, it should return
   <link rel="licensors" href="https://movida.bebanjo.net/api/licensors"/>
   <link rel="events" href="https://movida.bebanjo.net/api/events"/>
   <link rel="outlets" href="https://movida.bebanjo.net/api/outlets"/>
+  <link rel="brands" href="https://movida.bebanjo.net/api/brands"/>
 </movida>
 ```
 
