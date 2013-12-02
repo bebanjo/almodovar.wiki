@@ -22,8 +22,6 @@ It looks like this (notice the title-group-type):
 </title-group>
 ```
 
-**Important**: `<season-number>` attribute is not available through the API yet.
-
 ### title_group 
 
 This is a generic group of titles, and a title can belong or not to one or many title groups. Like this, Movida enables its users to package titles of different series together so that they can be scheduled on VoD. An example would be "CSI: Trilogy", an special that contains three episodes, one from each strand (Vegas, Miami and New York). Those episodes belong to their specific series, but they can be packaged in various ways.
