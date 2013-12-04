@@ -1,6 +1,6 @@
 h2. Introduction
 
-As explained in the [[Introduction and Conventions]] page, the Movida API follows the REST principles as much as possible. It is XML over HTTP using all four verbs (GET/POST/PUT/DELETE). Each resource, like Series, Title or Scheduling, has its own URL and can be manipulated in isolation. XML responses will carry the necessary URLs to access sub-resources, so that API clients can discover resources without having to store or concatenate URLs.
+As explained in [[Introduction and Conventions]], the Movida API follows the REST principles as much as possible. It is XML over HTTP using all four verbs (GET/POST/PUT/DELETE). Each resource, like Series, Title or Scheduling, has its own URL and can be manipulated in isolation. XML responses will carry the necessary URLs to access sub-resources, so that API clients can discover resources without having to store or concatenate URLs.
 
 !https://raw.github.com/wiki/bebanjo/almodovar/movida-er.png!
 
