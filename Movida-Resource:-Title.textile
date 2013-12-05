@@ -26,7 +26,7 @@ As you can see, a title has a schedule (which will contain all of the instances 
 
 h3. Title attributes
 
-* **id** (_mandatory_): Movida internal identifier of the title.
+* **id** (_mandatory_): Movida internal identifier of the title. It shouldn't be provided in the creation of the resource, because Movida will assign that value.
 * **external-id** (_optional_): the identifier of the title in the external system.
 * **title-type** (_mandatory_): the type of title. Possible values are "episode", "feature", "open", "promo", "ad" and "bumper".
 * **episode-number** (_optional_): the number of episode. This attribute only makes sense when the title is an episode and belongs to a series.
