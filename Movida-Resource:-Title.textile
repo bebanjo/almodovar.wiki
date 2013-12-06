@@ -224,7 +224,7 @@ h4. Creating an episode to an existing series
 
 To create an episode of a series, you only need to POST the title XML to the URL in the link @rel=titles@ of the series you want to add the episode to. 
 
-Assuming the URL for the episodes of a series is @http://localhost:3000/api/title_groups/1/titles@ and the following XML:
+Assuming the URL for the episodes of a series is @http://movida.example.com/api/title_groups/1/titles@ and the following XML:
 
 bc. $ cat episode.xml 
 
