@@ -138,7 +138,7 @@ These errors are infrequent but they can happen and you should be prepared [to d
 
 ### Dealing with errors and retrying
 
-[1]:Dealing with errors
-[2]:Authentication
-[3]:Accept
-[4]:Content-Type
+[1]:#dealing-with-errors-and-retrying
+[2]:#authentication
+[3]:#conventions
+[4]:#operations
