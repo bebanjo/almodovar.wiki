@@ -108,7 +108,7 @@ Common status codes:
 
 - `204 No Content`: The server successfully processed the request, but is not returning any content. BeBanjo API's will normally return this for successful DELETE requests
 
-### 4xx a.k.a. "The request failed and it's probably _your_ fault!"
+### 4xx a.k.a. "The request failed and it's probably _your_ fault"
 
 The 4xx status code will be returned when the request cannot be processed because something is wrong in the request you sent. Maybe you didn't authenticate properly, you're trying to access to a non-existing resource or you're trying to create a resource without providing all the mandatory data. The body of the response will normally explain what's the reason for the request being rejected.
 
@@ -130,7 +130,7 @@ Common status codes:
 
 - `422 Unprocessable Entity`: the resource submitted in the request can’t be processed. You might be sending invalid attribute values or validation errors. Check the body of the response for more details.
 
-### 5xx a.k.a. "The request failed and it's probably _our_ fault. Sorry!!"
+### 5xx a.k.a. "The request failed and it's probably _our_ fault"
 
 The 5xx status codes will be returned when your request is apparently valid, but some problem in the server prevented the request from being processed. Maybe some part of our infrastructure is temporarily down, there's a bug or there are connectivity issues.
 
