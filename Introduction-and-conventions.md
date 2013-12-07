@@ -110,7 +110,7 @@ Common status codes:
 
 ### 4xx a.k.a. “The request failed and it's probably _your_ fault”
 
-The 4xx status code will be returned when the request cannot be processed because something is wrong in the request you sent. Maybe you didn't authenticate properly, you're trying to access to a non-existing resource or you're trying to create a resource without providing all the mandatory data. The body of the response will normally explain what's the reason for the request being rejected.
+The 4xx status code will be returned when the request cannot be processed because something is wrong in the request you're sending. Maybe you didn't authenticate properly, you're trying to access to a non-existing resource or you're trying to create a resource without providing all the mandatory data. The body of the response will normally explain what's the reason for the request being rejected.
 
 You'll normally get these errors when developing your integration and testing our APIs. However, in production, if you use our APIs properly, these errors shouldn't happen. If they do, there's probably something wrong in the way you're trying to use BeBanjo API's. [Find below][1] some advise on how to deal with errors.
 
