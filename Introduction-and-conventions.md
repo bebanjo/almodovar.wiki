@@ -88,18 +88,57 @@ Of course, you don’t have to (in fact, you shouldn’t) start from the beginni
 
 If you need to remember a specific resource (like a scheduling, or a platform), we encourage you to store its URL as its unique ID, rather than the ID itself.
 
-## Error codes & responses
+## Status codes & Errors
 
-Our APIs attempt to return appropriate [HTTP status codes](http://en.wikipedia.org/wiki/List_of_HTTP_status_codes) for every request. In some requests, and depending on the error, the body of the request might contain a message explaining the problem.
+BeBanjo APIs return appropriate [HTTP status codes](http://en.wikipedia.org/wiki/List_of_HTTP_status_codes) for every request. Additionally, in some error requests, the body of the response might contain a message explaining the problem. But it is the status code and not the body what you should use to know whether a request was successful or not.
 
-The usual error codes are:
+### 2xx a.k.a. "Success!"
 
-- `401 Authorization Required`: the credentials used in the request are missing or invalid.
+BeBanjo APIs will return a 2xx status code for any type of requests (GET, POST, PUT or DELETE) that is received, understood, accepted and processed successfully. So, you should consider any request returning a 2xx status code to be successful. 
 
-- `404 Not Found`: the resource can’t be found.
+Even though BeBanjo APIs will return one of the different 2xx status codes depending on the action performed (see the examples below), **you are advised not to couple your code to one of the specific types. Any 2xx code should be considered a successful request**.
 
-- `405 Method Not Allowed`: the HTTP method is not appropriate (i.e the request uses a PUT method for creating a new resource).
+Common status codes:
 
-- `422 Unprocessable Entity`: the resource submitted in the request can’t be processed. It might contain invalid attribute values, or validation errors.
+- `200 OK`: This is the standard response for successful requests. BeBanjo API's will normally return this for successful GET and PUT requests.
 
-- `500  Internal Server Error`: something unexpected has happened. Double-check that the request is targeted to the proper resource with valid parameters. If the problem persists, notify [[support@bebanjo.com](mailto:support@bebanjo.com)](support@bebanjo.com)
+- `201 Created`: The request has been fulfilled and resulted in a new resource being created. BeBanjo API's will normally return this for successful POST requests.
+
+- `202 Accepted`: The request has been accepted for processing, but the processing has not been completed. In some cases, BeBanjo API's will need to do the requested processing in the background, in those cases (which are noted in the documentation) a 202 code will be returned. 
+
+- `204 No Content`: The server successfully processed the request, but is not returning any content. BeBanjo API's will normally return this for successful DELETE requests
+
+### 4xx a.k.a. "The request failed and it's probably _your_ fault!"
+
+The 4xx status code will be returned when the request cannot be processed because something is wrong in the request you sent. Maybe you didn't authenticate properly, you're trying to access to a non-existing resource or you're trying to create a resource without providing all the mandatory data. The body of the response will normally explain what's the reason for the request being rejected.
+
+You'll normally get these errors when developing your integration and testing our APIs. However, in production, if you use our APIs properly, these errors shouldn't happen. If they do, there's probably something wrong in the way you're trying to use BeBanjo API's. [Find below][1] some advise on how to deal with errors.
+
+Common status codes:
+
+- `400 Bad Request`: The request cannot be fulfilled due to bad syntax. Maybe the body of your request is not valid XML.
+
+- `401 Authorization Required`: The credentials used in the request are missing or invalid. Maybe you're not using digest authentication properly or your credentials are wrong.
+
+- `404 Not Found`: The resource can’t be found. The URL you're using is wrong for some reason. Maybe you've got an old link of a resource that no longer exists.
+
+- `405 Method Not Allowed`: the HTTP method is not appropriate. Not every resource support the four operations (GET, POST, PUT, DELETE), if you send a request to a resource that doesn't support the operation you're requesting, you'll get a 405.
+
+- `406 Not Acceptable`: the Accept header that you sent (GET requests) is not supported. Make sure that your requests include a [supported Accept header][3].
+
+- `415 Unsupported Media Type`: the Content-Type header that you sent (POST and PUT requests) is not supported. Make sure that your requests include a [supported Content-Type header][4].
+
+- `422 Unprocessable Entity`: the resource submitted in the request can’t be processed. You might be sending invalid attribute values or validation errors. Check the body of the response for more details.
+
+### 5xx a.k.a. "The request failed and it's probably _our_ fault. Sorry!!"
+
+The 5xx status codes will be returned when your request is apparently valid, but some problem in the server prevented the request from being processed. Maybe some part of our infrastructure is temporarily down, there's a bug or there are connectivity issues.
+
+These errors are infrequent but they can happen and you should be prepared [to deal with them][1]. BeBanjo's Support team is immediately notified of each occurrence of any of these errors so that they can take action as soon as possible.
+
+### Dealing with errors and retrying
+
+[1]:Dealing with errors
+[2]:Authentication
+[3]:Accept
+[4]:Content-Type
