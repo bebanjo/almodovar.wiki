@@ -144,7 +144,7 @@ Any operation in BeBanjo APIs is atomic, meaning that each request is either com
 
 If your integration processing includes several operations that need to be requested sequentially, and one of those operations returns an error, in general, you should not continue that processing. We also advise you to setup a logging and/or notification mechanism that will alert you when this happens so you can take action on it.
 
-When debugging a 4xx error, as explained in the section above, you should check the specific error code along with the body to understand what was wrong with the request that you sent. Looking at the documentation page for the specific resource and operation you're performing can also help you debugging the error. Finally, if you don't find the reason for the error, you can always get in touch with the BeBanjo Support team at support@bebanjo.com.
+When debugging a 4xx error, as explained in the section above, you should check the specific status code along with the body of the response to understand what was wrong with the request that you sent. Looking at the documentation page for the specific resource and operation you're performing can also help you debugging the error. Finally, if you don't find the reason for the error, you can always get in touch with the BeBanjo Support team at support@bebanjo.com.
 
 If what you've got is a 5xx error, even though the BeBanjo Support team will be automatically notified of it, you should also get in touch at support@bebanjo.com. The more information you can provide about the failing request (e.g. URL, type of operation, body, time of the request…) the easier will be for us to help you with the problem.
 
