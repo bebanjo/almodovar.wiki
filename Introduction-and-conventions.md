@@ -138,6 +138,22 @@ These errors are infrequent but they can happen and you should be prepared [to d
 
 ### Dealing with errors and retrying
 
+Since the requests that you send can fail, your production code should be prepared to handle error scenarios gracefully. 
+
+Any operation in BeBanjo APIs is atomic, meaning that each request is either completely processed or not processed at all. In any case, the system always stays in a consistent state. When one of our APIs returns a 4xx or a 5xx error, you can safely assume that nothing has been changed in the system.
+
+If your integration processing includes several operations that need to be requested sequentially, and one of those operations returns an error, in general, you should not continue that processing. We also advise you to setup a logging and/or notification mechanism that will alert you when this happens so you can take action on it.
+
+When debugging a 4xx error, as explained in the section above, you should check the specific error code along with the body to understand what was wrong with the request that you sent. Looking at the documentation page for the specific resource and operation you're performing can also help you debugging the error. Finally, if you don't find the reason for the error, you can always get in touch with the BeBanjo Support team at support@bebanjo.com.
+
+If what you've got is a 5xx error, even though the BeBanjo Support team will be automatically notified of it, you should also get in touch at support@bebanjo.com. The more information you can provide about the failing request (e.g. URL, type of operation, body, time of the request…) the easier will be for us to help you with the problem.
+
+Some 5xx errors might be returned for transitory circumstances (high load in our servers, connectivity issues…). In order to make your integration code more robust, you may want to implement a retry mechanism. Basically, your code could automatically retry any 5xx failing request a few times before giving up and notifying you.
+
+We kindly ask you to be reasonable when retrying. There's no point in sending a huge amount of retries in a short period of time. We suggest to wait a few seconds between each retry. One sensible approach would be to follow an exponential delay logic. For example, your code could perform a 1st retry 2 seconds after the first attempt, then a 2nd retry 4 seconds after, then a 3rd retry 16 seconds after and so on. With something like this, four retries should probably be enough. If after all the retries, you keep getting a 5xx error, then your code should give up, stop the processing and notify you.
+
+Please note that you shouldn't retry 4xx errors. Those are caused because something is wrong with the request, meaning that any retry will always fail again. So, if you decide to implement a retry mechanism, please make sure to only do it for 5xx errors.
+
 [1]:Introduction-and-conventions#dealing-with-errors-and-retrying
 [2]:Introduction-and-conventions#authentication
 [3]:Introduction-and-conventions#conventions
