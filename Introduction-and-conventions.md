@@ -118,7 +118,7 @@ Common status codes:
 
 - `400 Bad Request`: The request cannot be fulfilled due to bad syntax. Maybe the body of your request is not valid XML.
 
-- `401 Authorization Required`: The credentials used in the request are missing or invalid. Maybe you're not using digest authentication properly or your credentials are wrong.
+- `401 Authorization Required`: The credentials used in the request are missing or invalid. Maybe you're not using [digest authentication properly][5] or your credentials are wrong.
 
 - `404 Not Found`: The resource can’t be found. The URL you're using is wrong for some reason. Maybe you've got an old link of a resource that no longer exists.
 
@@ -158,3 +158,4 @@ Please note that you shouldn't retry 4xx errors. Those are caused because someth
 [2]:Introduction-and-conventions#authentication
 [3]:Introduction-and-conventions#conventions
 [4]:Introduction-and-conventions#operations
+[5]:Introduction-and-conventions#authentication
