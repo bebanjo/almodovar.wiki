@@ -11,6 +11,7 @@ This is how a Brand looks through the API:
   <external-id>TW</external-id>
   <link rel="self" href="https://movida.example.com/api/brands/123"/>
   <link rel="series" href="https://movida.example.com/api/brands/123/series"/>
+  <link rel="metadata" href="https://movida.example.com/api/brands/123/metadata"/>
 </brand>
 ```
 
@@ -46,6 +47,7 @@ $ curl --digest -u robot_user:password https://movida.example.com/api/brands
     <external-id>TW</external-id>
     <link rel="self" href="https://movida.example.com/api/brands/123"/>
     <link rel="series" href="https://movida.example.com/api/brands/123/series"/>
+    <link rel="metadata" href="https://movida.example.com/api/brands/123/metadata"/>
   </brand>
   <brand>
     <id type="integer">124</id>
@@ -53,6 +55,7 @@ $ curl --digest -u robot_user:password https://movida.example.com/api/brands
     <external-id>MM</external-id>
     <link rel="self" href="https://movida.example.com/api/brands/124"/>
     <link rel="series" href="https://movida.example.com/api/brands/124/series"/>
+    <link rel="metadata" href="https://movida.example.com/api/brands/124/metadata"/>
   </brand>
   <!-- ... -->
 <linear-schedulings>
@@ -84,6 +87,7 @@ $ curl --digest -u robot_user:password https://movida.example.com/api/brands/123
   <external-id>TW</external-id>
   <link rel="self" href="https://movida.example.com/api/brands/123"/>
   <link rel="series" href="https://movida.example.com/api/brands/123/series"/>
+  <link rel="metadata" href="https://movida.example.com/api/brands/123/metadata"/>
 </brand>
 ```
 
@@ -118,6 +122,7 @@ Movida will return the full XML of the Brand just created:
   <external-id>BB</external-id>
   <link rel="self" href="https://movida.example.com/api/brands/125"/>
   <link rel="series" href="https://movida.example.com/api/brands/125/series"/>
+  <link rel="metadata" href="https://movida.example.com/api/brands/125/metadata"/>
 </brand>
 ```
 
@@ -148,6 +153,7 @@ Movida will return the full XML of the Brand just updated:
   <external-id>BB</external-id>
   <link rel="self" href="https://movida.example.com/api/brands/125"/>
   <link rel="series" href="https://movida.example.com/api/brands/125/series"/>
+  <link rel="metadata" href="https://movida.example.com/api/brands/125/metadata"/>
 </brand>
 ```
 
