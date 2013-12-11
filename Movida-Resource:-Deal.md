@@ -17,9 +17,19 @@ This is how a Deal looks through the API:
 </deal>
 ```
 
-### GET a List of all deals
+### GET a list of all deals in the account
 
-As you would expect, just do a GET to /api/deals:
+Deals are linked from the root of the API, through the link identified with the `rel=“deals"` attribute:
+
+```xml
+<?xml version="1.0" encoding="UTF-8"?>
+<movida>
+  <!-- ... -->
+  <link rel=“deals" href="https://movida.example.com/api/deals">
+</movida>
+```
+
+Following that link, we can fetch the list of deals in the current account.
 
 `curl --digest -u robot_user https://movida.example.com/api/deals`
 
