@@ -18,6 +18,13 @@ This is how an Asset looks through the API:
 </asset>
 ```
 
+### Asset attributes
+
+* **id** (_mandatory_): Movida internal identifier of the asset.
+* **name** (_mandatory_): the name of the asset.
+* **description** (_optional_): the description of the asset.
+* **runtime** (_optional_): the runtime of the asset. Format "hh:mm:ss.mmm". The miliseconds are optional, an asset with 01:01:01 is valid, it's assumed 0 milliseconds.
+
 ### GET a list for all Assets of a Title
 
 Assets can be accessed via the Title they belong to, as in the example below, through the link identified by the `rel="assets"` attribute: 
@@ -166,10 +173,3 @@ curl --digest -u robot_user:password -X DELETE "https://movida.example.com/api/a
 ```
 
 Those schedulings and linear schedulings associated to this asset will be updated and associated to no asset.
-
-### Asset attributes
-
-* **id** (_mandatory_): Movida internal identifier of the asset.
-* **name** (_mandatory_): the name of the asset.
-* **description** (_optional_): the description of the asset.
-* **runtime** (_optional_): the runtime of the asset. Format "hh:mm:ss.mmm". The miliseconds are optional, an asset with 01:01:01 is valid, it's assumed 0 milliseconds.
