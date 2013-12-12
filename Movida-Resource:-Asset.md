@@ -167,7 +167,7 @@ curl --digest -u robot_user:password -X DELETE "https://movida.example.com/api/a
 
 Those schedulings and linear schedulings associated to this asset will be updated and associated to no asset.
 
-### Assets attributes
+### Asset attributes
 
 * **id** (_mandatory_): Movida internal identifier of the asset.
 * **name** (_mandatory_): the name of the asset.
