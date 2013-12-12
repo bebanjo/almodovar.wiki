@@ -172,4 +172,4 @@ Those schedulings and linear schedulings associated to this asset will be update
 * **id** (_mandatory_): Movida internal identifier of the asset.
 * **name** (_mandatory_): the name of the asset.
 * **description** (_optional_): the description of the asset.
-* **runtime** (_optional_): the runtime of the asset. Format hh:mm:ss.mmm. The miliseconds are optional, an asset with 01:01:01 is valid, it's assumed 0 milliseconds. The resource will show '01:01:01.000'.
+* **runtime** (_optional_): the runtime of the asset. Format "hh:mm:ss.mmm". The miliseconds are optional, an asset with 01:01:01 is valid, it's assumed 0 milliseconds.
