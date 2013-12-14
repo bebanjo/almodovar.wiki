@@ -17,6 +17,12 @@ This is how a Brand looks through the API:
 
 > ***IMPORTANT:*** This resource links cannot be expanded using the [expand option](https://github.com/bebanjo/almodovar/wiki/Movida-API#the-expand-me-some-nodes-trick). If you are interested in use that option with this resource please contact us.
 
+### Brand attributes
+
+* **id** (_mandatory_): Movida internal identifier of the brand. It shouldn't be provided in the creation of the resource, because Movida will assign that value.
+* **external-id** (_optional_): the identifier of the brand in the external system. If provided, it has to be unique in the scope of the company.
+* **name** (_mandatory_): the name of the brand.
+
 ### GET a list of all brands in the current account
 
 Brands are linked from the root of the API, through the link identified with the `rel="brands"` attribute:
@@ -165,4 +171,4 @@ You can also delete a Brand using a DELETE request to the Brand URL:
 $ curl --digest -u robot_user:password -X DELETE "https://movida.example.com/api/brands/126"
 ```
 
-Note that deleting a Brand won't delete its series in cascade. Those series will keep exiting but they won't belong to any Brand.
+Note that deleting a Brand won't delete its series in cascade. Those series will keep existing but they won't belong to any Brand.
