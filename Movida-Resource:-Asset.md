@@ -25,6 +25,64 @@ This is how an Asset looks through the API:
 * **description** (_optional_): the description of the asset.
 * **runtime** (_optional_): the runtime of the asset. Format "hh:mm:ss.mmm". The miliseconds are optional, an asset with 01:01:01 is valid, it's assumed 0 milliseconds.
 
+### GET a list of all asset in the current account (NOT IMPLEMENTED YET)
+
+Assets are linked from the root of the API, through the link identified with the `rel="assets"` attribute:
+
+```xml
+<?xml version="1.0" encoding="UTF-8"?>
+<movida>
+  <!-- ... -->
+  <link rel="assets" href="https://movida.example.com/api/assets">
+</movida>
+```
+
+Following that link, we can fetch the list of brands in the current account.
+
+```bash
+$ curl --digest -u robot_user:password https://movida.example.com/api/assets
+```
+
+```xml
+<?xml version="1.0" encoding="UTF-8"?>
+<assets>
+  <total-entries>2120</total-entries>
+  <link rel="next" href="https://movida.bebanjo.net/api/assets?page=1"/>
+  <link rel="prev" href="https://movida.bebanjo.net/api/assets?page=3"/>
+  <asset>
+    <name>C5157460053A</name>
+    <description nil="true"></description>
+    <runtime>00:34:20.000</runtime>
+    <link rel="self" href="https://movida.example.com/api/assets/1"/>
+    <link rel="metadata" href="https://movida.example.com/api/assets/1/metadata"/>
+    <link rel="title" href="https://movida.example.com/api/titles/1"/>
+    <link rel="renditions" href="https://movida.example.com/api/assets/1/renditions"/>
+    <link rel="segments" href="https://movida.example.com/api/assets/1/segments"/>
+  </asset>
+  <asset>
+    <name>C5157460053V</name>
+    <description nil="true"></description>
+    <runtime>00:35:20.000</runtime>
+    <link rel="self" href="https://movida.example.com/api/assets/2"/>
+    <link rel="metadata" href="https://movida.example.com/api/assets/2/metadata"/>
+    <link rel="title" href="https://movida.example.com/api/titles/2"/>
+    <link rel="renditions" href="https://movida.example.com/api/assets/2/renditions"/>
+    <link rel="segments" href="https://movida.example.com/api/assets/2/segments"/>
+  </asset>
+  <!-- ... -->
+<linear-schedulings>
+```
+
+Note that this is a paginated resource. By default, only 50 Assets will be included in each page but you can override this default by using the `per_page` parameter described in the next section. The `total-entries` attribute will indicate the total number of entries and the links `rel="next"` and `rel="prev"` should be used to get the next and the previous pages.
+
+#### Accepted Parameters
+
+You can filter the list of Assets returned using the following parameters:
+
+**name** – It will return only the Asset with the exact given Name (if any).
+
+**per_page** – Number of elements returned in each page. The maximum value allowed is 200 and the default is 50.
+
 ### GET a list for all Assets of a Title
 
 Assets can be accessed via the Title they belong to, as in the example below, through the link identified by the `rel="assets"` attribute: 
