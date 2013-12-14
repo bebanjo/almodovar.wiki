@@ -6,7 +6,7 @@ A Title Group is exactly that, a group of titles. Currently in Movida there are 
 
 This is generally a "season", and a title can only belong to one series. An example would be "Season 1 of CSI: Crime Scene Investigation". A specific episode (say, where Grissom, through a long shot extrapolation discovers who the killer was), can only belong to one season at a time. Hmmm... Ok, bad example. 
 
-It looks like this (notice the title-group-type):
+It looks like this (notice the `title-group-type`):
 
 ```xml
 <title-group>
@@ -40,6 +40,13 @@ It looks like this:
   <link href="https://movida.example.com/api/title_groups/215/images" rel="images"></link>
 </title-group>
 ```
+
+### Title Group attributes
+
+* **id** (_mandatory_): Movida internal identifier of the title group. It shouldn't be provided in the creation of the resource, because Movida will assign that value.
+* **external-id** (_optional_): the identifier of the title group in the external system. If provided, it has to be unique in the scope of the company.
+* **title-group-type** (_mandatory_): the type of title group. Possible values are "series" and "title_group".
+* **name** (_mandatory_): the name of the title group.
 
 ## Accessing Title Groups
 
