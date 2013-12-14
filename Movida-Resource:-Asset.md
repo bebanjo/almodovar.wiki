@@ -20,7 +20,7 @@ This is how an Asset looks through the API:
 
 ### Asset attributes
 
-* **id** (_mandatory_): Movida internal identifier of the asset.
+* **id** (_mandatory_): Movida internal identifier of the asset. It mustn't be supplied in the creation of the asset, because Movida will set this attribute.
 * **name** (_mandatory_): the name of the asset. It has to be unique in the scope of the company.
 * **description** (_optional_): the description of the asset.
 * **runtime** (_optional_): the runtime of the asset. Format "hh:mm:ss.mmm". The miliseconds are optional, an asset with 01:01:01 is valid, it's assumed 0 milliseconds.
