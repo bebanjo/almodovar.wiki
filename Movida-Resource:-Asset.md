@@ -21,7 +21,7 @@ This is how an Asset looks through the API:
 ### Asset attributes
 
 * **id** (_mandatory_): Movida internal identifier of the asset.
-* **name** (_mandatory_): the name of the asset.
+* **name** (_mandatory_): the name of the asset. It has to be unique in the scope of the company.
 * **description** (_optional_): the description of the asset.
 * **runtime** (_optional_): the runtime of the asset. Format "hh:mm:ss.mmm". The miliseconds are optional, an asset with 01:01:01 is valid, it's assumed 0 milliseconds.
 
@@ -172,4 +172,4 @@ You can also delete an asset using DELETE request to each asset URI:
 curl --digest -u robot_user:password -X DELETE "https://movida.example.com/api/assets/37366"
 ```
 
-Those schedulings and linear schedulings associated to this asset will be updated and associated to no asset.
+Those schedulings and linear schedulings associated to the asset removed will be updated and associated to no asset.
