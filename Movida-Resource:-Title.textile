@@ -30,6 +30,7 @@ h3. Title attributes
 * **external-id** (_optional_): the identifier of the title in the external system. If provided, it has to be unique in the scope of the company.
 * **title-type** (_mandatory_): the type of title. Possible values are "episode", "feature", "open", "promo", "ad" and "bumper".
 * **episode-number** (_optional_): the number of episode. This attribute only makes sense when the title is an episode and belongs to a series.
+* **name** (_mandatory_): the name of the title.
 
 **Important**: @<title-type>@ attribute is not available in the API yet.
 
