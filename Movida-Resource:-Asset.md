@@ -25,7 +25,9 @@ This is how an Asset looks through the API:
 * **description** (_optional_): the description of the asset.
 * **runtime** (_optional_): the runtime of the asset. Format "hh:mm:ss.mmm". The miliseconds are optional, an asset with 01:01:01 is valid, it's assumed 0 milliseconds.
 
-### GET a list of all asset in the current account (NOT IMPLEMENTED YET)
+### GET a list of all asset in the current account
+
+***(NOT YET IMPLEMENTED)***
 
 Assets are linked from the root of the API, through the link identified with the `rel="assets"` attribute:
 
