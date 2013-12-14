@@ -62,12 +62,12 @@ $ curl --digest -u robot_user:password https://movida.example.com/api/assets
     <link rel="segments" href="https://movida.example.com/api/assets/1/segments"/>
   </asset>
   <asset>
-    <name>C5157460053V</name>
+    <name>C5157460053B</name>
     <description nil="true"></description>
     <runtime>00:35:20.000</runtime>
     <link rel="self" href="https://movida.example.com/api/assets/2"/>
     <link rel="metadata" href="https://movida.example.com/api/assets/2/metadata"/>
-    <link rel="title" href="https://movida.example.com/api/titles/2"/>
+    <link rel="title" href="https://movida.example.com/api/titles/1"/>
     <link rel="renditions" href="https://movida.example.com/api/assets/2/renditions"/>
     <link rel="segments" href="https://movida.example.com/api/assets/2/segments"/>
   </asset>
