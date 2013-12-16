@@ -32,8 +32,6 @@ h3. Title attributes
 * **episode-number** (_optional_): the number of episode. This attribute only makes sense when the title is an episode and belongs to a series.
 * **name** (_mandatory_): the name of the title.
 
-**Important**: @<title-type>@ attribute is not available in the API yet.
-
 h3. GET A list of all titles
 
 To returns a list of all titles in your account (this can be a bit massive - note that at the moment there is no paging available), it would go like this:
