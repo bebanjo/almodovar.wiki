@@ -39,7 +39,7 @@ Assets are linked from the root of the API, through the link identified with the
 </movida>
 ```
 
-Following that link, we can fetch the list of brands in the current account.
+Following that link, we can fetch the list of assets in the current account.
 
 ```bash
 $ curl --digest -u robot_user:password https://movida.example.com/api/assets
