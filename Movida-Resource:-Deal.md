@@ -36,6 +36,7 @@ Following that link, we can fetch the list of deals in the current account.
 ```xml
 <?xml version='1.0' encoding='utf-8' ?>
 <deals type='array'>
+  <total-entries>2</total-entries>
   <deal>
     <id type="integer">2</id>
     <name>Marvel Deal 2013</name>
@@ -57,7 +58,7 @@ Following that link, we can fetch the list of deals in the current account.
 
 #### Accepted parameters
 
-**external_id** – You can filter the list ofdeals by passing in an `external_id`. This attribute can be used to store the ID of that specific deal in an external system.
+**external_id** – You can filter the list of deals by passing in an `external_id`. This attribute can be used to store the ID of that specific deal in an external system.
 
 ```bash
 $ curl --digest -u robot_user http://movida.example.com/api/deals?external_id=Marvel2013
@@ -66,6 +67,7 @@ $ curl --digest -u robot_user http://movida.example.com/api/deals?external_id=Ma
 ```xml
 <?xml version='1.0' encoding='utf-8' ?>
 <deals type='array'>
+  <total-entries>1</total-entries>
   <deal>
     <id type="integer">2</id>
     <name>Marvel Deal 2013</name>
