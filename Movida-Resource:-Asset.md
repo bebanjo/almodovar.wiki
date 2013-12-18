@@ -27,8 +27,6 @@ This is how an Asset looks through the API:
 
 ### GET a list of all asset in the current account
 
-***(NOT YET IMPLEMENTED)***
-
 Assets are linked from the root of the API, through the link identified with the `rel="assets"` attribute:
 
 ```xml
