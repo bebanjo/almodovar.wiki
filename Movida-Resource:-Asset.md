@@ -231,3 +231,5 @@ curl --digest -u robot_user:password -X DELETE "https://movida.example.com/api/a
 ```
 
 Those schedulings and linear schedulings associated to the asset removed will be updated and associated to no asset.
+
+Also, segments associated to the removed asset will be also removed.
