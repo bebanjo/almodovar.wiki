@@ -1,5 +1,3 @@
-> ***IMPORTANT:*** This resource is not yet available in the API and what's described in this document is tentative and subject to change.
-
 ### Introduction
 
 Movida Rights represent the time window in which a content can be displayed. They are part of a Deal and apply on a feature or a series.
