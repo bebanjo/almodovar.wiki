@@ -1,3 +1,5 @@
+**Important**: attribute `runtime` is planned to be included in the API in the next few days.
+
 ### Introduction
 
 The Rendition resource refers to a Video rendition of a specific Asset. In Movida an Asset normally represents an Editorial Version of a given feature or episode of a series (i.e. with or without violence, with or without ads, etc.), and that Editorial Version can be then held in multiple video renditions (different bit rates, different video formats, etc..)
@@ -22,6 +24,7 @@ This is how a Rendition looks through the API:
   <file-name>wadus.mp4</file-name>
   <file-size type="integer">1073741824</file-size>
   <file-md5>1bbc4c41ea7c9d3a7dc1509727f698b7</file-md5>
+  <runtime>00:34:20.000</runtime>
   <link rel="self" href="http://movida.example.com/api/renditions/73"/>
   <link rel="file" href="http://example.com/wadus.mp4"/>
   <link rel="audio_tracks" href="http://movida.example.com/api/renditions/73/audio_tracks"/>
@@ -127,6 +130,7 @@ $ curl --digest -u roboot_user:password https://movida.example.com/api/rendition
   <file-name>wadus.mp4</file-name>
   <file-size type="integer">1073741824</file-size>
   <file-md5>1bbc4c41ea7c9d3a7dc1509727f698b7</file-md5>
+  <runtime>01:14:20.000</runtime>
   <link rel="self" href="http://movida.example.com/api/renditions/73"/>
   <link rel="file" href="http://example.com/wadus.mp4"/>
   <link rel="audio_tracks" href="http://movida.example.com/api/renditions/73/audio_tracks"/>
