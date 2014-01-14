@@ -1,4 +1,4 @@
-**Important**: attribute `runtime` is planned to be included in the API in the next few days.
+**Important**: Rendition attribute `runtime` isn't available yet, but is planned to be included in the next few days.
 
 ### Introduction
 
