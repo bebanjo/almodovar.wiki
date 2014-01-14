@@ -329,3 +329,5 @@ curl --digest -u robot_user:password -X DELETE "https://movida.example.com/api/r
 * **file-name.** The field file-name is validated when it's specified. It should be a valid filename without spaces and other special characters like #, $, [], {}, @...
 
 * **rel='file'.** This field should be a valid [URI](http://es.wikipedia.org/wiki/Uniform_Resource_Identifier)
+
+* **runtime** (_optional_): the runtime of the rendition. Format "hh:mm:ss.mmm". The miliseconds are optional, a rendition with 01:01:01 is valid, it's assumed 0 milliseconds.
