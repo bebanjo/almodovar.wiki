@@ -8,6 +8,7 @@ In Movida land, a Segment looks like this:
 <?xml version='1.0' encoding='utf-8' ?>
 <segment>
   <id type="integer">245</id>
+  <external-id>AB123</external-id>
   <position>2</position>
   <start>00:00:10</start>
   <end>00:01:20</end>
@@ -19,6 +20,7 @@ In Movida land, a Segment looks like this:
 ### Segment attributes
 
 * **id** (_mandatory_): Movida internal identifier of the segment.
+* **external-id** (_optional_): the identifier of the segment in a external system. ***(NOT YET AVAILABLE)**
 * **position** (_optional_): Position of the segment within the playlist. If none is given, the last position of the playlist will be assigned.
 * **start** (_optional_): timecode representing the beginning of the segment. Mandatory only if **end** is present and it should be lesser than the **end**.
 * **end** (_optional_): timecode representing the end of the segment. Mandatory only if **start** is present and it should be greater than the **start**.
@@ -49,6 +51,7 @@ $ curl --digest -u robot_user:password https://movida.example.com/api/assets/123
   <total-entries>2</total-entries>
   <segment>
     <id type="integer">245</id>
+    <external-id>AB123</external-id>
     <position>1</position>
     <start>00:00:10</start>
     <end>00:01:20</end>
@@ -57,6 +60,7 @@ $ curl --digest -u robot_user:password https://movida.example.com/api/assets/123
   </segment>
   <segment>
     <id type="integer">246</id>
+    <external-id>AB124</external-id>
     <position>2</position>
     <start>00:01:20</start>
     <end>00:03:23</end>
@@ -80,6 +84,7 @@ For example, this POST would create an segment (we’ll use curl’s @ option, w
 $ cat segment.xml
 
 <segment>
+  <external-id>AB123</external-id>
   <position>3</position>
   <start>00:02:10</start>
   <end>00:03:20</end>
@@ -97,6 +102,7 @@ Movida will return the full XML of the segment just created:
 <?xml version="1.0" encoding="UTF-8"?>
 <segment>
   <id type="integer">246</id>
+  <external-id>AB123</external-id>
   <position>3</position>
   <start>00:02:10</start>
   <end>00:03:20</end>
@@ -128,6 +134,7 @@ The PUT request would return the updated XML of the segment:
 ```xml
 <segment>
   <id type="integer">246</id>
+  <external-id>AB123</external-id>
   <start>00:02:20</start>
   <end>00:03:20</end>
   <link rel="self" href="https://movida.example.com/api/segments/246"/>
