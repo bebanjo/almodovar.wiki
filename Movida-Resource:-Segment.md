@@ -10,8 +10,8 @@ In Movida land, a Segment looks like this:
   <id type="integer">245</id>
   <external-id>AB123</external-id>
   <position>2</position>
-  <start>00:00:10</start>
-  <end>00:01:20</end>
+  <start>00:00:10.234</start>
+  <end>00:01:20.333</end>
   <link rel="self" href="https://movida.example.com/api/segments/245"/>
   <link rel="asset" href="https://movida.example.com/api/assets/123"/>
 </segment>
@@ -53,8 +53,8 @@ $ curl --digest -u robot_user:password https://movida.example.com/api/assets/123
     <id type="integer">245</id>
     <external-id>AB123</external-id>
     <position>1</position>
-    <start>00:00:10</start>
-    <end>00:01:20</end>
+    <start>00:00:10.100</start>
+    <end>00:01:20.355</end>
     <link rel="self" href="https://movida.example.com/api/segments/245"/>
     <link rel="asset" href="https://movida.example.com/api/assets/123"/>
   </segment>
@@ -62,8 +62,8 @@ $ curl --digest -u robot_user:password https://movida.example.com/api/assets/123
     <id type="integer">246</id>
     <external-id>AB124</external-id>
     <position>2</position>
-    <start>00:01:20</start>
-    <end>00:03:23</end>
+    <start>00:01:20.211</start>
+    <end>00:03:23.333</end>
     <link rel="self" href="https://movida.example.com/api/segments/246"/>
     <link rel="asset" href="https://movida.example.com/api/assets/123"/>
   </segment>
@@ -104,8 +104,8 @@ Movida will return the full XML of the segment just created:
   <id type="integer">246</id>
   <external-id>AB123</external-id>
   <position>3</position>
-  <start>00:02:10</start>
-  <end>00:03:20</end>
+  <start>00:02:10.000</start>
+  <end>00:03:20.000</end>
   <link rel="self" href="https://movida.example.com/api/segments/246"/>
   <link rel="asset" href="https://movida.example.com/api/assets/123"/>
 </segment>
@@ -119,7 +119,7 @@ illustrates. This example only updates the segments’s start timecode.
 ```bash
 $ cat segment.xml 
 <segment>
-  <start>00:02:20</start>
+  <start>00:02:20.123</start>
 </segment>
 ```
 Now we send the XML as the body of a PUT request to the segments’s URL
@@ -135,8 +135,8 @@ The PUT request would return the updated XML of the segment:
 <segment>
   <id type="integer">246</id>
   <external-id>AB123</external-id>
-  <start>00:02:20</start>
-  <end>00:03:20</end>
+  <start>00:02:20.123</start>
+  <end>00:03:20.345</end>
   <link rel="self" href="https://movida.example.com/api/segments/246"/>
   <link rel="asset" href="https://movida.example.com/api/assets/123"/>
 </segment>
