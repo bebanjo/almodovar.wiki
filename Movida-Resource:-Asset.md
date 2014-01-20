@@ -207,7 +207,7 @@ cat asset_update.xml
 ```bash
 curl --digest -u robot_user:password -H "Content-Type: application/xml" -X PUT -d @asset_update.xml "https://movida.example.com/api/assets/37366"
 ```
-As always Movida will return the full XML of the rendition just updated:
+As always Movida will return the full XML of the asset just updated:
 
 ```xml
 <?xml version="1.0" encoding="UTF-8"?>
