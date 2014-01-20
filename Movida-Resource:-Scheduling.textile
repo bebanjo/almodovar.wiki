@@ -135,6 +135,49 @@ In case your company is using BeBanjo's Sequence product, in each scheduling you
 
 Please refer to [[Movida-Resource:-Workflow]] for more details about that link.
 
+h3. Updating a scheduling
+
+As our [[Introduction and Conventions]] page suggests, you can update an asset using a PUT request to each asset URI. You only need to include those attributes of the asset that you wish to update:
+
+```bash
+cat scheduling_update.xml
+```
+
+```xml
+<scheduling>
+   <put-up>2014-06-17T06:00:00Z</put-up>
+   <take-down>2015-11-01T06:00:00Z</take-down>
+   <link href='https://movida.example.com/api/titles/613' rel='title'></link>
+   <link href='https://movida.example.com/api/platforms/1' rel='platform'></link>
+</scheduling>
+```
+
+```bash
+curl --digest -u robot_user:password -H "Content-Type: application/xml" -X PUT -d @scheduling_update.xml "https://movida.example.com/api/scheduling/23816"
+```
+
+As always Movida will return the full XML of the scheduling just updated:
+
+```xml
+<scheduling>
+  <id type='integer'>23816</id>
+  <put-up type='datetime'>2014-06-17T06:00:00Z</put-up>
+  <take-down type='datetime'>2015-11-01T06:00:00Z</take-down>
+  <scheduling-type>archive</scheduling-type>
+  <rights-status>cleared</rights-status>
+  <publication-status>valid</publication-status>
+  <tags>Drama,Action</tags>
+  <link href="https://movida.example.com/api/schedulings/23816" rel="self"/>
+  <link href="https://movida.example.com/api/title_groups/190" rel="title_group"/>
+  <link href="https://movida.example.com/api/titles/613" rel="title"/>
+  <link href="https://movida.example.com/api/assets/1231" rel="asset"/>
+  <link href="https://movida.example.com/api/schedulings/23816/conflicts" rel="conflicts"/>
+  <link href="https://movida.example.com/api/platforms/1" rel="platform"/>
+  <link href="https://movida.example.com/api/schedulings/23816/publications" rel="publications"/>
+  <link href="https://movida.example.com/api/schedulings/23816/workflow" rel="workflow">
+</scheduling>
+```
+
 h3. Deleting a scheduling
 
 The following example shows how to destroy a particular scheduling. Only a DELETE HTTP request to its URL is required:
