@@ -207,5 +207,5 @@ Some accounts will show two assets links.
 </scheduling>
 ```
 
-For historical reasons, the rel="assets" is a deprecated resource that should not be use anymore. If you are new integrator and you only see the rel="asset" you can ignore this. In case you see both links you must use rel="asset".
+For historical reasons, the `rel="assets"` is a deprecated resource that should not be use anymore. If you are new integrator and you only see the `rel="asset"` you can ignore this. In case you see both links you must use rel="asset".
 
