@@ -189,3 +189,23 @@ $ curl -u robot_user:password --digest -H "Content-Type: application/xml" -X DEL
 The DELETE request doesn’t return anything, as that target platform is now gone.
 
 When a scheduling is deleted, if it had a workflow associated, this will be also deleted.
+
+h3. Deprecated assets link.
+
+Some accounts will show two assets links.  
+
+```xml
+<scheduling>
+  <id type="integer">9005222</id>
+  <put-up type="datetime">2014-01-20T06:50:00+00:00</put-up>
+  <take-down type="datetime">2015-01-20T06:50:00+00:00</take-down>
+  ...
+  <link rel="self" href="https://movida.example.com/api/schedulings/900577"/>
+  <link rel="asset" href="https://movida.example.com/api/assets/240571"/>
+  <link rel="assets" href="https://movida.example.com/api/schedulings/900577/assets"/>
+  ...
+</scheduling>
+```
+
+This is for historical reasons, the rel="assets" is a deprecated resource that should not be use anymore.  If you are new integrator and you only see the rel="asset" you can ignore this. In case you see both links you must use rel="asset".
+
