@@ -134,5 +134,11 @@ You are encouraged to use the `event_type` filter to fetch only those event type
 
 Currently the supported event types are:
 
-* title_metadata_updated
 * title_updated
+* title_metadata_updated
+* title_group_metadata_updated
+* scheduling_created
+* scheduling_updated
+* scheduling_deleted
+* asset_updated
+* asset_metadata_updated
