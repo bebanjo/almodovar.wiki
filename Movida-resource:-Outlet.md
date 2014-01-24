@@ -1,8 +1,8 @@
-h3. Introduction
+### Introduction
 
 An Outlet represents the means by which Movida talks to a particular real Platform.
 
-In Movida land, an oulet looks like this:
+In Movida land, an outlet looks like this:
 
 ```xml
 <?xml version='1.0' encoding='utf-8' ?>
@@ -14,11 +14,11 @@ In Movida land, an oulet looks like this:
 </outlet>
 ```
 
-h3. GET a List of all outlets
+### GET a List of all outlets
 
 As you would expect, just do a GET to /api/outlets:
 
-bc. curl --digest -u robot_user https://movida.example.com/api/outlets
+`curl --digest -u robot_user https://movida.example.com/api/outlets`
 
 And:
 
@@ -40,11 +40,13 @@ And:
 
 Then follow the links to access their Platforms.
 
-h3. GET a single Outlet
+### GET a single Outlet
 
 Just do a GET to the URL of the Outlet:
 
-bc. curl --digest -u robot_user https://movida.example.com/api/outlets/1
+```
+curl --digest -u robot_user https://movida.example.com/api/outlets/1
+```
 
 And:
 
