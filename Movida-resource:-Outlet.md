@@ -18,7 +18,9 @@ In Movida land, an outlet looks like this:
 
 As you would expect, just do a GET to /api/outlets:
 
-`curl --digest -u robot_user https://movida.example.com/api/outlets`
+```
+curl --digest -u robot_user https://movida.example.com/api/outlets
+```
 
 And:
 
