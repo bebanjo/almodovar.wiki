@@ -1,4 +1,4 @@
-h3. Introduction
+### Introduction
 
 A Platform is something like YouTube. Think of it as a place where videos can be published to. Sometimes these platforms are governed by a set of requirements (like under what business models it operates, or for what devices), but it is too early to talk about that.
 
@@ -16,11 +16,13 @@ In Movida land, a platform looks like this:
 </platform>
 ```
 
-h3. GET a List of all platforms
+### GET a List of all platforms
 
 As you would expect, just do a GET to /api/platforms:
 
-bc. curl --digest -u robot_user https://movida.example.com/api/platforms
+```
+curl --digest -u robot_user https://movida.example.com/api/platforms
+```
 
 And:
 
