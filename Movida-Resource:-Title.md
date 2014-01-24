@@ -278,7 +278,7 @@ This would return the XML of the new episode - note how it references the series
 </title>
 ```
 
-h3. Updating titles
+### Updating titles
 
 You can update titles issuing a PUT request to the URL of a given title, as the following example illustrates. This example only updates the title's name, but also the external-id, the licensor and the episode number can be updated.
 
