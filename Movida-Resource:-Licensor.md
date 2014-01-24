@@ -14,7 +14,7 @@ A Licensor of a given Title is normally the rights owner, the company who is lic
 
 As you would expect, just do a to GET /api/licensors:
 
-bc. $ curl --digest -u robot:password "https://movida.example.com/api/licensors"
+`$ curl --digest -u robot:password "https://movida.example.com/api/licensors"`
 
 Which would return:
 
