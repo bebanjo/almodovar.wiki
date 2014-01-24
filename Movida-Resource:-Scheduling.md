@@ -1,4 +1,4 @@
-h3. Introduction
+### Introduction
 
 A 'Scheduling' is a shortcut for 'Scheduled Title'. In the VoD world, it corresponds to the period where a Title is scheduled in a particular Platform. 
 
@@ -30,11 +30,11 @@ This is how this very same Scheduling would look through the API:
 </scheduling>
 ```
 
-h3. Accessing Schedulings
+### Accessing Schedulings
 
 Schedulings are accessed via the Schedule of a Platform, Title Group or Title. Refer to the [[Movida Resource: Schedule]] page to find out how to access the Schedule.
 
-h4. Accepted parameters
+#### Accepted parameters
 
 By default, when accessing a list of Schedulings, you will get the whole list. This list could be a massive one, so the following parameters can be used to filter them down:
 
@@ -57,23 +57,31 @@ By default, when accessing a list of Schedulings, you will get the whole list. T
 
 So, to recover all items that are online on a specific platform in a defined period, you would do:
 
-bc. $ curl --digest -u robot_user 'https://movida.example.com/api/platforms/1/schedule/schedulings?scope=online&from=2010-01-01&to=2010-03-01'
+```
+$ curl --digest -u robot_user 'https://movida.example.com/api/platforms/1/schedule/schedulings?scope=online&from=2010-01-01&to=2010-03-01'
+```
 
 If you wanted however, to see what titles are going online in a specific period, you would do:
 
-bc. $ curl --digest -u robot_user 'https://movida.example.com/api/platforms/1/schedule/schedulings?scope=going_online&from=2010-01-01&to=2010-03-01'
+```
+$ curl --digest -u robot_user 'https://movida.example.com/api/platforms/1/schedule/schedulings?scope=going_online&from=2010-01-01&to=2010-03-01'
+```
 
 And finally, if you wanted to see which titles will be taken down on a specific period, you would do:
 
-bc. $ curl --digest -u robot_user 'https://movida.example.com/api/platforms/1/schedule/schedulings?scope=coming_offline&from=2010-01-01&to=2010-03-01'
+```
+$ curl --digest -u robot_user 'https://movida.example.com/api/platforms/1/schedule/schedulings?scope=coming_offline&from=2010-01-01&to=2010-03-01'
+```
 
 Any of these would return the schedulings array for that platform, with the applied filters.
 
-h3. Accessing schedulings directly
+### Accessing schedulings directly
 
 If you look carefully at the previous example, you'll notice each scheduling has a *self* link, whose url you can use to access it directly:
 
-bc. $ curl --digest -u robot_user "https://movida.example.com/api/schedulings/23816"
+```
+$ curl --digest -u robot_user "https://movida.example.com/api/schedulings/23816"
+```
 
 ```xml
 <scheduling>
@@ -95,7 +103,7 @@ bc. $ curl --digest -u robot_user "https://movida.example.com/api/schedulings/23
 </scheduling>
 ```
 
-h3. Scheduling publications
+### Scheduling publications
 
 In case your company is publishing titles to certain platforms using Bebanjo's Metadata SDK (not to confuse with Metadata product), your schedulings will carry information regarding:
 * The publication status, which values can be:
@@ -122,7 +130,7 @@ In case your company is publishing titles to certain platforms using Bebanjo's M
 
 [*] Please note that when the metadata of a published scheduling changes, the publication status will be one of ‘valid’ or ‘invalid’. This is to indicate that there are changes that hasn't been published. If you need to know if a given scheduling has ever been published, you should check the publications link.
 
-h3. Scheduling workflow
+### Scheduling workflow
 
 In case your company is using BeBanjo's Sequence product, in each scheduling you'll find a link to the workflow of the scheduling:
 
@@ -135,7 +143,7 @@ In case your company is using BeBanjo's Sequence product, in each scheduling you
 
 Please refer to [[Movida-Resource:-Workflow]] for more details about that link.
 
-h3. Updating a scheduling
+### Updating a scheduling
 
 As our [[Introduction and Conventions]] page suggests, you can update an asset using a PUT request to each asset URI. You only need to include those attributes of the asset that you wish to update:
 
@@ -178,7 +186,7 @@ As always Movida will return the full XML of the scheduling just updated:
 </scheduling>
 ```
 
-h3. Deleting a scheduling
+### Deleting a scheduling
 
 The following example shows how to destroy a particular scheduling. Only a DELETE HTTP request to its URL is required:
 
@@ -190,7 +198,7 @@ The DELETE request doesn’t return anything, as that target platform is now gon
 
 When a scheduling is deleted, if it had a workflow associated, this will be also deleted.
 
-h3. Deprecated assets link.
+### Deprecated assets link.
 
 Some accounts will show two assets links.  
 
