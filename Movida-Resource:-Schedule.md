@@ -1,4 +1,4 @@
-h3. Introduction
+### Introduction
 
 The Schedule is a very special resource. It contains all of the 'schedulings' or scheduled titles for a given title, title_group or platform. It will (not currently available) be accessible in itself, so that you can browse the schedule for many platforms at once.
 
@@ -36,7 +36,9 @@ Notice how, in each case, it references its "scope"; whether you are looking at 
 
 Most of the time you access the Schedule it will be to take a look at its 'Schedulings'. Remember you can use the 'expand' parameter in the same request to obtain the 'Schedulings' in the same response.
 
-bc. $ curl --digest -u bapi http://movida.example.com/api/titles/578/schedule?expand=schedulings
+```
+$ curl --digest -u bapi http://movida.example.com/api/titles/578/schedule?expand=schedulings
+```
 
 Would yield something like:
 
