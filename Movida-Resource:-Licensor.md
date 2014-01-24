@@ -1,4 +1,4 @@
-h3. Introduction
+### Introduction
 
 A Licensor of a given Title is normally the rights owner, the company who is licensing the rights for that particular title. Currently, the Licensor is only informational and it is not required in Movida - the name is the only attribute stored at the moment. This is how it looks like:
 
@@ -10,7 +10,7 @@ A Licensor of a given Title is normally the rights owner, the company who is lic
 </licensor>
 ```
 
-h3. GET a List of all licensors
+### GET a List of all licensors
 
 As you would expect, just do a to GET /api/licensors:
 
@@ -39,11 +39,13 @@ Which would return:
 </licensors>
 ```
 
-h3. Finding a specific licensor
+### Finding a specific licensor
 
 If you want to search for a specific licensor, you can try passing the name as a parameter; this might come in handy when you want to create titles associated to an existing licensor.
 
-bc. $ curl --digest -u robot:password "https://movida.example.com/api/licensors?name=Disney"
+```
+$ curl --digest -u robot:password "https://movida.example.com/api/licensors?name=Disney"
+```
 
 Which would return:
 
@@ -58,18 +60,22 @@ Which would return:
 </licensors>
 ```
 
-h3. Creating a new Licensor
+### Creating a new Licensor
 
 To create a new licensor, just POST the licensor XML to the api/licensors URL. The XML only needs the licensor name:
 
-bc. $ cat licensor.xml 
+```
+$ cat licensor.xml 
 <licensor>
   <name>Paramount</name>
 </licensor>
+```
 
 Now we post it to the api/licensors:
 
-bc. curl --digest -u robot:secret -H "Content-Type: application/xml" -X POST -d @licensor.xml "http://movida.example.com/api/licensors"
+```
+curl --digest -u robot:secret -H "Content-Type: application/xml" -X POST -d @licensor.xml "http://movida.example.com/api/licensors"
+```
 
 Which will return the XML of the newly created licensor:
 
@@ -81,4 +87,3 @@ Which will return the XML of the newly created licensor:
   <link rel="self" href="http://movida.example.com/api/licensors/6"/>
 </licensor>
 ```
-
