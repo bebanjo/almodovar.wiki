@@ -1,4 +1,4 @@
-h3. Introduction
+### Introduction
 
 A title is an individual title, like a specific program or movie, or an episode of a series.
 
@@ -24,7 +24,7 @@ It looks like this:
 
 As you can see, a title has a schedule (which will contain all of the instances of that title in any of the available VoD platforms), and it also references its "series", its "licensor" and its "metadata". The "self" link is pointing to the title itself, and it is a unique URL that will not change overtime.
 
-h3. Title attributes
+### Title attributes
 
 * **id** (_mandatory_): Movida internal identifier of the title. It shouldn't be provided in the creation of the resource, because Movida will assign that value.
 * **external-id** (_optional_): the identifier of the title in the external system. If provided, it has to be unique in the scope of the company.
@@ -32,11 +32,13 @@ h3. Title attributes
 * **episode-number** (_optional_): the number of episode. This attribute only makes sense when the title is an episode and belongs to a series.
 * **name** (_mandatory_): the name of the title.
 
-h3. GET A list of all titles
+### GET A list of all titles
 
 To returns a list of all titles in your account (this can be a bit massive - note that at the moment there is no paging available), it would go like this:
 
-bc. $ curl --digest -u robot_user http://movida.example.com/api/titles
+```
+$ curl --digest -u robot_user http://movida.example.com/api/titles
+```
 
 And would yield something like:
 
@@ -74,13 +76,15 @@ And would yield something like:
 </titles>
 ```
 
-h4. Accepted Parameters
+#### Accepted Parameters
 
 *external_id* - You can filter the list of titles by passing in an external_id. Because Movida was designed to integrate with external content management system, it has an attribute called 'external_id' for every series and every title. This attribute can be used to store the ID of that specific item in an external system.
 
 If you needed to access a title by external_id, you can do so by passing the parameter external_id to the list of titles, like this:
 
-bc. $ curl --digest -u robot_user http://movida.example.com/api/titles?external_id=C5147630001
+```
+$ curl --digest -u robot_user http://movida.example.com/api/titles?external_id=C5147630001
+```
 
 Which would filter by the passed external_id like:
 
@@ -105,11 +109,13 @@ Which would filter by the passed external_id like:
 </titles>
 ```
 
-h3. GET a specific title
+### GET a specific title
 
 This is a good way to recover information about a specific title. We recommend that you use its full URL as the ID that you store in your systems, if you ever need to re-access it. Following the previous example:
 
-bc. $ curl --digest -u robot_user http://movida.example.com/api/titles/73
+```
+$ curl --digest -u robot_user http://movida.example.com/api/titles/73
+```
 
 ```xml
 <?xml version='1.0' encoding='utf-8' ?>
@@ -133,7 +139,9 @@ bc. $ curl --digest -u robot_user http://movida.example.com/api/titles/73
 
 Remember you can use the 'expand me some nodes trick' if you want to, for instance, find out what is the schedule of a particular title
 
-bc. $ curl --digest -u robot_user http://movida.example.com/api/titles/73?expand=schedule,schedulings
+```
+$ curl --digest -u robot_user http://movida.example.com/api/titles/73?expand=schedule,schedulings
+```
 
 This would expand the 'rel=schedule' link, and then would also expand the 'rel=schedulings' link inside the schedule, yielding something like:
 
@@ -178,15 +186,17 @@ This would expand the 'rel=schedule' link, and then would also expand the 'rel=s
 </title>
 ```
 
-h3. Creating titles
+### Creating titles
 
 For creating titles, you just need to POST a proper XML title representation (similar to the ones you get when fetching a title) to the proper URL. That URL can be found in a link whose @rel@ is @titles@, like the one found in the API root (for creating titles which don't belong to any series) or in any series (for creating titles belonging to that series). The only mandatory field is the name, the rest are optional.
 
-h4. Creating a standalone title (aka. feature)
+#### Creating a standalone title (aka. feature)
 
 For example, this POST would create a film (we'll use curl's @@@ option, which reads data to be posted from a file):
 
-bc. $ cat title.xml 
+```
+$ cat title.xml 
+```
 
 ```xml
 <title>
@@ -199,7 +209,9 @@ bc. $ cat title.xml
 
 Note that the licensor URL must be of one licensor that already exists in the system, otherwise it will default to "No Licensor", since it is optional. See how to create licensors in the [[Movida Resource: Licensor]] page
 
-bc. $ curl -u robot:yourpassword --digest -H "Content-Type: application/xml" -X POST -d @title.xml "http://movida.example.com/api/titles"
+```
+$ curl -u robot:yourpassword --digest -H "Content-Type: application/xml" -X POST -d @title.xml "http://movida.example.com/api/titles"
+```
 
 Movida will return the full XML of the title just created:
 
@@ -225,7 +237,9 @@ To create an episode of a series, you only need to POST the title XML to the URL
 
 Assuming the URL for the episodes of a series is @http://movida.example.com/api/title_groups/1/titles@ and the following XML:
 
-bc. $ cat episode.xml 
+```
+$ cat episode.xml 
+```
 
 ```xml
 <title>
@@ -238,7 +252,9 @@ bc. $ cat episode.xml
 
 The following command would create it as part of the series' episodes:
 
-bc. $ curl -u robot:yourpassword --digest -H "Content-Type: application/xml" -X POST -d @episode.xml "http://movida.example.com/api/title_groups/1/titles"
+```
+$ curl -u robot:yourpassword --digest -H "Content-Type: application/xml" -X POST -d @episode.xml "http://movida.example.com/api/title_groups/1/titles"
+```
 
 This would return the XML of the new episode - note how it references the series we've just associated it to:
 
@@ -266,7 +282,9 @@ h3. Updating titles
 
 You can update titles issuing a PUT request to the URL of a given title, as the following example illustrates. This example only updates the title's name, but also the external-id, the licensor and the episode number can be updated.
 
-bc. $ cat title.xml 
+```
+$ cat title.xml 
+```
 
 ```xml
 <title>
@@ -276,7 +294,9 @@ bc. $ cat title.xml
 
 Now we send the XML as the body of a PUT request to the title's URL
 
-bc. $ curl -u robot:yourpassword --digest -H "Content-Type: application/xml" -X PUT -d @title.xml "http://movida.example.com/api/titles/4"
+```
+$ curl -u robot:yourpassword --digest -H "Content-Type: application/xml" -X PUT -d @title.xml "http://movida.example.com/api/titles/4"
+```
 
 The PUT request would return the updated XML of the title:
 
@@ -298,11 +318,13 @@ The PUT request would return the updated XML of the title:
 </title>
 ```
 
-h3. Deleting titles
+### Deleting titles
 
 The following example shows how to destroy a particular title. Only a DELETE HTTP request to its URL is required:
 
-bc. $ curl -u robot:yourpassword --digest -H "Content-Type: application/xml" -X DELETE "http://movida.example.com/api/titles/4"
+```
+$ curl -u robot:yourpassword --digest -H "Content-Type: application/xml" -X DELETE "http://movida.example.com/api/titles/4"
+```
 
 The DELETE request doesn't return anything, as that title is now gone.
 
