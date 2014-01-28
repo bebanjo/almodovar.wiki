@@ -1,5 +1,3 @@
-**Important**: Rendition attribute `runtime` isn't available yet, but is planned to be included in the next few days.
-
 ### Introduction
 
 The Rendition resource refers to a Video rendition of a specific Asset. In Movida an Asset normally represents an Editorial Version of a given feature or episode of a series (i.e. with or without violence, with or without ads, etc.), and that Editorial Version can be then held in multiple video renditions (different bit rates, different video formats, etc..)
