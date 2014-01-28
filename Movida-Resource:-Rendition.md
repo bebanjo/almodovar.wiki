@@ -22,7 +22,7 @@ This is how a Rendition looks through the API:
   <file-name>wadus.mp4</file-name>
   <file-size type="integer">1073741824</file-size>
   <file-md5>1bbc4c41ea7c9d3a7dc1509727f698b7</file-md5>
-  <runtime>00:34:20.000</runtime>
+  <runtime type="duration">00:34:20.000</runtime>
   <link rel="self" href="http://movida.example.com/api/renditions/73"/>
   <link rel="file" href="http://example.com/wadus.mp4"/>
   <link rel="audio_tracks" href="http://movida.example.com/api/renditions/73/audio_tracks"/>
@@ -71,6 +71,7 @@ $ curl --digest -u roboot_user:password http://movida.example.com/api/assets/46/
     <file-name>wadus.mp4</file-name>
     <file-size type="integer">1073741824</file-size>
     <file-md5>1bbc4c41ea7c9d3a7dc1509727f698b7</file-md5>
+    <runtime type="duration">00:34:20.000</runtime>
     <link rel="self" href="http://movida.example.com/api/renditions/73"/>
     <link rel="file" href="http://example.com/wadus.mp4"/>
     <link rel="audio_tracks" href="http://movida.example.com/api/renditions/73/audio_tracks"/>
@@ -93,6 +94,7 @@ $ curl --digest -u roboot_user:password http://movida.example.com/api/assets/46/
     <file-name>wadus.mp4</file-name>
     <file-size type="integer">1073741824</file-size>
     <file-md5>1bbc4c41ea7c9d3a7dc1509727f698b7</file-md5>
+    <runtime type="duration">00:38:10.000</runtime>
     <link rel="self" href="http://movida.example.com/api/renditions/74"/>
     <link rel="file" href="http://example.com/wadus.mp4"/>
     <link rel="audio_tracks" href="http://movida.example.com/api/renditions/74/audio_tracks"/>
@@ -128,7 +130,7 @@ $ curl --digest -u roboot_user:password https://movida.example.com/api/rendition
   <file-name>wadus.mp4</file-name>
   <file-size type="integer">1073741824</file-size>
   <file-md5>1bbc4c41ea7c9d3a7dc1509727f698b7</file-md5>
-  <runtime>01:14:20.000</runtime>
+  <runtime type="duration">01:14:20.000</runtime>
   <link rel="self" href="http://movida.example.com/api/renditions/73"/>
   <link rel="file" href="http://example.com/wadus.mp4"/>
   <link rel="audio_tracks" href="http://movida.example.com/api/renditions/73/audio_tracks"/>
@@ -162,6 +164,7 @@ This would expand the ‘rel=audio_tracks’ link, and then would also expand th
   <file-name>wadus.mp4</file-name>
   <file-size type="integer">1073741824</file-size>
   <file-md5>1bbc4c41ea7c9d3a7dc1509727f698b7</file-md5>
+  <runtime type="duration">00:34:20.000</runtime>
   <link rel="self" href="http://movida.example.com/api/renditions/77"/>
   <link rel="file" href="http://example.com/wadus.mp4"/>
   <link rel="audio_tracks" href="http://movida.example.com/api/renditions/77/audio_tracks">
