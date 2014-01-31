@@ -111,17 +111,17 @@ $ curl --digest -u robot_user "https://movida.example.com/api/schedulings/23816"
 In case your company is publishing titles to certain platforms using Bebanjo's Metadata SDK (not to confuse with Metadata product), your schedulings will carry information regarding:
 * The publication status, which values can be:
 
-** **invalid**; in case the scheduling is not ready to be published in the platform, due to validation errors in its metadata. Trying to publish a scheduling in this status will cause an error as described in [[Movida-Resource:-Publication]]
+  * **invalid**; in case the scheduling is not ready to be published in the platform, due to validation errors in its metadata. Trying to publish a scheduling in this status will cause an error as described in [[Movida-Resource:-Publication]]
 
-** **calculating**; in the odd case that the publication status of the scheduling is being calculated. Publishing is an asynchronous process and this is a transient status.
+  * **calculating**; in the odd case that the publication status of the scheduling is being calculated. Publishing is an asynchronous process and this is a transient status.
 
-** **valid**; in case the scheduling is ready to be published.
+  * **valid**; in case the scheduling is ready to be published.
 
-** **sent**; in the case the final platform is configured to notify back the ingest of the publication, this is the state that will have the scheduling while no notification from the platform has been received.
+  * **sent**; in the case the final platform is configured to notify back the ingest of the publication, this is the state that will have the scheduling while no notification from the platform has been received.
 
-** **failed**; this state shows a problem with the publication in the final platform.
+  * **failed**; this state shows a problem with the publication in the final platform.
 
-** **published**; in the case the scheduling has been successfully published and no changes are pending to be republished [*]. In the case the final platform is configured to notify back the ingest of the publication, this state means that the platform has notified that the publication has been successful.
+  * **published**; in the case the scheduling has been successfully published and no changes are pending to be republished [*]. In the case the final platform is configured to notify back the ingest of the publication, this state means that the platform has notified that the publication has been successful.
 
 * A link to its publications. Please refer to [[Movida-Resource:-Publication]] for details
 
