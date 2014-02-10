@@ -1,8 +1,8 @@
 ### Introduction
 
-The Image resource represents all of the images associated to a title or title group, like posters, box covers, thumbnails, etc.
+The Image resource represents all of the images associated to a title a title group or a brand, like posters, box covers, thumbnails, etc.
 
-We're going to explain how to manipulate images associated with a title but you can do the same with images associated with title groups
+We´re going to explain how to manipulate images associated with a title but you can do the same with images associated with title groups
 
 In Movida land, an image looks like this:
 
@@ -167,4 +167,4 @@ $ curl -u robot_user:password --digest -H "Content-Type: application/xml" -X DEL
 
 The DELETE request doesn’t return anything, as that image is now gone.
 
-Deleting an image won't have any side-effect on linked resources such as the title or the series.
+Deleting an image won´t have any side-effect on linked resources such as the title or the series.

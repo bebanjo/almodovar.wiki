@@ -55,6 +55,7 @@ $ curl --digest -u robot_user:password https://movida.example.com/api/brands
     <link rel="self" href="https://movida.example.com/api/brands/123"/>
     <link rel="series" href="https://movida.example.com/api/brands/123/series"/>
     <link rel="metadata" href="https://movida.example.com/api/brands/123/metadata"/>
+    <link rel="images" href="https://movida.example.com/api/brands/123/images"/>
   </brand>
   <brand>
     <id type="integer">124</id>
@@ -63,6 +64,7 @@ $ curl --digest -u robot_user:password https://movida.example.com/api/brands
     <link rel="self" href="https://movida.example.com/api/brands/124"/>
     <link rel="series" href="https://movida.example.com/api/brands/124/series"/>
     <link rel="metadata" href="https://movida.example.com/api/brands/124/metadata"/>
+    <link rel="images" href="https://movida.example.com/api/brands/124/images"/>
   </brand>
   <!-- ... -->
 <linear-schedulings>
@@ -95,6 +97,7 @@ $ curl --digest -u robot_user:password https://movida.example.com/api/brands/123
   <link rel="self" href="https://movida.example.com/api/brands/123"/>
   <link rel="series" href="https://movida.example.com/api/brands/123/series"/>
   <link rel="metadata" href="https://movida.example.com/api/brands/123/metadata"/>
+  <link rel="images" href="https://movida.example.com/api/brands/123/images"/>
 </brand>
 ```
 
@@ -130,6 +133,7 @@ Movida will return the full XML of the Brand just created:
   <link rel="self" href="https://movida.example.com/api/brands/125"/>
   <link rel="series" href="https://movida.example.com/api/brands/125/series"/>
   <link rel="metadata" href="https://movida.example.com/api/brands/125/metadata"/>
+  <link rel="images" href="https://movida.example.com/api/brands/125/images"/>
 </brand>
 ```
 
@@ -161,6 +165,7 @@ Movida will return the full XML of the Brand just updated:
   <link rel="self" href="https://movida.example.com/api/brands/125"/>
   <link rel="series" href="https://movida.example.com/api/brands/125/series"/>
   <link rel="metadata" href="https://movida.example.com/api/brands/125/metadata"/>
+  <link rel="images" href="https://movida.example.com/api/brands/125/images"/>
 </brand>
 ```
 
