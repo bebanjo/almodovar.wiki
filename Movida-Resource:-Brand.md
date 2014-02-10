@@ -12,6 +12,7 @@ This is how a Brand looks through the API:
   <link rel="self" href="https://movida.example.com/api/brands/123"/>
   <link rel="series" href="https://movida.example.com/api/brands/123/series"/>
   <link rel="metadata" href="https://movida.example.com/api/brands/123/metadata"/>
+  <link rel="images" href="https://movida.example.com/api/brands/123/images"/>
 </brand>
 ```
 
