@@ -21,7 +21,7 @@ In Movida land, a Segment looks like this:
 
 * **id** (_mandatory_): Movida internal identifier of the segment.
 * **external-id** (_optional_): the identifier of the segment in a external system.
-* **position** (_optional_): Position of the segment within the playlist. If none is given, the last position of the playlist will be assigned.
+* **position** (_optional_): Position of the segment within the asset. If none is given, the last position of the playlist will be assigned.
 * **start** (_optional_): timecode representing the beginning of the segment. Mandatory only if **end** is present and it should be lesser than the **end**.
 * **end** (_optional_): timecode representing the end of the segment. Mandatory only if **start** is present and it should be greater than the **start**.
 
