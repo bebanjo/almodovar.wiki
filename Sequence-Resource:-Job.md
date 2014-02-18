@@ -32,7 +32,7 @@ The Job Name. Normally a Movie or an episode
 
 ### Due Date (due-date) 
 
-*Read/Write [ISO-8601](http://www.w3.org/TR/NOTE-datetime Date)*
+*Read/Write [ISO-8601](http://www.w3.org/TR/NOTE-datetime)*
 
 This is the date by which the Job should be completed. 
 
