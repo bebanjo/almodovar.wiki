@@ -188,11 +188,11 @@ This would expand the 'rel=schedule' link, and then would also expand the 'rel=s
 
 ### Creating titles
 
-For creating titles, you just need to POST a proper XML title representation (similar to the ones you get when fetching a title) to the proper URL. That URL can be found in a link whose @rel@ is @titles@, like the one found in the API root (for creating titles which don't belong to any series) or in any series (for creating titles belonging to that series). The only mandatory field is the name, the rest are optional.
+For creating titles, you just need to POST a proper XML title representation (similar to the ones you get when fetching a title) to the proper URL. That URL can be found in a link whose `rel` is `titles`, like the one found in the API root (for creating titles which don't belong to any series) or in any series (for creating titles belonging to that series). The only mandatory field is the name, the rest are optional.
 
 #### Creating a standalone title (aka. feature)
 
-For example, this POST would create a film (we'll use curl's @@@ option, which reads data to be posted from a file):
+For example, this POST would create a film (we'll use curl's `@` option, which reads data to be posted from a file):
 
 ```
 $ cat title.xml 
@@ -231,11 +231,11 @@ Movida will return the full XML of the title just created:
 </title>
 ```
 
-h4. Creating an episode to an existing series
+#### Creating an episode to an existing series
 
-To create an episode of a series, you only need to POST the title XML to the URL in the link @rel=titles@ of the series you want to add the episode to. 
+To create an episode of a series, you only need to POST the title XML to the URL in the link `rel=titles` of the series you want to add the episode to. 
 
-Assuming the URL for the episodes of a series is @http://movida.example.com/api/title_groups/1/titles@ and the following XML:
+Assuming the URL for the episodes of a series is `http://movida.example.com/api/title_groups/1/titles` and the following XML:
 
 ```
 $ cat episode.xml 
