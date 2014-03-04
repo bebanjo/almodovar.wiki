@@ -49,7 +49,7 @@ All you have to do to update the Metadata is to send a similar XML to the same U
 </metadata>
 ```
 
-Let's say that you have to update a multi-value metadata field. The process is mostly the same. You would send a PUT request with an XML, but in this case you would include attribute "type=array" in the metadata field. You have to include all values for that field as well, not only those values you want to add:
+Let's say that you have to update a multi-value metadata field. The process is mostly the same. You would send a PUT request with an XML, but in this case you would include attribute "type=array" in the metadata field. You have to include all values for that field as well, not only those values you want to add. And the order is preserved too:
 
 ```xml
 <metadata type="document">
