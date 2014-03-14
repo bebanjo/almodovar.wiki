@@ -40,11 +40,11 @@ By default, when accessing a list of Schedulings, you will get the whole list. T
 
 * **scope**: 'going_online','coming_offline' or 'online'
 
-* **going_online**: Will return all the schedulings that are going online within the supplied from and to dates
+  * **going_online**: Will return all the schedulings that are going online within the supplied from and to dates
 
-* **coming_offline**: Will return all the schedulings that are coming offline within the supplied from and to dates
+  * **coming_offline**: Will return all the schedulings that are coming offline within the supplied from and to dates
 
-* **online**: Will return all the schedulings that are online at any time between the supplied from and to dates, even if these were put up before that period or are being taken down after that period
+  * **online**: Will return all the schedulings that are online at any time between the supplied from and to dates, even if these were put up before that period or are being taken down after that period
 
 * **from**: a date or datetime. If a date is passed, bear in mind it will adjust to midnight that date. Examples would be:
 ** 2010-01-01
