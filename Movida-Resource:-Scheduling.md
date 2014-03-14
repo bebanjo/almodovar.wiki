@@ -38,6 +38,8 @@ Schedulings are accessed via the Schedule of a Platform, Title Group or Title. R
 
 By default, when accessing a list of Schedulings, you will get the whole list. This list could be a massive one, so the following parameters can be used to filter them down:
 
+(**IMPORTANT** These parameters are optional, but the moment you use one of them, the 3 of them are required)
+
 * **scope**: 'going_online','coming_offline' or 'online'
 
   * **going_online**: Will return all the schedulings that are going online within the supplied from and to dates
@@ -47,16 +49,15 @@ By default, when accessing a list of Schedulings, you will get the whole list. T
   * **online**: Will return all the schedulings that are online at any time between the supplied from and to dates, even if these were put up before that period or are being taken down after that period
 
 * **from**: a date or datetime. If a date is passed, bear in mind it will adjust to midnight that date. Examples would be:
-** 2010-01-01
-** 2010-01-01T00:00:00
-** 2010-01-01T00:00:00Z
+  * 2010-01-01
+  * 2010-01-01T00:00:00
+  * 2010-01-01T00:00:00Z
 
 * **to**: a date or datetime.  If a date is passed, bear in mind it will adjust to midnight that date. Examples would be:
-** 2010-02-01
-** 2010-02-01T23:59:59
-** 2010-02-01T23:59:59Z
+  * 2010-02-01
+  * 2010-02-01T23:59:59
+  * 2010-02-01T23:59:59Z
 
-**IMPORTANT** These parameters are optional, but the moment you use one of them, the 3 of them are required
 
 So, to recover all items that are online on a specific platform in a defined period, you would do:
 
