@@ -1,6 +1,6 @@
 ### Introduction
 
-The Schedule is a very special resource. It contains all of the 'schedulings' or scheduled titles for a given title, title_group or platform. It will (not currently available) be accessible in itself, so that you can browse the schedule for many platforms at once.
+The Schedule contains all the scheduled titles for a given title, title_group or platform. 
 
 This is how the schedule, as seen from a platform looks:
 
@@ -31,8 +31,16 @@ And finally, from a title:
   <link href="https://movida.example.com/api/titles/578" rel="title"></link>
 </schedule>
 ```
-
 Notice how, in each case, it references its "scope"; whether you are looking at the schedule of a platform, a title or a title group.
+
+Also if you would want to browse the whole schedule for many platforms at once, you would be able to do it from the root resource (https://movida.bebanjo.net/api/schedule). This time, the schedule is not scoped like in the examples above.
+
+```xml
+<?xml version="1.0" encoding="UTF-8"?>
+<schedule>
+  <link rel="schedulings" href="https://staging-movida.bebanjo.net/api/schedule/schedulings"/>
+</schedule>
+```
 
 Most of the time you access the Schedule it will be to take a look at its 'Schedulings'. Remember you can use the 'expand' parameter in the same request to obtain the 'Schedulings' in the same response.
 
