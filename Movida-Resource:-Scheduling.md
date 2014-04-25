@@ -118,7 +118,7 @@ In case your company is publishing titles to certain platforms using Bebanjo's M
 
   * **valid**; in case the scheduling is ready to be published.
 
-  * **on_hold**; in the case a publication for this scheduling was requested but the publication to the platform is temporarily disabled, usually due to maintenance. The scheduling will be automatically published when the publication to the platform is re-enabled.
+  * **on_hold**; in the case a publication for this scheduling was requested but the publication to the platform is temporarily disabled. The scheduling will be automatically published when the publication to the platform is re-enabled.
 
   * **sent**; in the case the final platform is configured to notify back the ingest of the publication, this is the state that will have the scheduling while no notification from the platform has been received.
 
