@@ -118,7 +118,7 @@ In case your company is publishing titles to certain platforms using Bebanjo's M
 
   * **valid**; in case the scheduling is ready to be published.
 
-  * **on_hold**; in the case a publication for this scheduling was requested but publication to the platform is temporarily disabled. The scheduling will be automatically published when publication to the platform is re-enabled.
+  * **on_hold**; in the case where a Publication for a Scheduling was requested but publication for the Outlet is temporarily disabled. The Scheduling will be automatically published when publication for the Outlet is re-enabled.
 
   * **sent**; in the case the final platform is configured to notify back the ingest of the publication, this is the state that will have the scheduling while no notification from the platform has been received.
 
@@ -228,4 +228,3 @@ Some accounts will show two assets links.
 ```
 
 For historical reasons, the rel="assets" is a deprecated resource that should not be use anymore. If you are new integrator and you only see the rel="asset" you can ignore this. In case you see both links you must use rel="asset".
-
