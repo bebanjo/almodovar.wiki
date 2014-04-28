@@ -2,9 +2,9 @@
 
 A Title Group is exactly that, a group of titles. Currently in Movida there are two types:
 
-### Series (`series`) 
+#### Series (`series`) 
 
-This is generally a "season", and a title can only belong to one series. An example would be "Season 1 of CSI: Crime Scene Investigation". A specific episode (say, where Grissom, through a long shot extrapolation discovers who the killer was), can only belong to one season at a time. Hmmm... Ok, bad example. 
+This is generally a "season", and a title can only belong to one series. A title that belongs to a series is an episode. An example would be "Season 1 of CSI: Crime Scene Investigation". A specific episode (say, where Grissom, through a long shot extrapolation discovers who the killer was), can only belong to one season at a time. Hmmm... Ok, bad example. 
 
 It looks like this (notice the `title-group-type`):
 
@@ -22,9 +22,9 @@ It looks like this (notice the `title-group-type`):
 </title-group>
 ```
 
-### Collection (`title_group`) 
+#### Collection (`title_group`) 
 
-This is what in the UI is called a "Collection", which is a group of titles. A title can belong or not to one or many collections. Like this, Movida enables its users to package titles of different series together so that they can be scheduled on VoD. An example would be "CSI: Trilogy", an special that contains three episodes, one from each strand (Vegas, Miami and New York). Those episodes belong to their specific series, but they can be packaged in various ways.
+A collection is a group of titles of any type (episodes, features, ads, promos…). A title can belong or not to one or many collections. Like this, Movida enables its users to package titles of different series together so that they can be scheduled on VoD. An example would be "CSI: Trilogy", an special that contains three episodes, one from each strand (Vegas, Miami and New York). Those episodes belong to their specific series, but they can be packaged in various ways.
 
 It looks like this:
 
