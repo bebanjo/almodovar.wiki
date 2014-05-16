@@ -63,12 +63,12 @@ These represent each of the work orders in the system. You access them through t
 
 * **ready** - Jobs returned will have all assets marked as received and all tasks completed
 * **pending** - Jobs returned will have either assets not received, or some tasks pending.
-* completed - Jobs returned will have all of their tasks completed, independently of their assets status
-* not_completed - Jobs returned will have at least some task pending, independently of their assets status
-* received - Jobs returned will have all assets received, independently of task status.
-* not_received - Jobs returned will have at least some asset pending, independently of task status. 
-* problematic - Jobs returned will have active problems
-* not_problematic - Jobs returned will not have active problems
+* **completed** - Jobs returned will have all of their tasks completed, independently of their assets status
+* **not_completed** - Jobs returned will have at least some task pending, independently of their assets status
+* **received** - Jobs returned will have all assets received, independently of task status.
+* **not_received** - Jobs returned will have at least some asset pending, independently of task status. 
+* **problematic** - Jobs returned will have active problems
+* **not_problematic** - Jobs returned will not have active problems
 
 Here is an example:
 
