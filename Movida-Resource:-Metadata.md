@@ -68,7 +68,7 @@ Let's say that you have to update a multi-value metadata field. The process is m
 
 Please note also that multi-value metadata fields will be represented as in the example before: the root node with the "type=array" will be plural (e.g. "actors"), while the inner nodes for each value will be singular (e.g. "actor"). This representation will always be used in GET request and will always be accepted on PUT requests.
 
-### Missing metadata
+### Empty metadata document
 
 _[DEPRECATED FEATURE]_
 
