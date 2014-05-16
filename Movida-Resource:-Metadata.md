@@ -21,6 +21,11 @@ An example of a Metadata information could look like the following:
   <episode-detail>Lorem ipsum dolor sit amet, consectetur adipisicing elit...</episode-detail>
   <source>File</source>
   <rating readonly="true">PG</rating>
+  <silent type="boolean">true</silent>
+  <dvd-release type="datetime">2012-02-12T23:00:00Z</dvd-release>
+  <actors type="array">
+    <actor>Leonardo Di Caprio</actor>
+  </actors>
 </metadata>
 ```
 
@@ -58,5 +63,40 @@ Let's say that you have to update a multi-value metadata field. The process is m
     <actor>Jed Bartlett</actor>
     <actor>Cedric Yarbrough</actor>
   </actors>
+</metadata>
+```
+
+Please note also that multi-value metadata fields will be represented as in the example before: the root node with the "type=array" will be plural (e.g. "actors"), while the inner nodes for each value will be singular (e.g. "actor"). This representation will always be used in GET request and will always be accepted on PUT requests.
+
+### Missing metadata
+
+_[DEPRECATED FEATURE]_
+
+The metadata fields that haven't ever been set won't be present in the metadata document when you fetch it. For instance, the metadata of title just created will look like this:
+
+```xml
+<metadata type="document">
+</metadata>
+```
+
+As the values of the different fields are set, either from the UI or from the API, the API will show the fields when fetching the metadata resource.
+
+Please note that **this behaviour is deprecated**, and you shouldn't rely on it in your integration. In the future, all the fields will always be present and they'll be empty when no value will be assigned. For example:
+
+```xml
+<metadata type='document'>
+  <episode-name nil="true"></episode-name>
+  <episode-number nil="true"></episode-number>
+  <episode-sort-name nil="true"></episode-sort-name>
+  <genre nil="true"></genre>
+  <slot-length nil="true"></slot-length>
+  <running-time nil="true"></running-time>
+  <episode-short-description nil="true"></episode-short-description>
+  <episode-detail nil="true"></episode-detail>
+  <source nil="true"></source>
+  <rating readonly="true" nil="true"></rating>
+  <silent type="boolean" nil="true"></silent>
+  <dvd-release type="datetime" nil="true"></dvd-release>
+  <actors type="array"></actors>
 </metadata>
 ```
