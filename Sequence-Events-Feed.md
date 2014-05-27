@@ -18,20 +18,20 @@ This is an example of the XML representation of the event feed:
     <id type="integer">40393</id>
     <event-type>job_created</event-type>
     <timestamp type="datetime">2012-12-03T09:35:37+00:00</timestamp>
-    <link rel="subject" href="https://sequence/api/work_areas/85/jobs/97185"/>
+    <link rel="subject" href="https://sequence.example.com/api/work_areas/85/jobs/97185"/>
   </event>
   <event>
     <id type="integer">40397</id>
     <event-type>asset_updated</event-type>
     <changes>status,name</changes>
     <timestamp type="datetime">2012-12-03T09:35:39+00:00</timestamp>
-    <link rel="subject" href="https://sequence/api/work_areas/85/jobs/97185/assets/467237"/>
+    <link rel="subject" href="https://sequence.example.com/api/work_areas/85/jobs/97185/assets/467237"/>
   </event>
   <event>
     <id type="integer">40401</id>
     <event-type>task_destroyed</event-type>
     <timestamp type="datetime">2012-12-04T14:46:55+00:00</timestamp>
-    <link rel="subject" href="https://sequence/api/work_areas/85/jobs/97144/tasks/3030"/>
+    <link rel="subject" href="https://sequence.example.com/api/work_areas/85/jobs/97144/tasks/3030"/>
   </event>
 </events>
 ```
@@ -85,21 +85,21 @@ The resource that was created, updated or deleted.
 The event feed is linked from the root of the Sequence API:
 
 ```bash
-$ curl --digest -u "api_user:password" http://sequence/api
+$ curl --digest -u "api_user:password" https://sequence.example.com/api
 ```
 
 ```xml
 <?xml version='1.0' encoding='utf-8' ?>
 <sequence>
   <!-- ... -->
-  <link href="http://sequence.local/api/events" rel="events"/>
+  <link href="https://sequence.example.com/api/events" rel="events"/>
 </sequence>
 ```
 
 Following the `events` link you'll get the event feed:
 
 ```bash
-$ curl --digest -u "api_user:password" http://sequence/api/events
+$ curl --digest -u "api_user:password" https://sequence.example.com/api/events
 ```
 
 ```xml
