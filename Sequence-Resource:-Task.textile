@@ -10,8 +10,8 @@ bc. <?xml version='1.0' encoding='utf-8' ?>
   <status>pending</status>
   <requires-duration type='boolean'>true</requires-duration>
   <duration>12:15:00</duration>
-  <link href="http://sequence.example/api/work_areas/10/jobs/12875/tasks/55999" rel="self"></link>
-  <link href="http://sequence.example/api/work_areas/10/jobs/12875" rel="job"></link>
+  <link href="http://sequence.example.com/api/work_areas/10/jobs/12875/tasks/55999" rel="self"></link>
+  <link href="http://sequence.example.com/api/work_areas/10/jobs/12875" rel="job"></link>
 </task>
 
 h2. Available Attributes
@@ -53,7 +53,7 @@ h2. Creating a Task
 
 In order to add a Task to a specific Job, it is necessary to issue a POST request to the tasks list of a Job. The URL for the request would look something like this:
 
-bc. https://sequence.example/api/work_areas/10/jobs/27188/tasks
+bc. https://sequence.example.com/api/work_areas/10/jobs/27188/tasks
 
 The attributes that can be used to create a Task are:
 
@@ -64,7 +64,7 @@ The attributes that can be used to create a Task are:
 
 Here is an example using curl:
 
-bc. curl --digest -u robot_user -H "Content-Type: application/xml" -d @task.xml https://sequence.example/api/work_areas/10/jobs/27188/tasks
+bc. curl --digest -u robot_user -H "Content-Type: application/xml" -d @task.xml https://sequence.example.com/api/work_areas/10/jobs/27188/tasks
 
 This line would issue a POST request to the URL specified at the end using digest authentication. It is also setting the HTTP header “Content-Type: application/xml” (required) and is sending the contents of the file “task.xml” as the body of the request. This is what the body of the POST request should look like:
 
@@ -78,8 +78,8 @@ bc. <task>
   <name>Encoding</name>
   <status>pending</status>
   <requires-duration type='boolean'>false</requires-duration>
-  <link href="https://sequence.example/api/work_areas/10/jobs/27188/tasks/123941" rel="self"></link>
-  <link href="https://sequence.example/api/work_areas/10/jobs/27188" rel="job"></link>
+  <link href="https://sequence.example.com/api/work_areas/10/jobs/27188/tasks/123941" rel="self"></link>
+  <link href="https://sequence.example.com/api/work_areas/10/jobs/27188" rel="job"></link>
 </task>
 
 If duration would be required, the post data would look like:
@@ -96,8 +96,8 @@ bc. <task>
   <status>pending</status>
   <requires-duration type='boolean'>true</requires-duration>
   <duration/>
-  <link href="https://sequence.example/api/work_areas/10/jobs/27188/tasks/123941" rel="self"></link>
-  <link href="https://sequence.example/api/work_areas/10/jobs/27188" rel="job"></link>
+  <link href="https://sequence.example.com/api/work_areas/10/jobs/27188/tasks/123941" rel="self"></link>
+  <link href="https://sequence.example.com/api/work_areas/10/jobs/27188" rel="job"></link>
 </task>
 
 h2. Updating a Task
@@ -106,7 +106,7 @@ To update a Task, it is necessary to issue a PUT request to the URL of a given T
 
 The following example updates the status of the previous Task. Note how the URL used now is the one that uniquely identifies the Task:
 
-bc. curl --digest -u robot_user -H "Content-Type: application/xml" -X PUT -d @task_update.xml https://sequence.example/api/work_areas/10/jobs/27188/tasks/123941
+bc. curl --digest -u robot_user -H "Content-Type: application/xml" -X PUT -d @task_update.xml https://sequence.example.com/api/work_areas/10/jobs/27188/tasks/123941
 
 This is what the body of the request would contain:
 
@@ -121,14 +121,14 @@ bc. bc. <task>
   <requires-duration type='boolean'>true</requires-duration>
   <duration>12:15:00</duration>
   <status>completed</status>
-  <link href="https://sequence.example/api/work_areas/10/jobs/27188/tasks/123941" rel="self"></link>
-  <link href="https://sequence.example/api/work_areas/10/jobs/27188" rel="job"></link>
+  <link href="https://sequence.example.com/api/work_areas/10/jobs/27188/tasks/123941" rel="self"></link>
+  <link href="https://sequence.example.com/api/work_areas/10/jobs/27188" rel="job"></link>
 </task>
 
 h2. Deleting a Task
 
 In order to Delete a Task, it is only necessary to issue a DELETE request to the Task URL, like so:
 
-bc. curl --digest -u robot_user -H "Content-Type: application/xml" -X DELETE https://sequence.example/api/work_areas/10/jobs/27188/tasks/123941
+bc. curl --digest -u robot_user -H "Content-Type: application/xml" -X DELETE https://sequence.example.com/api/work_areas/10/jobs/27188/tasks/123941
 
 The response should be a 204 (No content) HTTP Status code, with no body.
