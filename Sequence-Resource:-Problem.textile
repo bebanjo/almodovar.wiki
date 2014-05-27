@@ -9,8 +9,8 @@ bc. <?xml version='1.0' encoding='utf-8' ?>
   <description>Missing Actors list in the Metadata</description>
   <dismissed type='boolean'>false</dismissed>
   <reporter>bebanjo_sfanytime</reporter>
-  <link href="https://sequence.example/api/work_areas/10/jobs/27188/problems/462" rel="self"></link>
-  <link href="https://sequence.example/api/work_areas/10/jobs/27188" rel="job"></link>
+  <link href="https://sequence.example.com/api/work_areas/10/jobs/27188/problems/462" rel="self"></link>
+  <link href="https://sequence.example.com/api/work_areas/10/jobs/27188" rel="job"></link>
 </problem>
 
 h2. Available Attributes
@@ -41,7 +41,7 @@ h2. Creating a Problem
 
 In order to add a Problem to a specific Job, it is necessary to issue a POST request to the problems list of a Job. The URL for the request would look something like this:
 
-bc. https://sequence.example/api/work_areas/10/jobs/27188/problems
+bc. https://sequence.example.com/api/work_areas/10/jobs/27188/problems
 
 The attributes that can be used to create a Problem are:
 
@@ -50,7 +50,7 @@ The attributes that can be used to create a Problem are:
 
 Here is an example using curl:
 
-bc. curl --digest -u robot_user -H "Content-Type: application/xml" -d @problem.xml https://sequence.example/api/work_areas/10/jobs/27188/problems
+bc. curl --digest -u robot_user -H "Content-Type: application/xml" -d @problem.xml https://sequence.example.com/api/work_areas/10/jobs/27188/problems
 
 This line would issue a POST request to the URL specified at the end using digest authentication. It is also setting the HTTP header “Content-Type: application/xml” (required) and is sending the contents of the file “problem.xml” as the body of the request. This is what the body of the POST request should look like:
 
@@ -64,8 +64,8 @@ bc. <problem>
   <description>Audio not present in TC 00:10:13:03</description>
   <dismissed type='boolean'>false</dismissed>
   <reporter>robot_user</reporter>
-  <link href="https://sequence.example/api/work_areas/10/jobs/27188/problems/463" rel="self"></link>
-  <link href="https://sequence.example/api/work_areas/10/jobs/27188" rel="job"></link>
+  <link href="https://sequence.example.com/api/work_areas/10/jobs/27188/problems/463" rel="self"></link>
+  <link href="https://sequence.example.com/api/work_areas/10/jobs/27188" rel="job"></link>
 </problem>
 
 h2. Updating a Problem
@@ -74,7 +74,7 @@ A Problem is generally updated to change its "dismissed" status. To update a Pro
 
 The following example updates the status of the previous Problem. Note how the URL used now is the one that uniquely identifies the Problem:
 
-bc. curl --digest -u robot_user -H "Content-Type: application/xml" -X PUT -d @problem_update.xml https://sequence.example/api/work_areas/10/jobs/27188/problems/463
+bc. curl --digest -u robot_user -H "Content-Type: application/xml" -X PUT -d @problem_update.xml https://sequence.example.com/api/work_areas/10/jobs/27188/problems/463
 
 This is what the body of the request would contain:
 
@@ -88,8 +88,8 @@ bc. <problem>
   <description>Audio not present in TC 00:10:13:03</description>
   <dismissed type='boolean'>true</dismissed>
   <reporter>robot_user</reporter>
-  <link href="https://sequence.example/api/work_areas/10/jobs/27188/problems/463" rel="self"></link>
-  <link href="https://sequence.example/api/work_areas/10/jobs/27188" rel="job"></link>
+  <link href="https://sequence.example.com/api/work_areas/10/jobs/27188/problems/463" rel="self"></link>
+  <link href="https://sequence.example.com/api/work_areas/10/jobs/27188" rel="job"></link>
 </problem>
 
 h2. Deleting a Problem
