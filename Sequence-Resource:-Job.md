@@ -13,12 +13,12 @@ A **Job** represents a work order in the system, and it is essentially a set of 
   <status>pending</status>
   <tasks-status>pending</tasks-status>
   <assets-status>not_received</assets-status>
-  <link href="http://sequence.local/api/work_areas/52/jobs/12875" rel="self"></link>
-  <link href="http://sequence.local/api/work_areas/52" rel="work_area"></link>
-  <link href="http://sequence.local/api/work_areas/52/jobs/12875/assets" rel="assets"></link>
-  <link href="http://sequence.local/api/work_areas/52/jobs/12875/tasks" rel="tasks"></link>
-  <link href="http://sequence.local/api/work_areas/52/jobs/12875/notes" rel="notes"></link>
-  <link href="http://sequence.local/api/work_areas/52/jobs/12875/problems" rel="problems"></link>
+  <link href="https://sequence.example.com/api/work_areas/52/jobs/12875" rel="self"></link>
+  <link href="https://sequence.example.com/api/work_areas/52" rel="work_area"></link>
+  <link href="https://sequence.example.com/api/work_areas/52/jobs/12875/assets" rel="assets"></link>
+  <link href="https://sequence.example.com/api/work_areas/52/jobs/12875/tasks" rel="tasks"></link>
+  <link href="https://sequence.example.com/api/work_areas/52/jobs/12875/notes" rel="notes"></link>
+  <link href="https://sequence.example.com/api/work_areas/52/jobs/12875/problems" rel="problems"></link>
 </job>
 ```
 
@@ -129,7 +129,7 @@ The optional attributes are:
 Here is an example with curl:
 
 ```bash
-curl --digest -u robot_user -H "Content-Type: application/xml" -d @job.xml https://sequence.example/api/work_areas/10/jobs
+curl --digest -u robot_user -H "Content-Type: application/xml" -d @job.xml https://sequence.example.com/api/work_areas/10/jobs
 ```
 
 This line would issue a POST request to the URL specified at the end using digest authentication. It is also setting the HTTP header "Content-Type: application/xml" (required) and is sending the contents of the file "job.xml" as the body of the request. This is what the body of the POST request should look like:
@@ -155,13 +155,13 @@ If successfully created, the response will be the complete XML of the new job wi
   <status>pending</status>
   <tasks-status>pending</tasks-status>
   <assets-status>not_received</assets-status>
-  <link href="https://sequence.example/api/work_areas/10/jobs/27187" rel="self"></link>
-  <link href="https://sequence.example/api/work_areas/10" rel="work_area"></link>
-  <link href="https://sequence.example/api/work_areas/10/jobs/27187/assets" rel="assets"></link>
-  <link href="https://sequence.example/api/work_areas/10/jobs/27187/tasks" rel="tasks"></link>
-  <link href="https://sequence.example/api/work_areas/10/jobs/27187/notes" rel="notes"></link>
-  <link href="https://sequence.example/api/work_areas/10/jobs/27187/problems" rel="problems"></link>
-  <link href="https://sequence.example/api/work_areas/10/jobs/27187/hooks" rel="hooks"></link>
+  <link href="https://sequence.example.com/api/work_areas/10/jobs/27187" rel="self"></link>
+  <link href="https://sequence.example.com/api/work_areas/10" rel="work_area"></link>
+  <link href="https://sequence.example.com/api/work_areas/10/jobs/27187/assets" rel="assets"></link>
+  <link href="https://sequence.example.com/api/work_areas/10/jobs/27187/tasks" rel="tasks"></link>
+  <link href="https://sequence.example.com/api/work_areas/10/jobs/27187/notes" rel="notes"></link>
+  <link href="https://sequence.example.com/api/work_areas/10/jobs/27187/problems" rel="problems"></link>
+  <link href="https://sequence.example.com/api/work_areas/10/jobs/27187/hooks" rel="hooks"></link>
 </job>
 ```
 
@@ -172,7 +172,7 @@ To update a Job, it is necessary to issue a PUT request to the URL of a given Jo
 The following example updates the name and due-date of the previous job. Note how the URL used now is the one that uniquely identifies the Job:
 
 ```bash
-curl --digest -u robot_user -H "Content-Type: application/xml" -X PUT -d @job_update.xml https://sequence.example/api/work_areas/10/jobs/27187
+curl --digest -u robot_user -H "Content-Type: application/xml" -X PUT -d @job_update.xml https://sequence.example.com/api/work_areas/10/jobs/27187
 ```
 
 This is what the body of the request would contain:
@@ -194,13 +194,13 @@ If the request is successful, it should return the updated Job XML and a status 
   <status>pending</status>
   <tasks-status>pending</tasks-status>
   <assets-status>not_received</assets-status>
-  <link href="https://sequence.example/api/work_areas/10/jobs/27187" rel="self"></link>
-  <link href="https://sequence.example/api/work_areas/10" rel="work_area"></link>
-  <link href="https://sequence.example/api/work_areas/10/jobs/27187/assets" rel="assets"></link>
-  <link href="https://sequence.example/api/work_areas/10/jobs/27187/tasks" rel="tasks"></link>
-  <link href="https://sequence.example/api/work_areas/10/jobs/27187/notes" rel="notes"></link>
-  <link href="https://sequence.example/api/work_areas/10/jobs/27187/problems" rel="problems"></link>
-  <link href="https://sequence.example/api/work_areas/10/jobs/27187/hooks" rel="hooks"></link>
+  <link href="https://sequence.example.com/api/work_areas/10/jobs/27187" rel="self"></link>
+  <link href="https://sequence.example.com/api/work_areas/10" rel="work_area"></link>
+  <link href="https://sequence.example.com/api/work_areas/10/jobs/27187/assets" rel="assets"></link>
+  <link href="https://sequence.example.com/api/work_areas/10/jobs/27187/tasks" rel="tasks"></link>
+  <link href="https://sequence.example.com/api/work_areas/10/jobs/27187/notes" rel="notes"></link>
+  <link href="https://sequence.example.com/api/work_areas/10/jobs/27187/problems" rel="problems"></link>
+  <link href="https://sequence.example.com/api/work_areas/10/jobs/27187/hooks" rel="hooks"></link>
 </job>
 ```
 
@@ -209,7 +209,7 @@ If the request is successful, it should return the updated Job XML and a status 
 In order to Delete a Job, it is only necessary to issue a DELETE request to the Job URL, like so:
 
 ```bash
-curl --digest -u robot_user -H "Content-Type: application/xml" -X DELETE https://sequence.example/api/work_areas/10/jobs/27187
+curl --digest -u robot_user -H "Content-Type: application/xml" -X DELETE https://sequence.example.com/api/work_areas/10/jobs/27187
 ```
 
 The response should be a 204 (No content) HTTP Status code, with no body.
