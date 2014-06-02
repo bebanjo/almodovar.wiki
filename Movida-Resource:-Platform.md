@@ -1,6 +1,6 @@
 ### Introduction
 
-A Platform is something like YouTube. Think of it as a place where videos can be published to. Sometimes these platforms are governed by a set of requirements (like under what business models it operates, or for what devices), but it is too early to talk about that.
+A Platform is something like YouTube. Think of it as a place where videos can be published to. Sometimes these platforms are governed by a set of [requirements](Movida Resource: Requirement) (like under what business models it operates, or for what devices), but it is too early to talk about that.
 
 In Movida land, a platform looks like this:
 
