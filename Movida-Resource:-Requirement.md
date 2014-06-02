@@ -20,15 +20,7 @@ It has two mandatory attributes:
 
 ### GET the requirements from a Platform
 
-Given an existing Platform in Movida, just do a GET to the URL to the `requirements` link
-
-As you would expect, just do a GET to /api/platforms:
-
-```
-curl --digest -u robot_user https://movida.example.com/api/platforms
-```
-
-And:
+Given an existing Platform, just do a GET to the URL in the `requirements` link:
 
 ```xml
 <?xml version='1.0' encoding='utf-8' ?>
