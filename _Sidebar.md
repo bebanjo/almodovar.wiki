@@ -18,6 +18,7 @@
   * [[Platform|Movida Resource: Platform]]
   * [[Publication|Movida Resource: Publication]]
   * [[Rendition|Movida Resource: Rendition]]
+  * [[Requirement|Movida Resource: Requirement]]
   * [[Right|Movida Resource: Right]]
   * [[Schedule|Movida Resource: Schedule]]
   * [[Scheduling|Movida Resource: Scheduling]]
