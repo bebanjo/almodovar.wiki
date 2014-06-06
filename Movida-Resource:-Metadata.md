@@ -1,6 +1,6 @@
 ### Introduction
 
-The Metadata resource represents all of the text fields associated to a title, title group, asset or brand, like synopsis, descriptions, compliance information, etc. Those fields can belong to groups configured as readonly and, in that case, the tag will contain an attribute named `readonly` set to "true" (you can see an example above in the tag `rating`).
+The Metadata resource represents all of the text fields associated to a title, title group, asset or brand, like synopsis, descriptions, compliance information, etc. Those fields may belong to groups configured as readonly and, in that case, the tag will contain an attribute named `readonly` set to "true" (you can see an example above in the tag `rating`).
 
 You can access and update the metadata of a title, title group, asset or brand just by following the `metadata` link of each of these resources.
 
