@@ -32,7 +32,7 @@ In Movida land, an image looks like this:
 * **width** (_optional_): width size of the image
 * **height** (_optional_): height size of the image
 * **aspect-ratio** (_optional_): aspect ratio of the image. The separator must be ':' or '/'
-* **type** (_optional_): the type of the image. There isn´t a closed list of values
+* **type** (_optional_): the type of the image. There isn't a closed list of values
 * **file-name** (_optional_): the name of the file
 * **file-size** (_optional_): the size of the file
 * **file-md5** (_optional_): the MD5 of the file
@@ -133,7 +133,7 @@ Movida will return the full XML of the image just created:
 
 #### Creating images providing an external URL
 
-There´s another way to create images, by providing an external URL to an existing image in the `file-url` parameter. See the above payload as an example:
+There's another way to create images, by providing an external URL to an existing image in the `file-url` parameter. See the above payload as an example:
 
 ```bash
 $ cat image.xml
@@ -237,7 +237,7 @@ The PUT request would return the updated XML of the image:
 </image>
 ```
 
-Notice that the attribute `link[rel=file]` can´t be updated.
+Notice that the attribute `link[rel=file]` can't be updated.
 
 ### DELETE an image of a title
 
@@ -249,4 +249,4 @@ $ curl -u robot_user:password --digest -H "Content-Type: application/xml" -X DEL
 
 The DELETE request doesn’t return anything, as that image is now gone.
 
-Deleting an image won´t have any side-effect on linked resources such as the title or the series.
+Deleting an image won't have any side-effect on linked resources such as the title or the series.
