@@ -199,7 +199,7 @@ The only way to check if an image has been fetched and its attributes have been 
 
 #### Poster images for the Catalog
 
-After an image is uploaded, Movida checks whether it is suitable to be used as a Poster in the Catalog for the Title or Title Group it was associated with. The image will be used as a Poster if:
+After an image is uploaded, Movida checks whether it is suitable to be used as a Poster in the Catalog for the Title, Title Group, Brand it was associated with. The image will be used as a Poster if:
 
 * the parent Title, Title Group or Brand doesn't already have a Poster
 * the aspect ratio is 2:3 or 3:4
