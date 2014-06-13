@@ -197,6 +197,13 @@ $ curl --digest -u robot_user:password https://movida.example.com/api/images/99
 
 The only way to check if an image has been fetched and its attributes have been updated is by comparing the value of the attribute `link[rel=file]` with the original value provided in the creation request.
 
+#### Poster images for the Catalog
+
+After an image is uploaded, Movida checks whether it is suitable to be used as a Poster in the Catalog for the Title or Title Group it was associated with. The image will be used as a Poster if:
+
+* the parent Title, Title Group or Brand doesn't already have a Poster
+* the aspect ratio is 2:3 or 3:4
+
 ### Updating images of a title
 
 You can update images issuing a PUT request to the URL of a given image, as the following example illustrates. This example only updates the image’s type, name, URL and dimensions.
