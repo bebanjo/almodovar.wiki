@@ -38,7 +38,7 @@ This is the status of a specific asset. It can be in one of these 4 states:
 
 * *pending*: This is the initial state of an asset, when it has not been checked yet.
 
-* *received*: When an asset is checked.
+* *received*: When an asset is checked (either because it has been received or because it has been generated).
 
 * *claimed*: When an asset is running late and it is specifically requested to the content provider, the status will be 'claimed'. This normally happens when issuing an email request through Sequence. 
   _(The claimed status is read-only, it cannot be set using the API)_
