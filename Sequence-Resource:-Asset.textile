@@ -39,11 +39,11 @@ This is the status of a specific asset. It can be in one of these 4 states:
 * *pending*: This is the initial state of an asset, when it has not been checked yet.
 * *received*: When an asset is checked.
 * *claimed*: When an asset is running late and it is specifically requested to the content provider, the status will be 'claimed'. This normally happens when issuing an email request through Sequence. 
-  _(The *claimed* status is read-only, it cannot be set using the API)_
+  _(The claimed status is read-only, it cannot be set using the API)_
 * *expecting_replacement*: When an asset has been received and it is faulty, the operator can choose to request a new one; the status then turns to 'expecting_replacement'. 
-  _(The *expecting_replacement* status is read-only, it cannot be set using the API)_
+  _(The expecting_replacement status is read-only, it cannot be set using the API)_
 * *sent*: When an asset has been generated and its delivery has been notified, the status turns to 'sent'. 
-  _(The *sent* status is read-only, it cannot be set using the API)_
+  _(The sent status is read-only, it cannot be set using the API)_
   _(Not yet available in production)_
 
 h2. Resources of an Asset
