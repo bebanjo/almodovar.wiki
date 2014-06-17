@@ -9,8 +9,8 @@ This is how a Movida Right looks like:
   <id type="integer">4</id>
   <external-id>RR12-4</external-id>
   <right-type>archive</right-type>
-  <starts type="datetime">2010-10-10T10:30</starts>
-  <ends type="datetime">2011-10-10T12:30</ends>
+  <starts type="datetime">2010-10-10T10:30:00</starts>
+  <ends type="datetime">2011-10-10T12:30:00</ends>
   <episode-selection-type>except</episode-selection-type>
   <episode-selection>1,7-9</episode-selection>
   <link rel="self" href="https://movida.example.com/rights/4"/>
@@ -61,8 +61,8 @@ curl --digest -u robot_user https://movida.example.com/api/deals/2/rights
     <id type="integer">4</id>
     <external-id>RR12-4</external-id>
     <right-type>archive</right-type>
-    <starts type="datetime">2010-10-10T10:30</starts>
-    <ends type="datetime">2011-10-10T12:30</ends>
+    <starts type="datetime">2010-10-10T10:30:00</starts>
+    <ends type="datetime">2011-10-10T12:30:00</ends>
     <episode-selection-type>all</episode-selection-type>
     <link rel="self" href="https://movida.example.com/rights/4"/>
     <link rel="licensable" href="http://movida.example.com/title_groups/1"/>
@@ -71,8 +71,8 @@ curl --digest -u robot_user https://movida.example.com/api/deals/2/rights
   <right>
     <id type="integer">5</id>
     <right-type>archive</right-type>
-    <starts type="datetime">2011-11-10T10:30</starts>
-    <ends type="datetime">2012-10-10T12:30</ends>
+    <starts type="datetime">2011-11-10T10:30:00</starts>
+    <ends type="datetime">2012-10-10T12:30:00</ends>
     <episode-selection-type>only</episode-selection-type>
     <episode-selection>1-5,7,9</episode-selection>
     <link rel="self" href="https://movida.example.com/rights/5"/>
@@ -83,7 +83,7 @@ curl --digest -u robot_user https://movida.example.com/api/deals/2/rights
     <id type="integer">6</id>
     <external-id>RR12-5</external-id>
     <right-type>archive</right-type>
-    <starts type="datetime">2013-01-10T10:30</starts>
+    <starts type="datetime">2013-01-10T10:30:00</starts>
     <ends type="datetime">2015-01-00T00:00</ends>
     <link rel="self" href="https://movida.example.com/rights/6"/>
     <link rel="licensable" href="http://movida.example.com/titles/3"/>
@@ -105,7 +105,7 @@ curl --digest -u robot_user https://movida.example.com/rights/6
   <id type="integer">6</id>
   <external-id>RR12-5</external-id>
   <right-type>archive</right-type>
-  <starts type="datetime">2013-01-10T10:30</starts>
+  <starts type="datetime">2013-01-10T10:30:00</starts>
   <ends type="datetime">2015-01-00T00:00</ends>
   <link rel="self" href="https://movida.example.com/rights/6"/>
   <link rel="licensable" href="http://movida.example.com/titles/3"/>
@@ -126,8 +126,8 @@ cat right.xml
 <right>
   <external-id>RR12-4</external-id>
   <right-type>archive</right-type>
-  <starts type="datetime">2010-10-10T10:30</starts>
-  <ends type="datetime">2011-10-10T12:30</ends>
+  <starts type="datetime">2010-10-10T10:30:00</starts>
+  <ends type="datetime">2011-10-10T12:30:00</ends>
   <episode-selection-type>except</episode-selection-type>
   <episode-selection>1,3</episode-selection>
   <link rel="licensable" href="http://movida.example.com/title_groups/1"/>
@@ -146,8 +146,8 @@ Movida will return the full XML of the right just created:
   <id type="integer">13</id>
   <external-id>RR12-4</external-id>
   <right-type>archive</right-type>
-  <starts type="datetime">2010-10-10T10:30</starts>
-  <ends type="datetime">2011-10-10T12:30</ends>
+  <starts type="datetime">2010-10-10T10:30:00</starts>
+  <ends type="datetime">2011-10-10T12:30:00</ends>
   <episode-selection-type>except</episode-selection-type>
   <episode-selection>1,3</episode-selection>
   <link rel="self" href="http://movida.example.com/api/rights/13"/>
@@ -182,8 +182,8 @@ As always Movida will return the full XML of the right just updated:
   <id type="integer">13</id>
   <external-id>RR12-4</external-id>
   <right-type>archive</right-type>
-  <starts type="datetime">2010-10-10T10:30</starts>
-  <ends type="datetime">2011-10-10T12:30</ends>
+  <starts type="datetime">2010-10-10T10:30:00</starts>
+  <ends type="datetime">2011-10-10T12:30:00</ends>
   <episode-selection-type>only</episode-selection-type>
   <episode-selection>1,2</episode-selection>
   <link rel="self" href="http://movida.example.com/api/rights/13"/>
