@@ -39,7 +39,6 @@ We´ll be fetching the blackouts from a series, but this is also applicable for 
 
 Given an existing Series, for example:
 
-
 ```xml
 <title-group>
   <id type='integer'>180</id>
@@ -147,7 +146,7 @@ Movida will return the full XML of the blackout just created:
 </blackout>
 ```
 
-### Adding a granted requirement to the blackout
+#### Adding a granted requirement to the blackout
 
 In order to apply the blackout to one or many requirements, a new POST request needs to be performed to the link identified by a 'rel' attribute equals to 'granted_requirements'.
 
@@ -176,6 +175,16 @@ Movida will return the full XML of the granted requirement just created:
   <link rel="requirement" href="http://movida.example.com/api/requirements/3"/>
 </granted_requirement>
 ```
+
+#### Deleting a granted requirement to the blackout
+
+You can delete a granted requirement in a blackout using DELETE request to its URI, identified by a 'rel' link with the value 'self':
+
+```bash
+curl --digest -u robot_user:password -X DELETE "http://movida.example.com/api/granted_requirements/2"
+```
+
+The DELETE request doesn’t return anything.
 
 ### Updating blackouts
 
