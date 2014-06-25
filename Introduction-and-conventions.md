@@ -136,6 +136,8 @@ The 5xx status codes will be returned when your request is apparently valid, but
 
 These errors are infrequent but they can happen and you should be prepared [to deal with them][1]. BeBanjo's Support team is immediately notified of each occurrence of any of these errors so that they can take action as soon as possible.
 
+> Please note that when the Movida and Sequence applications are in **maintenance** mode then their APIs will return a 503 status code.
+
 ### Dealing with errors and retrying
 
 Since the requests that you send can fail, your production code should be prepared to handle error scenarios gracefully. 
