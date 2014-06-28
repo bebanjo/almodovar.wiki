@@ -10,8 +10,8 @@ This is how a Movida Blackout looks like:
 <blackout>
   <id type="integer">4</id>
   <reason>Missing rights</reason>
-  <starts type="datetime">2010-10-10T10:30:00</starts>
-  <ends type="datetime">2011-10-10T12:30:00</ends>
+  <starts type="datetime">2010-10-10</starts>
+  <ends type="datetime">2011-10-10</ends>
   <episode-selection-type>except</episode-selection-type>
   <episode-selection>1,7-9</episode-selection>
   <link rel="self" href="https://movida.example.com/api/blackouts/4"/>
@@ -23,8 +23,8 @@ This is how a Movida Blackout looks like:
 ### Blackout attributes
 
 * **id** (_mandatory_): Movida internal identifier of the blackout.
-* **starts** (_mandatory_): a timestamp representing when the blackout starts.
-* **ends** (_mandatory_): a timestamp representing when the blackout ends.
+* **starts** (_mandatory_): a date timestamp representing when the blackout starts.
+* **ends** (_mandatory_): a date timestamp representing when the blackout ends.
 * **episode-selection-type** (_optional_): this attribute only makes sense for blackouts defined on series. Can take three different values:
   * `all`: the blackout applies to all episodes in the series.
   * `only`: the blackout applies to the episode specified in the attribute `<episode-selection>`.
@@ -65,8 +65,8 @@ curl --digest -u robot_user https://movida.example.com/api/title_groups/180/blac
   <blackout>
     <id type="integer">4</id>
     <reason>Missing rights</reason>
-    <starts type="datetime">2010-10-10T10:30:00</starts>
-    <ends type="datetime">2011-10-10T12:30:00</ends>
+    <starts type="datetime">2010-10-10</starts>
+    <ends type="datetime">2011-10-10</ends>
     <episode-selection-type>except</episode-selection-type>
     <episode-selection>1,7-9</episode-selection>
     <link rel="self" href="https://movida.example.com/api/blackouts/4"/>
@@ -76,8 +76,8 @@ curl --digest -u robot_user https://movida.example.com/api/title_groups/180/blac
   <blackout>
     <id type="integer">5</id>
     <reason>Missing rights</reason>
-    <starts type="datetime">2012-10-10T10:30:00</starts>
-    <ends type="datetime">2013-10-10T12:30:00</ends>
+    <starts type="datetime">2012-10-10</starts>
+    <ends type="datetime">2013-10-10</ends>
     <episode-selection-type>all</episode-selection-type>
     <link rel="self" href="https://movida.example.com/api/blackouts/5"/>
     <link rel="licensable" href="http://movida.example.com/api/title_groups/180"/>
@@ -98,8 +98,8 @@ curl --digest -u robot_user https://movida.example.com/api/blackouts/5
 <blackout>
   <id type="integer">5</id>
   <reason>Missing rights</reason>
-  <starts type="datetime">2012-10-10T10:30:00</starts>
-  <ends type="datetime">2013-10-10T12:30:00</ends>
+  <starts type="datetime">2012-10-10</starts>
+  <ends type="datetime">2013-10-10</ends>
   <episode-selection-type>all</episode-selection-type>
   <link rel="self" href="https://movida.example.com/api/blackouts/5"/>
   <link rel="licensable" href="http://movida.example.com/api/title_groups/180"/>
@@ -119,8 +119,8 @@ cat blackout.xml
 
 ```xml
 <blackout>
-  <starts type="datetime">2010-10-10T10:30:00</starts>
-  <ends type="datetime">2011-10-10T12:30:00</ends>
+  <starts type="datetime">2010-10-10</starts>
+  <ends type="datetime">2011-10-10</ends>
   <episode-selection-type>except</episode-selection-type>
   <episode-selection>1,3</episode-selection>
   <link rel="licensable" href="http://movida.example.com/api/title_groups/1"/>
@@ -136,8 +136,8 @@ Movida will return the full XML of the blackout just created:
 ```xml
 <blackout>
   <id type="integer">6</id>
-  <starts type="datetime">2010-10-10T10:30:00</starts>
-  <ends type="datetime">2011-10-10T12:30:00</ends>
+  <starts type="datetime">2010-10-10</starts>
+  <ends type="datetime">2011-10-10</ends>
   <episode-selection-type>except</episode-selection-type>
   <episode-selection>1,3</episode-selection>
   <link rel="self" href="http://movida.example.com/api/blackouts/6"/>
@@ -170,9 +170,8 @@ Movida will return the full XML of the granted requirement just created:
 
 ```xml
 <granted_requirement>
-  <id type="integer">2</id>
-  <link rel="self" href="http://movida.example.com/api/granted_requirements/2"/>
-  <link rel="requirement" href="http://movida.example.com/api/requirements/3"/>
+  <link rel="self" href="http://movida.example.com/api/blackouts/6/granted_requirements/3"/>
+  <link rel="requirement" href="http://movida.example.com/api/requirement/3"/>
 </granted_requirement>
 ```
 
