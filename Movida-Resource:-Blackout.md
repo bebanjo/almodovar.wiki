@@ -107,6 +107,22 @@ curl --digest -u robot_user https://movida.example.com/api/blackouts/5
 </blackout>
 ```
 
+#### Getting the list of granted requirements of a blackout
+
+We´ll be fetching blackout granted requirements by following the link `rel="granted_requirements"`:
+
+```bash
+curl --digest -u robot_user http://movida.example.com/api/blackouts/6/granted_requirements
+```
+
+```xml
+<granted_requirements type="array">
+  <granted_requirement>
+    <link rel="requirement" href="http://movida.example.com/api/requirements/2"/>
+  </granted_requirement>
+</granted_requirements>
+```
+
 ### Creating blackouts
 
 To create a blackout, you just need to POST a proper XML Blacktout representation to the blackouts URL of a given title group or title. As explained above, that URL is in the link node whose 'rel' attribute equals 'blackouts'.
@@ -146,44 +162,6 @@ Movida will return the full XML of the blackout just created:
 </blackout>
 ```
 
-#### Adding a granted requirement to the blackout
-
-In order to apply the blackout to one or many requirements, a new POST request needs to be performed to the link identified by a 'rel' attribute equals to 'granted_requirements'.
-
-For example, the following XML issued as a POST to the granted requirements URL of a blackout will grant a requirement to it:
-
-```bash
-cat requirement.xml
-```
-
-```xml
-<granted_requirement>
-  <link rel="requirement" href="http://movida.example.com/api/requirements/3"/>
-</granted_requirement>
-```
-
-```bash
-curl --digest -u robot_user:password -H "Content-Type: application/xml" -X POST -d @requirement.xml "https://movida.example.com/api/blackouts/6/granted_requirements"
-```
-
-Movida will return the full XML of the granted requirement just created:
-
-```xml
-<granted_requirement>
-  <link rel="self" href="http://movida.example.com/api/blackouts/6/granted_requirements/3"/>
-  <link rel="requirement" href="http://movida.example.com/api/requirement/3"/>
-</granted_requirement>
-```
-
-#### Deleting a granted requirement to the blackout
-
-You can delete a granted requirement in a blackout using DELETE request to its URI, identified by a 'rel' link with the value 'self':
-
-```bash
-curl --digest -u robot_user:password -X DELETE "http://movida.example.com/api/granted_requirements/2"
-```
-
-The DELETE request doesn’t return anything.
 
 ### Updating blackouts
 
@@ -210,8 +188,8 @@ As always Movida will return the full XML of the blackout just updated:
 <blackout>
   <id type="integer">13</id>
   <reason>Missing rights</reason>
-  <starts type="datetime">2012-10-10T10:30:00</starts>
-  <ends type="datetime">2013-10-10T12:30:00</ends>
+  <starts type="datetime">2012-10-10</starts>
+  <ends type="datetime">2013-10-10</ends>
   <episode-selection-type>only</episode-selection-type>
   <episode-selection>1,2</episode-selection>
   <link rel="self" href="https://movida.example.com/api/blackouts/13"/>
@@ -219,6 +197,46 @@ As always Movida will return the full XML of the blackout just updated:
   <link rel="granted_requirements" href="http://movida.example.com/api/blackouts/13/granted_requirements"/>
 </blackout>
 ```
+
+
+#### Updating blackout granted requirements
+
+In order to apply the blackout to one or many requirements, a new PUT request needs to be performed to the link identified by a 'rel' attribute equals to 'granted_requirements' with the complete list of granted requirements the blackout applies to.
+
+For example, the following XML issued as a PUT to the granted requirements URL of a blackout will grant a requirement to it:
+
+```bash
+cat requirement.xml
+```
+
+```xml
+<granted_requirements type="array">
+  <granted_requirement>
+    <link rel="requirement" href="http://movida.example.com/api/requirements/3"/>
+  </granted_requirement>
+  <granted_requirement>
+    <link rel="requirement" href="http://movida.example.com/api/requirements/2"/>
+  </granted_requirement>
+</granted_requirements>
+```
+
+```bash
+curl --digest -u robot_user:password -H "Content-Type: application/xml" -X PUT -d @requirement.xml "https://movida.example.com/api/blackouts/6/granted_requirements"
+```
+
+Movida will return the full XML of the granted requirement just created:
+
+```xml
+<granted_requirements type="array">
+  <granted_requirement>
+    <link rel="requirement" href="http://movida.example.com/api/requirements/3"/>
+  </granted_requirement>
+  <granted_requirement>
+    <link rel="requirement" href="http://movida.example.com/api/requirements/2"/>
+  </granted_requirement>
+</granted_requirements>
+```
+
 
 ### Deleting blackouts
 
