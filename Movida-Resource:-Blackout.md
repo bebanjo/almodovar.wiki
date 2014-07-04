@@ -139,7 +139,6 @@ cat blackout.xml
   <to type="date">2011-10-10</to>
   <episode-selection-type>except</episode-selection-type>
   <episode-selection>1,3</episode-selection>
-  <link rel="licensable" href="http://movida.example.com/api/title_groups/1"/>
 </blackout>
 ```
 
