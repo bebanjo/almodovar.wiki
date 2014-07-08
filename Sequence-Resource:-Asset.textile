@@ -36,17 +36,17 @@ _String: Read/Write_
 
 This is the status of a specific asset. It can be in one of these 4 states:
 
-* *pending*: This is the initial state of an asset, when it has not been checked yet.
+* *pending*: This is the initial state of an asset, when it has not been checked yet. An asset with this status should be considered not completed (it will appear as unchecked in the UI).
 
-* *received*: When an asset is checked (either because it has been received or because it has been generated).
+* *received*: When an asset is checked (either because it has been received or because it has been generated). An asset with this status should be considered completed (it will appear as checked in the UI).
 
-* *claimed*: When an asset is running late and it is specifically requested to the content provider, the status will be 'claimed'. This normally happens when issuing an email request through Sequence. 
+* *claimed*: When an asset is running late and it is specifically requested to the content provider, the status will be 'claimed'. This normally happens when issuing an email request through Sequence. An asset with this status should be considered not completed (it will appear as unchecked in the UI).
   _(The claimed status is read-only, it cannot be set using the API)_
 
-* *expecting_replacement*: When an asset has been received and it is faulty, the operator can choose to request a new one; the status then turns to 'expecting_replacement'. 
+* *expecting_replacement*: When an asset has been received and it is faulty, the operator can choose to request a new one; the status then turns to 'expecting_replacement'. An asset with this status should be considered not completed (it will appear as unchecked in the UI).
   _(The expecting_replacement status is read-only, it cannot be set using the API)_
 
-* *sent*: When an asset has been generated and its delivery has been notified, the status turns to 'sent'. 
+* *sent*: When an asset has been generated and its delivery has been notified, the status turns to 'sent'. An asset with this status should be considered completed (it will appear as checked in the UI).
   _(The sent status is read-only, it cannot be set using the API)_
   _(Not yet available in production)_
 
