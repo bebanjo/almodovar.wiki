@@ -9,6 +9,7 @@
   * [[Brand|Movida Resource: Brand]]
   * [[Deal|Movida Resource: Deal]]
   * [[Events feed|Movida Events Feed]]
+  * [[Granted Requirement|Movida Resource: Granted Requirement]]
   * [[Image|Movida Resource: Image]]
   * [[Licensor|Movida Resource: Licensor]]
   * [[Linear Channel|Movida Resource: Linear Channel]]
