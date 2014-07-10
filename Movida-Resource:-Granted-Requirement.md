@@ -46,7 +46,7 @@ $ curl --digest -u robot_user:password http://movida.example.com/api/blackouts/1
 </granted_requirements>
 ```
 
-### Creating granted requirement for a blackout
+### Creating a granted requirement for a blackout
 
 To create a new granted requirement, you just need to POST a proper XML granted requirement representation to the granted requirements URL of the resource. That URL can be found in a link which 'rel' attribute equals 'granted_requirements'. The only information required to include in the payload is a link to a requirement.
 
