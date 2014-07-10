@@ -19,6 +19,7 @@ It looks like this:
   <link href="http://movida.example.com/api/licensors/114" rel="licensor"/>
   <link href="http://movida.example.com/api/titles/1/images" rel="images"/>
   <link href="http://movida.example.com/api/titles/1/metadata" rel="metadata"/>
+  <link href="http://movida.example.com/api/titles/1/blackouts" rel="blackouts"/>
 </title>
 ```
 

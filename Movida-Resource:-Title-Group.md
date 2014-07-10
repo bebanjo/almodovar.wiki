@@ -19,6 +19,7 @@ It looks like this (notice the `title-group-type`):
   <link href="https://movida.example.com/api/title_groups/180/schedule" rel="schedule"></link>
   <link href="https://movida.example.com/api/title_groups/180/metadata" rel="metadata"></link>
   <link href="https://movida.example.com/api/title_groups/180/images" rel="images"></link>
+  <link href="https://movida.example.com/api/title_groups/180/blackouts" rel="blackouts"></link>
 </title-group>
 ```
 

@@ -18,6 +18,51 @@ It has two mandatory attributes:
 - `category`: the type of requirement
 - `value`: the value for that type of requirement
 
+### GET the requirements from a Company
+
+In the Root resource, just do a GET to the URL in the `requirements` link:
+
+```xml
+<?xml version='1.0' encoding='utf-8' ?>
+<movida>
+  ...
+  <link rel="requirements" href="https://movida.example.com/api/requirements"/>
+  ... 
+</movida>
+```
+
+```
+curl --digest -u robot_user https://movida.example.com/api/requirements
+```
+
+And:
+
+```xml
+<?xml version="1.0" encoding="UTF-8"?>
+<requirements type="array">
+  <requirement>
+    <id type="integer">9</id>
+    <category>business_model</category>
+    <value>TVOD</value>
+  </requirement>
+  <requirement>
+    <id type="integer">10</id>
+    <category>business_model</category>
+    <value>SVOD</value>
+  </requirement>
+  <requirement>
+    <id type="integer">11</id>
+    <category>network</category>
+    <value>Disney Channel</value>
+  </requirement>
+  <requirement>
+    <id type="integer">12</id>
+    <category>network</category>
+    <value>Disney Junior</value>
+  </requirement>
+</requirements>
+```
+
 ### GET the requirements from a Platform
 
 Given an existing Platform, just do a GET to the URL in the `requirements` link:
