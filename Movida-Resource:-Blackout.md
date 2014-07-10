@@ -105,22 +105,6 @@ curl --digest -u robot_user https://movida.example.com/api/blackouts/5
 </blackout>
 ```
 
-#### Getting the list of granted requirements of a blackout
-
-We´ll be fetching blackout granted requirements by following the link `rel="granted_requirements"`:
-
-```bash
-curl --digest -u robot_user http://movida.example.com/api/blackouts/6/granted_requirements
-```
-
-```xml
-<granted_requirements type="array">
-  <granted_requirement>
-    <link rel="requirement" href="http://movida.example.com/api/requirements/2"/>
-  </granted_requirement>
-</granted_requirements>
-```
-
 ### Creating blackouts
 
 To create a blackout, you just need to POST a proper XML Blacktout representation to the blackouts URL of a given title group or title. As explained above, that URL is in the link node whose 'rel' attribute equals 'blackouts'.
@@ -194,7 +178,7 @@ As always Movida will return the full XML of the blackout just updated:
 </blackout>
 ```
 
-### Setting blackout granted requirements
+### Managing blackout's granted requirements
 
 In order to apply the blackout to one or many requirements, you'll need to use the link identified by a 'rel' attribute equals to 'granted_requirements'. See the documentation of the [[Granted Requirement|Movida Resource: Granted Requirement]] resource for additional information.
 
