@@ -159,7 +159,6 @@ Movida will return the full XML of the blackout just created:
 </blackout>
 ```
 
-
 ### Updating blackouts
 
 As our [[Introduction and Conventions]] page suggests, you can update a blackout issuing a PUT request to each blackout URI:
@@ -195,8 +194,7 @@ As always Movida will return the full XML of the blackout just updated:
 </blackout>
 ```
 
-
-#### Updating blackout granted requirements
+### Setting blackout granted requirements
 
 In order to apply the blackout to one or many requirements, you'll need to use the link identified by a 'rel' attribute equals to 'granted_requirements'. See the documentation of the [[Granted Requirement|Movida Resource: Granted Requirement]] resource for additional information.
 
