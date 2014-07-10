@@ -198,42 +198,7 @@ As always Movida will return the full XML of the blackout just updated:
 
 #### Updating blackout granted requirements
 
-In order to apply the blackout to one or many requirements, a new PUT request needs to be performed to the link identified by a 'rel' attribute equals to 'granted_requirements' with the complete list of granted requirements the blackout applies to.
-
-For example, the following XML issued as a PUT to the granted requirements URL of a blackout will grant a requirement to it:
-
-```bash
-cat requirement.xml
-```
-
-```xml
-<granted_requirements type="array">
-  <granted_requirement>
-    <link rel="requirement" href="http://movida.example.com/api/requirements/3"/>
-  </granted_requirement>
-  <granted_requirement>
-    <link rel="requirement" href="http://movida.example.com/api/requirements/2"/>
-  </granted_requirement>
-</granted_requirements>
-```
-
-```bash
-curl --digest -u robot_user:password -H "Content-Type: application/xml" -X PUT -d @requirement.xml "https://movida.example.com/api/blackouts/6/granted_requirements"
-```
-
-Movida will return the full XML of the granted requirement just created:
-
-```xml
-<granted_requirements type="array">
-  <granted_requirement>
-    <link rel="requirement" href="http://movida.example.com/api/requirements/3"/>
-  </granted_requirement>
-  <granted_requirement>
-    <link rel="requirement" href="http://movida.example.com/api/requirements/2"/>
-  </granted_requirement>
-</granted_requirements>
-```
-
+In order to apply the blackout to one or many requirements, you'll need to use the link identified by a 'rel' attribute equals to 'granted_requirements'. See the documentation of the [[Granted Requirement|Movida Resource: Granted Requirement]] resource for additional information.
 
 ### Deleting blackouts
 
