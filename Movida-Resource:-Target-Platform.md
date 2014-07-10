@@ -53,7 +53,7 @@ For example, this POST would create a target platform (we’ll use curl’s @ op
 ```bash
 $ cat target_platform.xml 
 <target_platform>
-  <platform_url>https://movida.example.com/api/platforms/1</platform_url>
+  <link rel="platform" href="https://movida.example.com/api/platforms/1"/>
 </target_platform>
 ```
 
@@ -78,7 +78,7 @@ You can update target platforms using a PUT request to the URL of a given target
 ```bash
 $ cat target_platform.xml
 <target_platform>
-  <platform_url>https://movida.example.com/api/platforms/2</platform_url>
+  <link rel="platform" href="https://movida.example.com/api/platforms/2"/>
 </target_platform>
 ```
 Now we send the XML as the body of a PUT request to the target_platform’s URL
