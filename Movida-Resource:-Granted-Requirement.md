@@ -14,7 +14,7 @@ In Movida, a Granted Requirement will look like this:
 </granted-requirement>
 ```
 
-### Listing all the granted requirements of a blackout
+### Listing all granted requirements of a blackout
 
 Granted Requirements are accessed via the blackout they belong to. Refer to the corresponding resource page, i.e. [Movida Resource: Blackout page](https://github.com/bebanjo/almodovar/wiki/Movida-Resource:-Blackout) to find out how to access a Blackout. Inside a Blackout, one of the related link nodes is the granted_requirements node, identified by the `rel` attribute. Like here:
 
