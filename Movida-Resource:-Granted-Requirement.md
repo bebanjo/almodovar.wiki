@@ -48,7 +48,7 @@ $ curl --digest -u robot_user:password http://movida.example.com/api/blackouts/1
 
 ### Creating granted requirement for a blackout
 
-To create a new granted requirement, you just need to POST a proper XML granted requirement representation to the granted requirements URL of the resource. That URL can be found in a link which 'rel' attribute equals 'granted_platforms'. The only information required to include in the payload is a link to a platform.
+To create a new granted requirement, you just need to POST a proper XML granted requirement representation to the granted requirements URL of the resource. That URL can be found in a link which 'rel' attribute equals 'granted_requirements'. The only information required to include in the payload is a link to a requirement.
 
 For example, this POST would create a granted requirement (we’ll use curl’s @ option, which reads data to be posted from a file):
 
@@ -84,10 +84,10 @@ $ cat granted_requirement.xml
   <link rel="requirement" href="http://movida.example.com/api/requirements/4"/>
 </granted_requirement>
 ```
-Now we send the XML as the body of a PUT request to the target_platform’s URL
+Now we send the XML as the body of a PUT request to the granted_requirements’s URL
 
 ```bash
-$ curl -u robot_user:password --digest -H "Content-Type: application/xml" -X PUT -d @target_platform.xml "https://movida.example.com/api/granted_requirements/10"
+$ curl -u robot_user:password --digest -H "Content-Type: application/xml" -X PUT -d @granted_requirement.xml "https://movida.example.com/api/granted_requirements/10"
 ```
 
 The PUT request would return the updated XML of the granted requirement:
