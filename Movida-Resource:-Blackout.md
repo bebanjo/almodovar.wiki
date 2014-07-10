@@ -1,5 +1,3 @@
-***this resource is not available yet in the API***
-
 ### Introduction
 
 Movida Blackouts represent the time window in which a content can´t be displayed. They apply on a feature or a series.
