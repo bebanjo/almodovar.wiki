@@ -5,7 +5,7 @@
   * [[Asset|Movida Resource: Asset]]
   * [[Audio Track|Movida Resource: Audio Track]]
   * [[Availability Window|Movida Resource: Availability Window]]
-  * [[Blackouts|Movida Resource: Blackouts]]
+  * [[Blackout|Movida Resource: Blackout]]
   * [[Brand|Movida Resource: Brand]]
   * [[Deal|Movida Resource: Deal]]
   * [[Events feed|Movida Events Feed]]
