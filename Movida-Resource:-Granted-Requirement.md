@@ -1,4 +1,4 @@
-_NOTE: The version this documentation refers hasn't been released to production yet_
+_NOTE: The version this documentation refers to hasn't been released to production yet_
 
 ### Introduction
 
