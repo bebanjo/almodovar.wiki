@@ -1,5 +1,3 @@
-_NOTE: The version this documentation refers to hasn't been released to production yet_
-
 ### Introduction
 
 The Granted Requirement resource is used to specify the platform requirements a given blackout applies to. A given blackout will affect to those platforms having all the requirements specified in the granted requirements of the blackout.
