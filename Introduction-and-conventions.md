@@ -41,7 +41,7 @@ BeBanjo’s APIs currently return XML and setting an `Accept: application/xml` h
 
 All XML elements returned will carry its type as an attribute, except strings. So if there is no “type” attribute on a node, then it is either a string or a single node with children.
 
-Available types are: array, integer, datetime and document
+Available types are: array, integer, date, datetime and document
 
 ```xml
 <?xml version='1.0' encoding='utf-8' ?>
@@ -100,29 +100,29 @@ Even though BeBanjo APIs will return one of the different 2xx status codes depen
 
 Common status codes:
 
-- `200 OK`: This is the standard response for successful requests. BeBanjo API's will normally return this for successful GET and PUT requests.
+- `200 OK`: This is the standard response for successful requests. BeBanjo API´s will normally return this for successful GET and PUT requests.
 
-- `201 Created`: The request has been fulfilled and resulted in a new resource being created. BeBanjo API's will normally return this for successful POST requests.
+- `201 Created`: The request has been fulfilled and resulted in a new resource being created. BeBanjo API´s will normally return this for successful POST requests.
 
-- `202 Accepted`: The request has been accepted for processing, but the processing has not been completed. In some cases, BeBanjo API's will need to do the requested processing in the background, in those cases (which are noted in the documentation) a 202 code will be returned. 
+- `202 Accepted`: The request has been accepted for processing, but the processing has not been completed. In some cases, BeBanjo API´s will need to do the requested processing in the background, in those cases (which are noted in the documentation) a 202 code will be returned. 
 
-- `204 No Content`: The server successfully processed the request, but is not returning any content. BeBanjo API's will normally return this for successful DELETE requests
+- `204 No Content`: The server successfully processed the request, but is not returning any content. BeBanjo API´s will normally return this for successful DELETE requests
 
-### 4xx a.k.a. “The request failed and it's probably _your_ fault”
+### 4xx a.k.a. “The request failed and it´s probably _your_ fault”
 
-The 4xx status code will be returned when the request cannot be processed because something is wrong in the request you're sending. Maybe you didn't authenticate properly, you're trying to access to a non-existing resource or you're trying to create a resource without providing all the mandatory data. The body of the response will normally explain what's the reason for the request being rejected.
+The 4xx status code will be returned when the request cannot be processed because something is wrong in the request you´re sending. Maybe you didn´t authenticate properly, you´re trying to access to a non-existing resource or you´re trying to create a resource without providing all the mandatory data. The body of the response will normally explain what´s the reason for the request being rejected.
 
-You'll normally get these errors when developing your integration and testing our APIs. However, in production, if you use our APIs properly, these errors shouldn't happen. If they do, there's probably something wrong in the way you're trying to use BeBanjo API's. [Find below][1] some advice on how to deal with errors.
+You´ll normally get these errors when developing your integration and testing our APIs. However, in production, if you use our APIs properly, these errors shouldn´t happen. If they do, there´s probably something wrong in the way you´re trying to use BeBanjo API´s. [Find below][1] some advice on how to deal with errors.
 
 Common status codes:
 
 - `400 Bad Request`: The request cannot be fulfilled due to bad syntax. Maybe the body of your request is not valid XML.
 
-- `401 Authorization Required`: The credentials used in the request are missing or invalid. Maybe you're not using [digest authentication properly][5] or your credentials are wrong.
+- `401 Authorization Required`: The credentials used in the request are missing or invalid. Maybe you´re not using [digest authentication properly][5] or your credentials are wrong.
 
-- `404 Not Found`: The resource can’t be found. The URL you're using is wrong for some reason. Maybe you've got an old link of a resource that no longer exists.
+- `404 Not Found`: The resource can’t be found. The URL you´re using is wrong for some reason. Maybe you´ve got an old link of a resource that no longer exists.
 
-- `405 Method Not Allowed`: the HTTP method is not appropriate. Not every resource support the four operations (GET, POST, PUT, DELETE), if you send a request to a resource that doesn't support the operation you're requesting, you'll get a 405.
+- `405 Method Not Allowed`: the HTTP method is not appropriate. Not every resource support the four operations (GET, POST, PUT, DELETE), if you send a request to a resource that doesn´t support the operation you´re requesting, you´ll get a 405.
 
 - `406 Not Acceptable`: the Accept header that you sent (GET requests) is not supported. Make sure that your requests include a [supported Accept header][3].
 
@@ -130,11 +130,11 @@ Common status codes:
 
 - `422 Unprocessable Entity`: the resource submitted in the request can’t be processed. You might be sending invalid attribute values or validation errors. Check the body of the response for more details.
 
-### 5xx a.k.a. “The request failed and it's probably _our_ fault”
+### 5xx a.k.a. “The request failed and it´s probably _our_ fault”
 
-The 5xx status codes will be returned when your request is apparently valid, but some problem in the server prevented the request from being processed. Maybe some part of our infrastructure is temporarily down, there's a bug or there are connectivity issues.
+The 5xx status codes will be returned when your request is apparently valid, but some problem in the server prevented the request from being processed. Maybe some part of our infrastructure is temporarily down, there´s a bug or there are connectivity issues.
 
-These errors are infrequent but they can happen and you should be prepared [to deal with them][1]. BeBanjo's Support team is immediately notified of each occurrence of any of these errors so that they can take action as soon as possible.
+These errors are infrequent but they can happen and you should be prepared [to deal with them][1]. BeBanjo´s Support team is immediately notified of each occurrence of any of these errors so that they can take action as soon as possible.
 
 > Please note that when the Movida and Sequence applications are in **maintenance** mode then their APIs will return a 503 status code.
 
@@ -146,15 +146,15 @@ Any operation in BeBanjo APIs is atomic, meaning that each request is either com
 
 If your integration processing includes several operations that need to be requested sequentially, and one of those operations returns an error, in general, you should not continue that processing. We also advise you to setup a logging and/or notification mechanism that will alert you when this happens so you can take action on it.
 
-When debugging a 4xx error, as explained in the section above, you should check the specific status code along with the body of the response to understand what was wrong with the request that you sent. Looking at the documentation page for the specific resource and operation you're performing can also help you debugging the error. Finally, if you don't find the reason for the error, you can always get in touch with the BeBanjo Support team at support@bebanjo.com.
+When debugging a 4xx error, as explained in the section above, you should check the specific status code along with the body of the response to understand what was wrong with the request that you sent. Looking at the documentation page for the specific resource and operation you´re performing can also help you debugging the error. Finally, if you don´t find the reason for the error, you can always get in touch with the BeBanjo Support team at support@bebanjo.com.
 
-If what you've got is a 5xx error, even though the BeBanjo Support team will be automatically notified of it, you should also get in touch at support@bebanjo.com. The more information you can provide about the failing request (e.g. URL, type of operation, body, time of the request…) the easier will be for us to help you with the problem.
+If what you´ve got is a 5xx error, even though the BeBanjo Support team will be automatically notified of it, you should also get in touch at support@bebanjo.com. The more information you can provide about the failing request (e.g. URL, type of operation, body, time of the request…) the easier will be for us to help you with the problem.
 
 Some 5xx errors might be returned for transitory circumstances (high load in our servers, connectivity issues…). In order to make your integration code more robust, you may want to implement a retry mechanism. Basically, your code could automatically retry any 5xx failing request a few times before giving up and notifying you.
 
-We kindly ask you to be reasonable when retrying. There's no point in sending a huge amount of retries in a short period of time. We suggest to wait a few seconds between each retry. One sensible approach would be to follow an exponential delay logic. For example, your code could perform a 1st retry 2 seconds after the first attempt, then a 2nd retry 4 seconds after, then a 3rd retry 16 seconds after and so on. With something like this, four retries should probably be enough. If after all the retries, you keep getting a 5xx error, then your code should give up, stop the processing and notify you.
+We kindly ask you to be reasonable when retrying. There´s no point in sending a huge amount of retries in a short period of time. We suggest to wait a few seconds between each retry. One sensible approach would be to follow an exponential delay logic. For example, your code could perform a 1st retry 2 seconds after the first attempt, then a 2nd retry 4 seconds after, then a 3rd retry 16 seconds after and so on. With something like this, four retries should probably be enough. If after all the retries, you keep getting a 5xx error, then your code should give up, stop the processing and notify you.
 
-Please note that you shouldn't retry 4xx errors. Those are caused because something is wrong with the request, meaning that any retry will always fail again. So, if you decide to implement a retry mechanism, please make sure to only do it for 5xx errors.
+Please note that you shouldn´t retry 4xx errors. Those are caused because something is wrong with the request, meaning that any retry will always fail again. So, if you decide to implement a retry mechanism, please make sure to only do it for 5xx errors.
 
 [1]:Introduction-and-conventions#dealing-with-errors-and-retrying
 [2]:Introduction-and-conventions#authentication
