@@ -12,6 +12,7 @@ This is how a Deal looks through the API:
   <right-type>archive</right-type>
   <link rel="self" href="https://movida.example.com/deals/123"/>
   <link rel="rights" href="https://movida.example.com/deals/123/rights"/>
+  <link rel="metadata" href="https://movida.example.com/deals/123/metadata"/>
 </deal>
 ```
 
@@ -42,6 +43,7 @@ Following that link, we can fetch the list of deals in the current account.
     <right-type>archive</right-type>
     <link rel="self" href="https://movida.example.com/deals/2"/>
     <link rel="rights" href="https://movida.example.com/deals/2/rights"/>
+    <link rel="metadata" href="https://movida.example.com/deals/2/metadata"/>
   </deal>
   <deal>
     <id type="integer">4</id>
@@ -50,6 +52,7 @@ Following that link, we can fetch the list of deals in the current account.
     <right-type>archive</right-type>
     <link rel="self" href="https://movida.example.com/deals/4"/>
     <link rel="rights" href="https://movida.example.com/deals/4/rights"/>
+    <link rel="metadata" href="https://movida.example.com/deals/4/metadata"/>
   </deal>
 </deals>
 ```
@@ -73,6 +76,7 @@ $ curl --digest -u robot_user http://movida.example.com/api/deals?external_id=Ma
     <right-type>archive</right-type>
     <link rel="self" href="https://movida.example.com/deals/2"/>
     <link rel="rights" href="https://movida.example.com/deals/2/rights"/>
+    <link rel="metadata" href="https://movida.example.com/deals/2/metadata"/>
   </deal>
 </deals>
 ```
@@ -92,6 +96,7 @@ Just do a GET to the URI of the Deal (the one in the attribute `rel="self"`):
   <right-type>archive</right-type>
   <link rel="self" href="https://movida.example.com/deals/2"/>
   <link rel="rights" href="https://movida.example.com/deals/2/rights"/>
+  <link rel="metadata" href="https://movida.example.com/deals/2/metadata"/>
 </deal>
 ```
 
