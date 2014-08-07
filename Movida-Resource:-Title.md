@@ -33,7 +33,7 @@ As you can see, a title has a schedule (which will contain all of the instances 
 * **title-type** (_mandatory_): the type of title. Possible values are "episode", "feature", "open", "promo", "ad" and "bumper".
 * **episode-number** (_optional_): the number of episode. This attribute only makes sense when the title is an episode and belongs to a series.
 * **name** (_mandatory_): the name of the title.
-* **tags** (_optional__): the list of tags separated by commas of the title.
+* **tags** (_optional_): the list of tags separated by commas of the title.
 
 ### GET A list of all titles
 
