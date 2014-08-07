@@ -12,6 +12,7 @@ It looks like this:
   <name>Forrest Gump</name>
   <external-id>C5080530001</external-id>
   <title-type>feature</title-type>
+  <tags>Drama,Action</tags>
   <link href="http://movida.example.com/api/titles/1" rel="self"/>
   <link href="http://movida.example.com/api/titles/1/schedule" rel="schedule"/>
   <link href="http://movida.example.com/api/titles/1/availability_windows" rel="availability_windows"/>
@@ -32,6 +33,7 @@ As you can see, a title has a schedule (which will contain all of the instances 
 * **title-type** (_mandatory_): the type of title. Possible values are "episode", "feature", "open", "promo", "ad" and "bumper".
 * **episode-number** (_optional_): the number of episode. This attribute only makes sense when the title is an episode and belongs to a series.
 * **name** (_mandatory_): the name of the title.
+* **tags** (_optional__): the list of tags separated by commas of the title.
 
 ### GET A list of all titles
 
@@ -53,6 +55,7 @@ And would yield something like:
     <episode-number type="integer">1</episode-number>
     <external-id>C5147630001</external-id>
     <title-type>episode</title-type>
+    <tags>Drama,Action</tags>
     <link href="http://movida.example.com/api/titles/73" rel="self"/>
     <link href="http://movida.example.com/api/titles/73/schedule" rel="schedule"/>
     <link href="http://movida.example.com/api/titles/73/availability_windows" rel="availability_windows"/>
@@ -67,6 +70,7 @@ And would yield something like:
     <name>The Green Lantern</name>
     <external-id>C5150630007</external-id>
     <title-type>feature</title-type>
+    <tags>Drama,Action</tags>
     <link href="http://movida.example.com/api/titles/30391" rel="self"/>
     <link href="http://movida.example.com/api/titles/30391/schedule" rel="schedule"/>
     <link href="http://movida.example.com/api/titles/30391/availability_windows" rel="availability_windows"/>
@@ -99,6 +103,7 @@ Which would filter by the passed external_id like:
     <episode-number type="integer">1</episode-number>
     <external-id>C5147630001</external-id>
     <title-type>episode</title-type>
+    <tags>Drama,Action</tags>
     <link href="http://movida.example.com/api/titles/73" rel="self"/>
     <link href="http://movida.example.com/api/titles/73/schedule" rel="schedule"/>
     <link href="http://movida.example.com/api/titles/73/availability_windows" rel="availability_windows"/>
@@ -127,6 +132,7 @@ $ curl --digest -u robot_user http://movida.example.com/api/titles/73
   <episode-number type="integer">1</episode-number>
   <external-id>C5147630001</external-id>
   <title-type>episode</title-type>
+  <tags>Drama,Action</tags>
   <link href="http://movida.example.com/api/titles/73" rel="self"/>
   <link href="http://movida.example.com/api/titles/73/schedule" rel="schedule"/>
   <link href="http://movida.example.com/api/titles/73/availability_windows" rel="availability_windows"/>
@@ -155,6 +161,7 @@ This would expand the 'rel=schedule' link, and then would also expand the 'rel=s
   <episode-number type="integer">1</episode-number>
   <external-id>C5147630001</external-id>
   <title-type>episode</title-type>
+  <tags>Drama,Action</tags>
   <link href="http://movida.example.com/api/titles/73" rel="self"/>
   <link href="http://movida.example.com/api/titles/73/schedule" rel="schedule">
     <schedule>
@@ -166,7 +173,7 @@ This would expand the 'rel=schedule' link, and then would also expand the 'rel=s
             <take-down type="datetime">2010-12-22T23:59:59+00:00</take-down>
             <scheduling-type>archive</scheduling-type>
             <rights-status>cleared</rights-status>
-            <tags>Comedy,Premium</tags>
+            <tags>Drama,Action</tags>
             <link href="http://movida.example.com/api/schedulings/23817" rel="self"/>
             <link href="http://movida.example.com/api/title_groups/41" rel="title_group"/>
             <link href="http://movida.example.com/api/titles/73" rel="title"/>
@@ -205,6 +212,7 @@ $ cat title.xml
   <external-id>123456</external-id>
   <link rel="licensor" href="http://movida.example.com/api/licensors/4"/>
   <title-type>feature</title-type>
+  <tags>Drama,Action</tags>
 </title>
 ```
 
@@ -224,6 +232,7 @@ Movida will return the full XML of the title just created:
   <name>13 Assassins</name>
   <external-id>123456</external-id>
   <title-type>feature</title-type>
+  <tags>Drama,Action</tags>
   <link rel="self" href="http://movida.example.com/api/titles/4"/>
   <link rel="schedule" href="http://movida.example.com/api/titles/4/schedule"/>
   <link rel="licensor" href="http://movida.example.com/api/licensors/4"/>
@@ -248,6 +257,7 @@ $ cat episode.xml
   <external-id>123456</external-id>
   <episode-number>1</episode-number>
   <title-type>episode</title-type>
+  <tags>Drama,Action</tags>
 </title>
 ```
 
@@ -268,6 +278,7 @@ This would return the XML of the new episode - note how it references the series
   <episode-number type="integer">1</episode-number>
   <external-id>123456</external-id>
   <title-type>episode</title-type>
+  <tags>Drama,Action</tags>
   <link href="https://staging-movida.bebanjo.net/api/titles/4" rel="self"/>
   <link href="http://movida.example.com/api/titles/30392/schedule" rel="schedule"/>
   <link href="http://movida.example.com/api/titles/30392/availability_windows" rel="availability_windows"/>
@@ -309,6 +320,7 @@ The PUT request would return the updated XML of the title:
   <name>13 Assassins (English version)</name>
   <external-id>C5144140351</external-id>
   <title-type>feature</title-type>
+  <tags>Drama,Action</tags>
   <link href="http://movida.example.com/api/titles/4" rel="self"/>
   <link href="http://movida.example.com/api/titles/4/schedule" rel="schedule"/>
   <link href="http://movida.example.com/api/titles/4/availability_windows" rel="availability_windows"/>
