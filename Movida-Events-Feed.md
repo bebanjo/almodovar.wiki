@@ -146,3 +146,4 @@ Currently the supported event types are:
 * deal_created
 * deal_updated
 * deal_deleted
+* deal_metadata_updated
