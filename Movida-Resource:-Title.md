@@ -21,16 +21,19 @@ It looks like this:
   <link href="http://movida.example.com/api/titles/1/images" rel="images"/>
   <link href="http://movida.example.com/api/titles/1/metadata" rel="metadata"/>
   <link href="http://movida.example.com/api/titles/1/blackouts" rel="blackouts"/>
+  <link href="http://movida.example.com/api/titles/1/trailers" rel="trailers"/>
 </title>
 ```
 
-As you can see, a title has a schedule (which will contain all of the instances of that title in any of the available VoD platforms), and it also references its "series", its "licensor" and its "metadata". The "self" link is pointing to the title itself, and it is a unique URL that will not change overtime.
+As you can see, a title has a schedule (which will contain all of the instances of that title in any of the available VoD platforms), and it also references its "series", its "licensor", its "metadata", its "images", and, if it's a feature, it's "blackouts" and it's "trailers". If the title has a `title-type` of "trailer" it can also have a link to the title it promotes with a `rel` of "promoted_content".
+
+The "self" link is pointing to the title itself, and it is a unique URL that will not change overtime.
 
 ### Title attributes
 
 * **id** (_mandatory_): Movida internal identifier of the title. It shouldn't be provided in the creation of the resource, because Movida will assign that value.
 * **external-id** (_optional_): the identifier of the title in the external system. If provided, it has to be unique in the scope of the company.
-* **title-type** (_mandatory_): the type of title. Possible values are "episode", "feature", "open", "promo", "ad" and "bumper".
+* **title-type** (_mandatory_): the type of title. Possible values are "episode", "feature", "open", "promo", "ad", "bumper" and "trailer".
 * **episode-number** (_optional_): the number of episode. This attribute only makes sense when the title is an episode and belongs to a series.
 * **name** (_mandatory_): the name of the title.
 * **tags** (_optional_): the list of tags separated by commas of the title. _[This attribute is not completely supported in production yet, only in staging]_
@@ -240,6 +243,51 @@ Movida will return the full XML of the title just created:
   <link rel="metadata" href="http://movida.example.com/api/titles/4/metadata"/>
 </title>
 ```
+#### Creating a trailer
+
+For example, this POST would create a trailer for the title created above (we'll again use curl's `@` option, which reads data to be posted from a file):
+
+```
+$ cat trailer.xml 
+```
+
+```xml
+<title>
+  <name>13 Assassins (Trailer)</name>
+  <external-id>TR123456</external-id>
+  <link rel="licensor" href="http://movida.example.com/api/licensors/4"/>
+  <title-type>trailer</title-type>
+  <tags>Drama,Action</tags>
+  <link href="http://movida.example.com/api/titles/4" rel="promoted_content" />
+</title>
+```
+Note that the promoted_content URL must be of one title that already exists in the system.
+
+Note that the licensor URL must be of one licensor that already exists in the system, otherwise it will default to "No Licensor", since it is optional. See how to create licensors in the [[Movida Resource: Licensor]] page.
+
+```
+$ curl -u robot:yourpassword --digest -H "Content-Type: application/xml" -X POST -d @trailer.xml "http://movida.example.com/api/titles"
+```
+
+Movida will return the full XML of the trailer just created:
+
+```xml
+<?xml version="1.0" encoding="UTF-8"?>
+<title>
+  <id type="integer">5</id>
+  <title>13 Assassins (Trailer)</title>
+  <name>13 Assassins (Trailer)</name>
+  <external-id>TR123456</external-id>
+  <title-type>trailer</title-type>
+  <tags>Drama,Action</tags>
+  <link rel="self" href="http://movida.example.com/api/titles/5"/>
+  <link rel="schedule" href="http://movida.example.com/api/titles/5/schedule"/>
+  <link rel="licensor" href="http://movida.example.com/api/licensors/4"/>
+  <link rel="images"   href="http://movida.example.com/api/titles/5/images"/>
+  <link rel="metadata" href="http://movida.example.com/api/titles/5/metadata"/>
+  <link rel="promoted_content" href="http://movida.example.com/api/titles/4"/>
+</title>
+```
 
 #### Creating an episode to an existing series
 
@@ -292,7 +340,7 @@ This would return the XML of the new episode - note how it references the series
 
 ### Updating titles
 
-You can update titles issuing a PUT request to the URL of a given title, as the following example illustrates. This example only updates the title's name, but also the external-id, the licensor and the episode number can be updated.
+You can update titles issuing a PUT request to the URL of a given title, as the following example illustrates. This example only updates the title's name, but also the external-id, the licensor, the promoted_content and the episode number can be updated.
 
 ```
 $ cat title.xml 
