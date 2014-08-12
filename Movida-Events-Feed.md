@@ -143,3 +143,6 @@ Currently the supported event types are:
 * publication_created
 * asset_updated
 * asset_metadata_updated
+* deal_created
+* deal_updated
+* deal_deleted
