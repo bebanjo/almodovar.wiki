@@ -119,5 +119,3 @@ Just do a GET to the URI of the Deal (the one in the attribute `rel="self"`):
   * Any right is added to, updated or removed from the deal
   * Any metadata of the deal is changed
   * When the deal has just been created, `updated-at` will reflect the creation timestamp
-
-All the above attributes are read-only.
