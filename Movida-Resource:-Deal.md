@@ -1,3 +1,5 @@
+**Disclaimer: deals `updated-at` attribute (see below) it's a feature in progress and not publicly released yet**
+
 ### Introduction
 
 A Deal provides a way to store all rights information as agreed in a licensing deal, where a set of umbrella rights will be agreed (license windows, business models, devices, platforms, etc.) and a list of features or series with equal or different availability windows will be governed by them.
@@ -10,6 +12,7 @@ This is how a Deal looks through the API:
   <name>Marvel Deal 2013</name>
   <external-id>Marvel2013</external-id>
   <right-type>archive</right-type>
+  <updated-at type='timestamp'>2014-10-26T04:47:09Z</updated-at>
   <link rel="self" href="https://movida.example.com/deals/123"/>
   <link rel="rights" href="https://movida.example.com/deals/123/rights"/>
   <link rel="metadata" href="https://movida.example.com/deals/123/metadata"/>
@@ -41,6 +44,7 @@ Following that link, we can fetch the list of deals in the current account.
     <name>Marvel Deal 2013</name>
     <external-id>Marvel2013</external-id>
     <right-type>archive</right-type>
+    <updated-at type='timestamp'>2014-10-26T04:47:09Z</updated-at>
     <link rel="self" href="https://movida.example.com/deals/2"/>
     <link rel="rights" href="https://movida.example.com/deals/2/rights"/>
     <link rel="metadata" href="https://movida.example.com/deals/2/metadata"/>
@@ -50,6 +54,7 @@ Following that link, we can fetch the list of deals in the current account.
     <name>Supply License #1 : A3MI </name>
     <external-id></external-id>
     <right-type>archive</right-type>
+    <updated-at type='timestamp'>2014-10-26T04:47:09Z</updated-at>
     <link rel="self" href="https://movida.example.com/deals/4"/>
     <link rel="rights" href="https://movida.example.com/deals/4/rights"/>
     <link rel="metadata" href="https://movida.example.com/deals/4/metadata"/>
@@ -74,6 +79,7 @@ $ curl --digest -u robot_user http://movida.example.com/api/deals?external_id=Ma
     <name>Marvel Deal 2013</name>
     <external-id>Marvel2013</external-id>
     <right-type>archive</right-type>
+    <updated-at type='timestamp'>2014-10-26T04:47:09Z</updated-at>
     <link rel="self" href="https://movida.example.com/deals/2"/>
     <link rel="rights" href="https://movida.example.com/deals/2/rights"/>
     <link rel="metadata" href="https://movida.example.com/deals/2/metadata"/>
@@ -94,6 +100,7 @@ Just do a GET to the URI of the Deal (the one in the attribute `rel="self"`):
   <name>Marvel Deal 2013</name>
   <external-id>Marvel2013</external-id>
   <right-type>archive</right-type>
+  <updated-at type='timestamp'>2014-10-26T04:47:09Z</updated-at>
   <link rel="self" href="https://movida.example.com/deals/2"/>
   <link rel="rights" href="https://movida.example.com/deals/2/rights"/>
   <link rel="metadata" href="https://movida.example.com/deals/2/metadata"/>
@@ -106,3 +113,9 @@ Just do a GET to the URI of the Deal (the one in the attribute `rel="self"`):
 * **name** (_mandatory_): the name of the deal.
 * **external-id** (_optional_): the identifier of the deal in the external system.
 * **right-type** (_mandatory_): the type of the rights the deal is composed of. Possible values are "archive" and "catchup".
+* **updated-at** (_mandatory_): a timestamp indicating when the deal has been updated for the last time, in ISO8601 format. A deal is considered updated when:
+  * Any attribute of the deal is changed
+  * Any granted requirement is added to, updated or removed from the deal
+  * Any right is added to, updated or removed from the deal
+  * Any metadata of the deal is changed
+  * When the deal has just been created, `updated-at` will reflect the creation timestamp
