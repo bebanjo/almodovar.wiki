@@ -16,7 +16,7 @@ In Movida, a Granted Requirement will look like this:
 
 ### Listing all granted requirements of a blackout or right
 
-Granted Requirements are accessed via the blackout or right they belong to. Refer to the corresponding resource page, i.e. [Movida Resource: Blackout page](https://github.com/bebanjo/almodovar/wiki/Movida-Resource:-Blackout) to find out how to access a Blackout. 
+Granted Requirements are accessed via the blackout or right they belong to. Refer to the corresponding resource page, i.e. [Movida Resource: Blackout page](https://github.com/bebanjo/almodovar/wiki/Movida-Resource:-Blackout) to find out how to access a Blackout and [Movida Resource: Right page](https://github.com/bebanjo/almodovar/wiki/Movida-Resource:-Right) to find out how to access a Right. 
 
 Inside a Blackout or a Right, one of the related link nodes is the granted_requirements node, identified by the `rel` attribute. 
 
