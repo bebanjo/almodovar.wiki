@@ -1,6 +1,8 @@
 ### Introduction
 
-Movida Rights represent the time window in which a content can be displayed. They are part of a Deal and apply on a feature or a series.
+*Note: accessing and creating rights through a feature or series is currently under development and will be released soon*
+
+Movida Rights represent the time window in which a content can be displayed. They apply on a feature or a series and they might be part of a Deal or not.
 
 This is how a Movida Right looks like:
 
@@ -92,6 +94,59 @@ curl --digest -u robot_user https://movida.example.com/api/deals/2/rights
 </rights>
 ```
 
+### Get a list of rights from a feature or series
+
+Given an existing feature, for example:
+
+```xml
+<title>
+    <id type="integer">12</id>
+    <name>Silicon Computers</name>
+    <title>Silicon Computers</title>
+    <external-id nil="true"/>
+    <title-type>feature</title-type>
+    <tags></tags>
+    <link href="https://staging-movida.bebanjo.net/api/titles/12" rel="self"/>
+    <link href="https://staging-movida.bebanjo.net/api/titles/12/schedule" rel="schedule"/>
+    <link href="https://staging-movida.bebanjo.net/api/titles/12/availability_windows" rel="availability_windows"/>
+    <link href="https://staging-movida.bebanjo.net/api/titles/12/title_groups" rel="title_groups"/>
+    <link href="https://staging-movida.bebanjo.net/api/licensors/114" rel="licensor"/>
+    <link href="https://staging-movida.bebanjo.net/api/titles/12/images" rel="images"/>
+    <link href="https://staging-movida.bebanjo.net/api/titles/12/assets" rel="assets"/>
+    <link href="https://staging-movida.bebanjo.net/api/titles/12/metadata" rel="metadata"/>
+    <link href="https://staging-movida.bebanjo.net/api/titles/12/blackouts" rel="blackouts"/>
+    <link href="https://staging-movida.bebanjo.net/api/titles/12/rights" rel="rights"/>
+    <link href="https://staging-movida.bebanjo.net/api/titles/12/trailers" rel="trailers"/>
+  </title>
+```
+
+All the rights of that deal can be obtained by following the link `rel="rights"`:
+
+```bash
+curl --digest -u robot_user https://movida.example.com/api/titles/12/rights
+```
+
+```xml
+<rights type="array">
+  <right>
+    <id type="integer">7</id>
+    <external-id>FR2</external-id>
+    <right-type>archive</right-type>
+    <starts type="datetime">2013-10-10T10:30:00</starts>
+    <ends type="datetime">2014-10-10T12:30:00</ends>
+    <link rel="self" href="https://movida.example.com/api/rights/7"/>
+    <link rel="licensable" href="http://movida.example.com/api/titles/12"/>
+  </right>
+  <right>
+    <id type="integer">8</id>
+    <right-type>archive</right-type>
+    <starts type="datetime">2011-11-10T10:30:00</starts>
+    <ends type="datetime">2012-10-10T12:30:00</ends>
+    <link rel="self" href="https://movida.example.com/rights/8"/>
+    <link rel="licensable" href="http://movida.example.com/api/titles/12"/>
+  </right>
+</rights>
+```
 ### Get a single right
 
 Just do a GET to the URI of the Right (the one in the attribute `rel="self"`):
@@ -115,7 +170,7 @@ curl --digest -u robot_user https://movida.example.com/rights/6
 
 ### Creating rights for a deal
 
-To create a right, you just need to POST a proper XML Right representation (similar to the ones you get when fetching a deal) to the rights URL of a given deal. As explained above, that URL is in the link node whose 'rel' attribute equals 'rights'.
+To create a right, you just need to POST a proper XML Right representation (similar to the ones you get when fetching a deal or a licensable) to the rights URL of a given deal or licensable. As explained above, that URL is in the link node whose 'rel' attribute equals 'rights'.
 
 For example, the following XML issued as a POST to the rights URL of a deal would create a right (we’ll use curl’s @ option, which reads data to be posted from a file):
 
@@ -155,6 +210,8 @@ Movida will return the full XML of the right just created:
   <link rel="licensable" href="http://movida.example.com/title_groups/1"/>
 </right>
 ```
+
+A right for a feature or a series can be created the same way, issuing a POST request to that feature or series rights url.
 
 ### Updating a right
 
