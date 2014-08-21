@@ -15,6 +15,7 @@ This is how a Movida Right looks like:
   <ends type="datetime">2011-10-10T12:30:00</ends>
   <episode-selection-type>except</episode-selection-type>
   <episode-selection>1,7-9</episode-selection>
+  <clearances-included type="boolean">true</clearances-included>
   <link rel="self" href="https://movida.example.com/rights/4"/>
   <link rel="licensable" href="http://movida.example.com/title_groups/1"/>
   <link rel="deal" href="http://movida.example.com/deals/2"/>
@@ -35,6 +36,7 @@ This is how a Movida Right looks like:
 * **episode-selection** (_optional_): this attribute only makes sense when `<episode-selection-type>` has the values `only` or `except`. Its purpose is to specify a range of episodes, separating the episode numbers by commas or by a dash. A dash range means that all the episodes in that range are included. For example:
   * `1,3-5,7,9` range includes the episodes 1, 3, 4, 5, 7 and 9
   * `1-3,9,11-13` range includes the episodes 1, 2, 3, 9, 11, 12 and 13
+* **clearances-included** (_optional_): if not specified at creation it will default to true.
 
 ### Get a list of rights from a Deal
 
@@ -66,6 +68,7 @@ curl --digest -u robot_user https://movida.example.com/api/deals/2/rights
     <starts type="datetime">2010-10-10T10:30:00</starts>
     <ends type="datetime">2011-10-10T12:30:00</ends>
     <episode-selection-type>all</episode-selection-type>
+    <clearances-included type="boolean">true</clearances-included>
     <link rel="self" href="https://movida.example.com/rights/4"/>
     <link rel="licensable" href="http://movida.example.com/title_groups/1"/>
     <link rel="deal" href="http://movida.example.com/deals/2"/>
@@ -77,6 +80,7 @@ curl --digest -u robot_user https://movida.example.com/api/deals/2/rights
     <ends type="datetime">2012-10-10T12:30:00</ends>
     <episode-selection-type>only</episode-selection-type>
     <episode-selection>1-5,7,9</episode-selection>
+    <clearances-included type="boolean">true</clearances-included>
     <link rel="self" href="https://movida.example.com/rights/5"/>
     <link rel="licensable" href="http://movida.example.com/title_groups/1"/>
     <link rel="deal" href="http://movida.example.com/deals/2"/>
@@ -87,6 +91,7 @@ curl --digest -u robot_user https://movida.example.com/api/deals/2/rights
     <right-type>archive</right-type>
     <starts type="datetime">2013-01-10T10:30:00</starts>
     <ends type="datetime">2015-01-00T00:00</ends>
+    <clearances-included type="boolean">true</clearances-included>
     <link rel="self" href="https://movida.example.com/rights/6"/>
     <link rel="licensable" href="http://movida.example.com/titles/3"/>
     <link rel="deal" href="http://movida.example.com/deals/2"/>
@@ -134,6 +139,7 @@ curl --digest -u robot_user https://movida.example.com/api/titles/12/rights
     <right-type>archive</right-type>
     <starts type="datetime">2013-10-10T10:30:00</starts>
     <ends type="datetime">2014-10-10T12:30:00</ends>
+    <clearances-included type="boolean">true</clearances-included>
     <link rel="self" href="https://movida.example.com/api/rights/7"/>
     <link rel="licensable" href="http://movida.example.com/api/titles/12"/>
   </right>
@@ -142,6 +148,7 @@ curl --digest -u robot_user https://movida.example.com/api/titles/12/rights
     <right-type>archive</right-type>
     <starts type="datetime">2011-11-10T10:30:00</starts>
     <ends type="datetime">2012-10-10T12:30:00</ends>
+    <clearances-included type="boolean">true</clearances-included>
     <link rel="self" href="https://movida.example.com/rights/8"/>
     <link rel="licensable" href="http://movida.example.com/api/titles/12"/>
   </right>
@@ -162,6 +169,7 @@ curl --digest -u robot_user https://movida.example.com/rights/6
   <right-type>archive</right-type>
   <starts type="datetime">2013-01-10T10:30:00</starts>
   <ends type="datetime">2015-01-00T00:00</ends>
+  <clearances-included type="boolean">true</clearances-included>
   <link rel="self" href="https://movida.example.com/rights/6"/>
   <link rel="licensable" href="http://movida.example.com/titles/3"/>
   <link rel="deal" href="http://movida.example.com/deals/2"/>
@@ -205,6 +213,7 @@ Movida will return the full XML of the right just created:
   <ends type="datetime">2011-10-10T12:30:00</ends>
   <episode-selection-type>except</episode-selection-type>
   <episode-selection>1,3</episode-selection>
+  <clearances-included type="boolean">true</clearances-included>
   <link rel="self" href="http://movida.example.com/api/rights/13"/>
   <link rel="deal" href="http://movida.example.com/deals/9"/>
   <link rel="licensable" href="http://movida.example.com/title_groups/1"/>
@@ -243,6 +252,7 @@ As always Movida will return the full XML of the right just updated:
   <ends type="datetime">2011-10-10T12:30:00</ends>
   <episode-selection-type>only</episode-selection-type>
   <episode-selection>1,2</episode-selection>
+  <clearances-included type="boolean">true</clearances-included>
   <link rel="self" href="http://movida.example.com/api/rights/13"/>
   <link rel="deal" href="http://movida.example.com/deals/9"/>
   <link rel="licensable" href="http://movida.example.com/title_groups/1"/>
