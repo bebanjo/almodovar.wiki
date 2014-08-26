@@ -19,6 +19,7 @@ This is how a Movida Right looks like:
   <link rel="self" href="https://movida.example.com/rights/4"/>
   <link rel="licensable" href="http://movida.example.com/title_groups/1"/>
   <link rel="deal" href="http://movida.example.com/deals/2"/>
+  <link rel="granted_requirements" href="https://movida.example.com/rights/4/granted_requirements"/>
 </right>
 ```
 
@@ -72,6 +73,7 @@ curl --digest -u robot_user https://movida.example.com/api/deals/2/rights
     <link rel="self" href="https://movida.example.com/rights/4"/>
     <link rel="licensable" href="http://movida.example.com/title_groups/1"/>
     <link rel="deal" href="http://movida.example.com/deals/2"/>
+    <link rel="granted_requirements" href="https://movida.example.com/rights/4/granted_requirements"/>
   </right>
   <right>
     <id type="integer">5</id>
@@ -84,6 +86,7 @@ curl --digest -u robot_user https://movida.example.com/api/deals/2/rights
     <link rel="self" href="https://movida.example.com/rights/5"/>
     <link rel="licensable" href="http://movida.example.com/title_groups/1"/>
     <link rel="deal" href="http://movida.example.com/deals/2"/>
+    <link rel="granted_requirements" href="https://movida.example.com/rights/5/granted_requirements"/>
   </right>
   <right>
     <id type="integer">6</id>
@@ -95,6 +98,7 @@ curl --digest -u robot_user https://movida.example.com/api/deals/2/rights
     <link rel="self" href="https://movida.example.com/rights/6"/>
     <link rel="licensable" href="http://movida.example.com/titles/3"/>
     <link rel="deal" href="http://movida.example.com/deals/2"/>
+    <link rel="granted_requirements" href="https://movida.example.com/rights/5/granted_requirements"/>
   </right>
 </rights>
 ```
@@ -142,6 +146,7 @@ curl --digest -u robot_user https://movida.example.com/api/titles/12/rights
     <clearances-included type="boolean">true</clearances-included>
     <link rel="self" href="https://movida.example.com/api/rights/7"/>
     <link rel="licensable" href="http://movida.example.com/api/titles/12"/>
+    <link rel="granted_requirements" href="https://movida.example.com/rights/7/granted_requirements"/>
   </right>
   <right>
     <id type="integer">8</id>
@@ -151,6 +156,7 @@ curl --digest -u robot_user https://movida.example.com/api/titles/12/rights
     <clearances-included type="boolean">true</clearances-included>
     <link rel="self" href="https://movida.example.com/rights/8"/>
     <link rel="licensable" href="http://movida.example.com/api/titles/12"/>
+    <link rel="granted_requirements" href="https://movida.example.com/rights/8/granted_requirements"/>
   </right>
 </rights>
 ```
@@ -173,6 +179,7 @@ curl --digest -u robot_user https://movida.example.com/rights/6
   <link rel="self" href="https://movida.example.com/rights/6"/>
   <link rel="licensable" href="http://movida.example.com/titles/3"/>
   <link rel="deal" href="http://movida.example.com/deals/2"/>
+  <link rel="granted_requirements" href="https://movida.example.com/rights/6/granted_requirements"/>
 </right>
 ```
 
@@ -217,10 +224,13 @@ Movida will return the full XML of the right just created:
   <link rel="self" href="http://movida.example.com/api/rights/13"/>
   <link rel="deal" href="http://movida.example.com/deals/9"/>
   <link rel="licensable" href="http://movida.example.com/title_groups/1"/>
+  <link rel="granted_requirements" href="https://movida.example.com/rights/13/granted_requirements"/>
 </right>
 ```
 
-A right for a feature or a series can be created the same way, issuing a POST request to that feature or series rights url.
+A right for a feature or a series can be created the same way, issuing a POST request to that feature or series rights url. 
+
+To create granted_requirements for a right refer to the [Movida Resource: Granted Requirement page](https://github.com/bebanjo/almodovar/wiki/Movida-Resource:-Granted-Requirement)
 
 ### Updating a right
 
@@ -256,6 +266,7 @@ As always Movida will return the full XML of the right just updated:
   <link rel="self" href="http://movida.example.com/api/rights/13"/>
   <link rel="deal" href="http://movida.example.com/deals/9"/>
   <link rel="licensable" href="http://movida.example.com/title_groups/1"/>
+  <link rel="granted_requirements" href="https://movida.example.com/rights/13/granted_requirements"/>
 </right>
 ```
 
