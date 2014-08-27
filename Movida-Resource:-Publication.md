@@ -18,8 +18,6 @@ A published Publication looks like this:
 </publication>
 ```
 
-> ***IMPORTANT:*** This resource links cannot be expanded using the [expand option](https://github.com/bebanjo/almodovar/wiki/Movida-API#the-expand-me-some-nodes-trick). If you are interested in use that option with this resource please contact us.
-
 ### GET a list of all Publications of a Scheduling
 
 Publications are accessed via the Scheduling they are related to, as in the example below, through the link identified by the rel="publications" attribute: 
