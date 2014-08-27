@@ -18,6 +18,8 @@ This is how an Asset looks through the API:
 </asset>
 ```
 
+> ***IMPORTANT:*** This resource links can be expanded using the [expand option](https://github.com/bebanjo/almodovar/wiki/Movida-API#the-expand-me-some-nodes-trick).
+
 ### Asset attributes
 
 * **id** (_mandatory_): Movida internal identifier of the asset. It mustn't be supplied in the creation of the asset, because Movida will set this attribute.
