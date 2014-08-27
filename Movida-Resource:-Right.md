@@ -23,6 +23,8 @@ This is how a Movida Right looks like:
 </right>
 ```
 
+> ***NOTE:*** This resource links can be expanded using the [expand option](https://github.com/bebanjo/almodovar/wiki/Movida-API#the-expand-me-some-nodes-trick) except for the granted_requirements link.
+
 ### Right attributes
 
 * **id** (_mandatory_): Movida internal identifier of the right.
