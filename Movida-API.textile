@@ -90,7 +90,7 @@ Of course, you don't have to (in fact, you shouldn't) start from the beginning e
 
 h2. The 'expand me some nodes' trick
 
-> ***NOTE:*** Only those resources/links that support the `expand` option will be highlighted in the documentation. Unless otherwise note in the docs, it should be assumed that any given resource or link doesn't support this functionality. If you are interested in use that option with a specific resource that currently doesn't support it please contact us.
+bq. NOTE: Only those resources/links that support the `expand` option will be highlighted in the documentation. Unless otherwise note in the docs, it should be assumed that any given resource or link doesn't support this functionality. If you are interested in use that option with a specific resource that currently doesn't support it please contact us.
 
 If you get a long schedule and you then need to issue a call to each and every one of them to learn about the title or the series they belong to, it can become a bit cumbersome. That is why we use the 'expand' parameter. We were inspired by this very same trick (stole it) in the Netflix API, and we love it.
 
