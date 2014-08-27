@@ -18,7 +18,7 @@ This is how an Asset looks through the API:
 </asset>
 ```
 
-> ***IMPORTANT:*** This resource links can be expanded using the [expand option](https://github.com/bebanjo/almodovar/wiki/Movida-API#the-expand-me-some-nodes-trick).
+> ***NOTE:*** This resource links can be expanded using the [expand option](https://github.com/bebanjo/almodovar/wiki/Movida-API#the-expand-me-some-nodes-trick).
 
 ### Asset attributes
 
