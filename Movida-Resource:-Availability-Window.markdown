@@ -16,6 +16,8 @@ This is how an Availability Window looks through the API:
 </availability-window>
 ```
 
+> ***NOTE:*** This resource links can be expanded using the [expand option](https://github.com/bebanjo/almodovar/wiki/Movida-API#the-expand-me-some-nodes-trick).
+
 ### GET the list of availability windows of a title
 
 Availability windows are accessed via a Title. Refer to the [[Movida Resource: Title]] page to find out how to access a Title. Inside a Title, one of the related link nodes is the availability windows node, identified by the `rel` attribute. Like here:
