@@ -18,8 +18,6 @@ It has two mandatory attributes:
 - `category`: the type of requirement
 - `value`: the value for that type of requirement
 
-> ***NOTE:*** This resource links can be expanded using the [expand option](https://github.com/bebanjo/almodovar/wiki/Movida-API#the-expand-me-some-nodes-trick).
-
 ### GET the requirements from a Company
 
 In the Root resource, just do a GET to the URL in the `requirements` link:
