@@ -19,7 +19,7 @@ This is how a Deal looks through the API:
 </deal>
 ```
 
-> ***NOTE:*** This resource metadata link cannot be expanded using the expand option. If you are interested in use that option with a specific resource that currently doesn’t support it please contact us.
+> ***NOTE:*** This resource links can be expanded using the [expand option](https://github.com/bebanjo/almodovar/wiki/Movida-API#the-expand-me-some-nodes-trick) except the rights link.
 
 ### GET a list of all deals in the account
 
