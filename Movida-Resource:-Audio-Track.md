@@ -17,8 +17,6 @@ This is how an Audio Track looks like through the API:
  </audio-track>
 ```
 
-> ***NOTE:*** This resource links can be expanded using the [expand option](https://github.com/bebanjo/almodovar/wiki/Movida-API#the-expand-me-some-nodes-trick).
-
 ### GET a list for all audio tracks for a rendition
 
 Audio Tracks are accessed via the Rendition they belong to, as in the example below, through the link identified by the rel="audio_tracks" attribute. Refer to the [[Movida Resource: Rendition]] page to find out how to access a Rendition.  
