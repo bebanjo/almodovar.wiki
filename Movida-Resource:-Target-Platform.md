@@ -15,6 +15,8 @@ In Movida land, a target platform looks like:
 </target-platform>
 ```
 
+> ***NOTE:*** This resource links can be expanded using the [expand option](https://github.com/bebanjo/almodovar/wiki/Movida-API#the-expand-me-some-nodes-trick).
+
 ### GET a List of all target platforms of a resource
 
 Target platforms are accessed via its Content Resource, for example, Image Resource. Refer to the corresponding resource page, i.e. [Movida Resource: Image page](https://github.com/bebanjo/almodovar/wiki/Movida-Resource:-Image) to find out how to access an Image. Inside an Image, one of the related link nodes is the target_platforms node, identified by the `rel` attribute. Like here:
