@@ -16,8 +16,6 @@ This is how a Brand looks through the API:
 </brand>
 ```
 
-> ***IMPORTANT:*** This resource links cannot be expanded using the [expand option](https://github.com/bebanjo/almodovar/wiki/Movida-API#the-expand-me-some-nodes-trick). If you are interested in use that option with this resource please contact us.
-
 ### Brand attributes
 
 * **id** (_mandatory_): Movida internal identifier of the brand. It shouldn't be provided in the creation of the resource, because Movida will assign that value.
