@@ -30,6 +30,8 @@ This is how this very same Scheduling would look through the API:
 </scheduling>
 ```
 
+> ***NOTE:*** This resource links can be expanded using the [expand option](https://github.com/bebanjo/almodovar/wiki/Movida-API#the-expand-me-some-nodes-trick).
+
 ### Accessing Schedulings
 
 Schedulings are accessed via the Schedule of a Platform, Title Group or Title. Refer to the [[Movida Resource: Schedule]] page to find out how to access the Schedule.
