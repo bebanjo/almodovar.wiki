@@ -19,6 +19,8 @@ This is how a Deal looks through the API:
 </deal>
 ```
 
+> ***NOTE:*** This resource metadata link cannot be expanded using the [expand option]. If you are interested in use that option with a specific resource that currently doesn’t support it please contact us.
+
 ### GET a list of all deals in the account
 
 Deals are linked from the root of the API, through the link identified with the `rel=“deals"` attribute:
