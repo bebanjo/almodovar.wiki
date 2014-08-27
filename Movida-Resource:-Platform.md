@@ -16,6 +16,8 @@ In Movida land, a platform looks like this:
 </platform>
 ```
 
+> ***NOTE:*** This resource links can be expanded using the [expand option](https://github.com/bebanjo/almodovar/wiki/Movida-API#the-expand-me-some-nodes-trick).
+
 ### GET a List of all platforms
 
 As you would expect, just do a GET to /api/platforms:
