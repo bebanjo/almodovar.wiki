@@ -14,6 +14,8 @@ In Movida land, an outlet looks like this:
 </outlet>
 ```
 
+> ***NOTE:*** This resource links can be expanded using the [expand option](https://github.com/bebanjo/almodovar/wiki/Movida-API#the-expand-me-some-nodes-trick).
+
 ### GET a List of all outlets
 
 As you would expect, just do a GET to /api/outlets:
