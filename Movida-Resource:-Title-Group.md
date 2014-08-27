@@ -46,6 +46,8 @@ It looks like this:
 </title-group>
 ```
 
+> ***NOTE:*** This resource links can be expanded using the [expand option](https://github.com/bebanjo/almodovar/wiki/Movida-API#the-expand-me-some-nodes-trick)
+
 ### Title Group attributes
 
 * **id** (_mandatory_): Movida internal identifier of the title group. It shouldn't be provided in the creation of the resource, because Movida will assign that value.
