@@ -19,9 +19,6 @@ This is how a Linear Channel looks through the API:
 </linear-channel>
 ```
 
-> ***IMPORTANT:*** This resource links cannot be expanded using the [expand option](https://github.com/bebanjo/almodovar/wiki/Movida-API#the-expand-me-some-nodes-trick). If you are interested in use that option with this resource please contact us.
-
-
 ### GET a list of all linear channels in the current account
 
 Linear channels are linked from the root of the API, through the link identified with the `rel="linear_channels"` attribute:
