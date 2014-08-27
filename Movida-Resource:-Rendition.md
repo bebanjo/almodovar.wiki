@@ -31,6 +31,8 @@ This is how a Rendition looks through the API:
 </rendition>
 ```
 
+> ***NOTE:*** This resource links can be expanded using the [expand option](https://github.com/bebanjo/almodovar/wiki/Movida-API#the-expand-me-some-nodes-trick).
+
 ### GET a list for all Renditions for an Asset
 
 Renditions are accessed via the Asset they belong to, as in the example below, through the link identified by the rel="renditions" attribute: 
