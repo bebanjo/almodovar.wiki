@@ -20,8 +20,6 @@ This is how a Linear Scheduling looks like in the API:
 </linear-scheduling>
 ```
 
-> ***IMPORTANT:*** This resource links cannot be expanded using the [expand option](https://github.com/bebanjo/almodovar/wiki/Movida-API#the-expand-me-some-nodes-trick). If you are interested in use that option with this resource please contact us.
-
 ### GET the list of all the Linear Schedulings of a Channel
 
 Linear Schedulings are accessed from the [Linear Channel][1] they are related to through the link identified as `rel="linear_schedulings"`:
