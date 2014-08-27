@@ -61,3 +61,5 @@ Would yield something like:
   <link href="https://movida.example.com/api/titles/578" rel="title"></link>
 </schedule>
 ```
+
+> ***NOTE:*** This resource links can be expanded using the [expand option](https://github.com/bebanjo/almodovar/wiki/Movida-API#the-expand-me-some-nodes-trick).
