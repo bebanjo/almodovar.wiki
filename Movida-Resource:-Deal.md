@@ -1,4 +1,4 @@
-**Disclaimer: deals `updated-at` attribute (see below) it's a feature in progress and not publicly released yet**
+**Disclaimer: deals `starts`, `ends`, `updated-at` attributes (see below) are in progress and not publicly released yet**
 
 ### Introduction
 
@@ -12,10 +12,13 @@ This is how a Deal looks through the API:
   <name>Marvel Deal 2013</name>
   <external-id>Marvel2013</external-id>
   <right-type>archive</right-type>
-  <updated-at type='timestamp'>2014-10-26T04:47:09Z</updated-at>
-  <link rel="self" href="https://movida.example.com/deals/123"/>
-  <link rel="rights" href="https://movida.example.com/deals/123/rights"/>
-  <link rel="metadata" href="https://movida.example.com/deals/123/metadata"/>
+  <starts type="date">2010-10-10</starts>
+  <ends type="date">2011-10-31</ends>
+  <link href="https://staging-movida.bebanjo.net/api/deals/615" rel="self"/>
+  <link href="https://staging-movida.bebanjo.net/api/deals/615/rights" rel="rights"/>
+  <link href="https://staging-movida.bebanjo.net/api/deals/615/metadata" rel="metadata"/>
+  <link href="https://staging-movida.bebanjo.net/api/licensors/114" rel="licensor"/>
+  <link href="https://staging-movida.bebanjo.net/api/deals/615/granted_requirements" rel="granted_requirements"/>
 </deal>
 ```
 
