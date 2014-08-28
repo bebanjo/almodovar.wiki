@@ -12,13 +12,13 @@ This is how a Deal looks through the API:
   <name>Marvel Deal 2013</name>
   <external-id>Marvel2013</external-id>
   <right-type>archive</right-type>
-  <starts type="date">2010-10-10</starts>
-  <ends type="date">2011-10-31</ends>
+  <starts type="date">2014-10-10</starts>
+  <ends type="date">2015-10-31</ends>
   <link href="https://staging-movida.bebanjo.net/api/deals/615" rel="self"/>
   <link href="https://staging-movida.bebanjo.net/api/deals/615/rights" rel="rights"/>
   <link href="https://staging-movida.bebanjo.net/api/deals/615/metadata" rel="metadata"/>
   <link href="https://staging-movida.bebanjo.net/api/licensors/114" rel="licensor"/>
-  <link href="https://staging-movida.bebanjo.net/api/deals/615/granted_requirements" rel="granted_requirements"/>
+  <link rel="granted_requirements" href="https://movida.example.com/deals/2/granted_requirements"/>
 </deal>
 ```
 
@@ -49,20 +49,26 @@ Following that link, we can fetch the list of deals in the current account.
     <name>Marvel Deal 2013</name>
     <external-id>Marvel2013</external-id>
     <right-type>archive</right-type>
+    <starts type="date">2014-10-10</starts>
+    <ends type="date">2015-10-31</ends>
     <updated-at type='timestamp'>2014-10-26T04:47:09Z</updated-at>
     <link rel="self" href="https://movida.example.com/deals/2"/>
     <link rel="rights" href="https://movida.example.com/deals/2/rights"/>
     <link rel="metadata" href="https://movida.example.com/deals/2/metadata"/>
+    <link rel="granted_requirements" href="https://movida.example.com/deals/2/granted_requirements"/>
   </deal>
   <deal>
     <id type="integer">4</id>
     <name>Supply License #1 : A3MI </name>
     <external-id></external-id>
     <right-type>archive</right-type>
+    <starts type="date">2014-06-10</starts>
+    <ends type="date">2015-07-01</ends>
     <updated-at type='timestamp'>2014-10-26T04:47:09Z</updated-at>
     <link rel="self" href="https://movida.example.com/deals/4"/>
     <link rel="rights" href="https://movida.example.com/deals/4/rights"/>
     <link rel="metadata" href="https://movida.example.com/deals/4/metadata"/>
+    <link href="https://movida.example.com/deals/47/granted_requirements" rel="granted_requirements"/>
   </deal>
 </deals>
 ```
@@ -84,10 +90,13 @@ $ curl --digest -u robot_user http://movida.example.com/api/deals?external_id=Ma
     <name>Marvel Deal 2013</name>
     <external-id>Marvel2013</external-id>
     <right-type>archive</right-type>
+    <starts type="date">2014-06-10</starts>
+    <ends type="date">2015-07-01</ends>
     <updated-at type='timestamp'>2014-10-26T04:47:09Z</updated-at>
     <link rel="self" href="https://movida.example.com/deals/2"/>
     <link rel="rights" href="https://movida.example.com/deals/2/rights"/>
     <link rel="metadata" href="https://movida.example.com/deals/2/metadata"/>
+    <link rel="granted_requirements" href="https://movida.example.com/deals/2/granted_requirements"/>
   </deal>
 </deals>
 ```
@@ -105,10 +114,13 @@ Just do a GET to the URI of the Deal (the one in the attribute `rel="self"`):
   <name>Marvel Deal 2013</name>
   <external-id>Marvel2013</external-id>
   <right-type>archive</right-type>
+  <starts type="date">2014-06-10</starts>
+  <ends type="date">2015-07-01</ends>
   <updated-at type='timestamp'>2014-10-26T04:47:09Z</updated-at>
   <link rel="self" href="https://movida.example.com/deals/2"/>
   <link rel="rights" href="https://movida.example.com/deals/2/rights"/>
   <link rel="metadata" href="https://movida.example.com/deals/2/metadata"/>
+  <link rel="granted_requirements" href="https://movida.example.com/deals/2/granted_requirements"/>
 </deal>
 ```
 
@@ -118,6 +130,8 @@ Just do a GET to the URI of the Deal (the one in the attribute `rel="self"`):
 * **name** (_mandatory_): the name of the deal.
 * **external-id** (_optional_): the identifier of the deal in the external system.
 * **right-type** (_mandatory_): the type of the rights the deal is composed of. Possible values are "archive" and "catchup".
+* **starts** (__optional_): For archive deals, the date from which, the deal applies.
+* **ends** (__optional_): For archive deals, the date until which, the deal applies.
 * **updated-at** (_mandatory_): a timestamp indicating when the deal has been updated for the last time, in ISO8601 format. A deal is considered updated when:
   * Any attribute of the deal is changed
   * Any granted requirement is added to, updated or removed from the deal
