@@ -18,11 +18,11 @@ This is how a Deal looks through the API:
   <link href="https://staging-movida.bebanjo.net/api/deals/615/rights" rel="rights"/>
   <link href="https://staging-movida.bebanjo.net/api/deals/615/metadata" rel="metadata"/>
   <link href="https://staging-movida.bebanjo.net/api/licensors/114" rel="licensor"/>
-  <link rel="granted_requirements" href="https://movida.example.com/deals/2/granted_requirements"/>
+  <link href="https://movida.example.com/deals/2/granted_requirements" rel="granted_requirements"/>
 </deal>
 ```
 
-> ***NOTE:*** This resource links can be expanded using the [expand option](https://github.com/bebanjo/almodovar/wiki/Movida-API#the-expand-me-some-nodes-trick) except the rights link.
+> ***NOTE:*** This resource links can be expanded using the [expand option](https://github.com/bebanjo/almodovar/wiki/Movida-API#the-expand-me-some-nodes-trick) except the rights, licensor and granted_requirements links.
 
 ### GET a list of all deals in the account
 
