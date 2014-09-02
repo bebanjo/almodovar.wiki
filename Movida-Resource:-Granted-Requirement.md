@@ -1,7 +1,5 @@
 ### Introduction
 
-*Note: Granted Requirements for Rights are currently under development and will be released soon*
-
 The Granted Requirement resource is used to specify the platform requirements a given blackout or right applies to. A given blackout or right will affect to those platforms having all the requirements specified in the granted requirements of the blackout/right.
 
 In Movida, a Granted Requirement will look like this:
