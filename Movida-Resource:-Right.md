@@ -1,7 +1,5 @@
 ### Introduction
 
-*Note: accessing and creating rights through a feature or series is currently under development and will be released soon*
-
 Movida Rights represent the time window in which a content can be displayed. They apply on a feature or a series and they might be part of a Deal or not.
 
 This is how a Movida Right looks like:
