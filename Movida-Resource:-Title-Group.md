@@ -24,7 +24,7 @@ It looks like this (notice the `title-group-type`):
 </title-group>
 ```
 
-> ***NOTE:*** This resource links can be expanded using the [expand option](https://github.com/bebanjo/almodovar/wiki/Movida-API#the-expand-me-some-nodes-trick) except the blackouts link.
+> ***NOTE:*** This resource links can be expanded using the [expand option](https://github.com/bebanjo/almodovar/wiki/Movida-API#the-expand-me-some-nodes-trick) except the blackouts and rights links.
 
 #### Collection (`title_group`) 
 
