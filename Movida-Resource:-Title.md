@@ -25,7 +25,7 @@ It looks like this:
 </title>
 ```
 
-> ***NOTE:*** This resource links can be expanded using the [expand option](https://github.com/bebanjo/almodovar/wiki/Movida-API#the-expand-me-some-nodes-trick) except blackouts, trailers and promoted_content links.
+> ***NOTE:*** This resource links can be expanded using the [expand option](https://github.com/bebanjo/almodovar/wiki/Movida-API#the-expand-me-some-nodes-trick) except blackouts, rights, trailers and promoted_content links.
 
 As you can see, a title has a schedule (which will contain all of the instances of that title in any of the available VoD platforms), and it also references its "series", its "licensor", its "metadata", its "images", and, if it's a feature, it's "blackouts" and it's "trailers". If the title has a `title-type` of "trailer" it can also have a link to the title it promotes with a `rel` of "promoted_content".
 
