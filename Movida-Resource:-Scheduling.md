@@ -27,10 +27,11 @@ This is how this very same Scheduling would look through the API:
   <link href="https://movida.example.com/api/platforms/1" rel="platform"/>
   <link href="https://movida.example.com/api/schedulings/23816/publications" rel="publications"/>
   <link href="https://movida.example.com/api/schedulings/23816/workflow" rel="workflow">
+  <link href="https://movida.example.com/api/schedulings/23816/metadata" rel="metadata">
 </scheduling>
 ```
 
-> ***NOTE:*** This resource links can be expanded using the [expand option](https://github.com/bebanjo/almodovar/wiki/Movida-API#the-expand-me-some-nodes-trick).
+> ***NOTE:*** This resource links can be expanded using the [expand option](https://github.com/bebanjo/almodovar/wiki/Movida-API#the-expand-me-some-nodes-trick), except the metadata link.
 
 ### Accessing Schedulings
 
@@ -106,6 +107,7 @@ $ curl --digest -u robot_user "https://movida.example.com/api/schedulings/23816"
   <link href="https://movida.example.com/api/platforms/1" rel="platform"/>
   <link href="https://movida.example.com/api/schedulings/23816/publications" rel="publications"/>
   <link href="https://movida.example.com/api/schedulings/23816/workflow" rel="workflow">
+  <link href="https://movida.example.com/api/schedulings/23816/metadata" rel="metadata">
 </scheduling>
 ```
 
@@ -197,6 +199,7 @@ As always Movida will return the full XML of the scheduling just updated:
   <link href="https://movida.example.com/api/platforms/1" rel="platform"/>
   <link href="https://movida.example.com/api/schedulings/23816/publications" rel="publications"/>
   <link href="https://movida.example.com/api/schedulings/23816/workflow" rel="workflow">
+  <link href="https://movida.example.com/api/schedulings/23816/metadata" rel="metadata">
 </scheduling>
 ```
 
@@ -214,7 +217,7 @@ When a scheduling is deleted, if it had a workflow associated, this will be also
 
 ### Deprecated assets link.
 
-Some accounts will show two assets links.  
+Some accounts will show two assets links.
 
 ```xml
 <scheduling>
