@@ -51,11 +51,11 @@ This is the status of a specific asset. It can be in one of these 4 states:
   _(The sent status is read-only, it cannot be set using the API)_
   _(Not yet available in production)_
 
-h3. Progress
+h3. Progress (Optional)
 
 _Integer: Read/Write_
 
-A value from 0-100 indicating when the asset is pending, it's progress of being received. 
+A value from 0-100 indicating when the asset is pending, it's progress in the way of being received. It's optional, so if there's no progress associated with the asset, this attribute will not be displayed in the XML.
 
 h2. Resources of an Asset
 
