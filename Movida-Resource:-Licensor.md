@@ -7,6 +7,7 @@ A Licensor of a given Title is normally the rights owner, the company who is lic
   <id type="integer">5</id>
   <name>Disney</name>
   <link rel="self" href="https://movida.example.com/api/licensors/5"/>
+  <link rel="titles" href="https://movida.example.com/api/licensors/5/titles"/>
 </licensor>
 ```
 
@@ -25,16 +26,19 @@ Which would return:
     <id type="integer">3</id>
     <name>- No licensor -</name>
     <link rel="self" href="http://movida.example.com/api/licensors/3"/>
+    <link rel="titles" href="http://movida.example.com/api/licensors/3/titles"/>
   </licensor>
   <licensor>
     <id type="integer">5</id>
     <name>Disney</name>
     <link rel="self" href="http://movida.example.com/api/licensors/5"/>
+    <link rel="titles" href="http://movida.example.com/api/licensors/5/titles"/>
   </licensor>
   <licensor>
     <id type="integer">4</id>
     <name>Warner Brothers</name>
     <link rel="self" href="http://movida.example.com/api/licensors/4"/>
+    <link rel="titles" href="http://movida.example.com/api/licensors/4/titles"/>
   </licensor>
 </licensors>
 ```
@@ -56,6 +60,7 @@ Which would return:
     <id type="integer">5</id>
     <name>Disney</name>
     <link rel="self" href="http://movida.example.com/api/licensors/5"/>
+    <link rel="titles" href="http://movida.example.com/api/licensors/5/titles"/>
   </licensor>
 </licensors>
 ```
@@ -85,5 +90,6 @@ Which will return the XML of the newly created licensor:
   <id type="integer">6</id>
   <name>Paramount</name>
   <link rel="self" href="http://movida.example.com/api/licensors/6"/>
+  <link rel="self" href="http://movida.example.com/api/licensors/6/titles"/>
 </licensor>
 ```
