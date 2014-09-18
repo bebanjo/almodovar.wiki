@@ -120,6 +120,61 @@ Which would filter by the passed external_id like:
 </titles>
 ```
 
+### GET A list of all titles for a licensor 
+
+To returns a list of all titles for a licensor, it would go like this:
+
+```
+$ curl --digest -u robot_user http://movida.example.com/api/licensors/1/titles
+```
+
+And would yield something like:
+
+```xml
+<?xml version='1.0' encoding='utf-8' ?>
+<titles type='array'>
+  <total-entries>2</total-entries>
+  <title>
+    <id type="integer">73</id>
+    <title>E01, Episode 1</title>
+    <name>Episode 1</name>
+    <episode-number type="integer">1</episode-number>
+    <external-id>C5147630001</external-id>
+    <title-type>episode</title-type>
+    <tags>Drama,Action</tags>
+    <link href="http://movida.example.com/api/titles/73" rel="self"/>
+    <link href="http://movida.example.com/api/titles/73/schedule" rel="schedule"/>
+    <link href="http://movida.example.com/api/titles/73/availability_windows" rel="availability_windows"/>
+    <link href="http://movida.example.com/api/title_groups/41" rel="series"/>
+    <link href="http://movida.example.com/api/licensors/1" rel="licensor"/>
+    <link href="http://movida.example.com/api/titles/73/images" rel="images"/>
+    <link href="http://movida.example.com/api/titles/73/metadata" rel="metadata"/>
+  </title>
+  <title>
+    <id type="integer">30391</id>
+    <title>The Green Lantern</title>
+    <name>The Green Lantern</name>
+    <external-id>C5150630007</external-id>
+    <title-type>feature</title-type>
+    <tags>Drama,Action</tags>
+    <link href="http://movida.example.com/api/titles/30391" rel="self"/>
+    <link href="http://movida.example.com/api/titles/30391/schedule" rel="schedule"/>
+    <link href="http://movida.example.com/api/titles/30391/availability_windows" rel="availability_windows"/>
+    <link href="http://movida.example.com/api/licensors/1" rel="licensor"/>
+    <link href="http://movida.example.com/api/titles/30391/images" rel="images"/>
+    <link href="http://movida.example.com/api/titles/30391/metadata" rel="metadata"/>
+  </title>
+</titles>
+```
+
+Note that this is a paginated endpoint for the Title resource. By default, only 50 Titles will be included in each page but you can override this default by using the per_page parameter described in the next section. The total-entries attribute will indicate the total number of entries and the links rel="next" and rel="prev" should be used to get the next and the previous pages so you can navigate for all the Titles for a licensor.
+
+Accepted Parameters
+
+You can filter the list of Titles returned using the following parameters:
+
+per_page – Number of elements returned in each page. The maximum value allowed is 200 and the default is 50.
+
 ### GET a specific title
 
 This is a good way to recover information about a specific title. We recommend that you use its full URL as the ID that you store in your systems, if you ever need to re-access it. Following the previous example:
