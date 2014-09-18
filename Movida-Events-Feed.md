@@ -140,6 +140,7 @@ Currently the supported event types are:
 * scheduling_created
 * scheduling_updated
 * scheduling_deleted
+* scheduling_metadata_updated
 * publication_created
 * asset_updated
 * asset_metadata_updated
