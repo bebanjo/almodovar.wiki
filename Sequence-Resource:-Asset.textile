@@ -7,6 +7,7 @@ h2. Introduction
 bc. <asset>
   <type-name>feature_film</type-name>
   <status>pending</status>
+  <progress type="integer">80</progress>
   <link href="https://sequence.example.com/api/work_areas/10/jobs/27188/assets/44804" rel="self"></link>
   <link href="https://sequence.example.com/api/work_areas/10/jobs/27188" rel="job"></link>
 </asset>
@@ -49,6 +50,12 @@ This is the status of a specific asset. It can be in one of these 4 states:
 * *sent*: When an asset has been generated and its delivery has been notified, the status turns to 'sent'. An asset with this status should be considered completed (it will appear as checked in the UI).
   _(The sent status is read-only, it cannot be set using the API)_
   _(Not yet available in production)_
+
+h3. Progress
+
+_Integer: Read/Write_
+
+A value from 0-100 indicating when the asset is pending, it's progress of being received. 
 
 h2. Resources of an Asset
 
