@@ -90,6 +90,6 @@ Which will return the XML of the newly created licensor:
   <id type="integer">6</id>
   <name>Paramount</name>
   <link rel="self" href="http://movida.example.com/api/licensors/6"/>
-  <link rel="self" href="http://movida.example.com/api/licensors/6/titles"/>
+  <link rel="titles" href="http://movida.example.com/api/licensors/6/titles"/>
 </licensor>
 ```
