@@ -88,7 +88,7 @@ And would yield something like:
 
 ### Accepted Parameters
 
-*external_id* - You can filter the list of titles by passing in an external_id. Because Movida was designed to integrate with external content management system, it has an attribute called 'external_id' for every series and every title. This attribute can be used to store the ID of that specific item in an external system.
+* **external_id** - You can filter the list of titles by passing in an external_id. Because Movida was designed to integrate with external content management system, it has an attribute called 'external_id' for every series and every title. This attribute can be used to store the ID of that specific item in an external system.
 
 If you needed to access a title by external_id, you can do so by passing the parameter external_id to the list of titles, like this:
 
@@ -169,11 +169,11 @@ And would yield something like:
 
 Note that this is a paginated endpoint for the Title resource. By default, only 50 Titles will be included in each page but you can override this default by using the per_page parameter described in the next section. The total-entries attribute will indicate the total number of entries and the links rel="next" and rel="prev" should be used to get the next and the previous pages so you can navigate for all the Titles for a licensor.
 
-Accepted Parameters
+### Accepted Parameters
 
 You can filter the list of Titles returned using the following parameters:
 
-per_page – Number of elements returned in each page. The maximum value allowed is 200 and the default is 50.
+* **per_page** – Number of elements returned in each page. The maximum value allowed is 200 and the default is 50.
 
 ### GET a specific title
 
