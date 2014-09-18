@@ -86,7 +86,7 @@ And would yield something like:
 </titles>
 ```
 
-#### Accepted Parameters
+### Accepted Parameters
 
 *external_id* - You can filter the list of titles by passing in an external_id. Because Movida was designed to integrate with external content management system, it has an attribute called 'external_id' for every series and every title. This attribute can be used to store the ID of that specific item in an external system.
 
