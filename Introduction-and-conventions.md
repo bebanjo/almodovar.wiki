@@ -156,6 +156,10 @@ We kindly ask you to be reasonable when retrying. There´s no point in sending a
 
 Please note that you shouldn´t retry 4xx errors. Those are caused because something is wrong with the request, meaning that any retry will always fail again. So, if you decide to implement a retry mechanism, please make sure to only do it for 5xx errors.
 
+### Backwards compatibility
+
+Our API is in constant evolution. Developers who use our APIs can assume their software will continue working while we add new features, provided that **new nodes might be added** to any of the XML representations of our API resources. We commit to not remove information, change its format, or the way it's accessed, unless previously agreed with all our integrators.
+
 [1]:Introduction-and-conventions#dealing-with-errors-and-retrying
 [2]:Introduction-and-conventions#authentication
 [3]:Introduction-and-conventions#conventions
