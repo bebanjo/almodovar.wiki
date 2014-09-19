@@ -93,3 +93,7 @@ Which will return the XML of the newly created licensor:
   <link rel="titles" href="http://movida.example.com/api/licensors/6/titles"/>
 </licensor>
 ```
+
+### The **titles** resource
+
+Notice that each Licensor has a `titles` link, following that link will retrieve all of the Titles for that Licensor. Please note that the titles resource for a Licensor is paginated.
