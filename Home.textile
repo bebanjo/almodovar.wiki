@@ -1,4 +1,4 @@
-Home of the BeBanjo APIs and their faithful ruby client, Almodovar. 
+Home of the BeBanjo APIs and their faithful Ruby client, Almodovar. 
 
 If you are new to our APIs, you should first read the [[Introduction and Conventions]] page to learn about the principles and conventions behind them. If you know about these already, you can jump straight to: 
 
