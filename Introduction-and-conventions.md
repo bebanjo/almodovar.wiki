@@ -35,13 +35,19 @@ where [https://movida.example.com](https://movida.example.com) is the url of the
 
 You should be prompted for a password. Enter it, and if you authenticated correctly, the response should be a valid XML.
 
+### Nonce re-using
+
+Digest Authentication requires a [negotiation with the server to obtain a valid Nonce token](http://tools.ietf.org/html/rfc2617#section-3.2.1). This negotiation makes the communications slower because clientes need to duplicate the requests. In order to leverage the communication and improve the performance our applications support Nonce token re-using for a period of 5 minutes. This way, a valid Nonce obtained from the server can be used during 5 minutes without having to negotiate a new one.
+
+This duration of 5 minutes is a value that we are not planning to change, but in order to make your integration more resilient you could probably implement a fall-back mechanism when using a cached Nonce to automatically get a new one when it has expired.
+
 ## Conventions
 
 BeBanjo’s APIs currently return XML and setting an `Accept: application/xml` header in any request made to the APIs is **required**.
 
 All XML elements returned will carry its type as an attribute, except strings. So if there is no “type” attribute on a node, then it is either a string or a single node with children.
 
-Available types are: array, integer, date, datetime and document
+Available types are: array, integer, date, datetime, duration, boolean and document.
 
 ```xml
 <?xml version='1.0' encoding='utf-8' ?>
