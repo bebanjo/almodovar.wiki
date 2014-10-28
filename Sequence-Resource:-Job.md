@@ -108,6 +108,54 @@ If you're using BeBanjo's Movida or Metadata, your jobs in Sequence will link to
 
 > Please note that there can be a small delay before the Job resource is updated with its corresponding Title link after the Job is created via the Send to Sequence process in Movida; the Title link is also available in the linked Scheduling resource.
 
+## Getting a list of Jobs
+
+In order to get the jobs of a Work Area, it is necessary to GET the jobs from the link "jobs" in the Work Area. Here is an example with curl:
+
+```bash
+curl --digest -u robot_user https://sequence.example.com/api/work_areas/10/jobs
+```
+
+And would yield something like:
+
+```xml
+<jobs type="array">
+  <job>
+    <name>Mulholland Drive</name>
+    <due-date>2010-12-31</due-date>
+    <ends-at>2011-01-31</ends-at>
+    <template>Ingest</template>
+    <licensor-name>Miramax</licensor-name>
+    <tag-list>Drama, Surreal</tag-list>
+  </job>
+  <job>
+    <name>Lord of The Rings</name>
+    <due-date>2010-10-31</due-date>
+    <ends-at>2011-01-31</ends-at>
+    <template>Ingest</template>
+    <licensor-name>Miramax</licensor-name>
+    <tag-list>Action</tag-list>
+  </job>
+</jobs>
+```
+
+### Accepted Parameters
+
+* **filter** - You can filter the list of jobs by passing in a filter. Valid values for the filter attribute are:
+  * problematic
+  * pending
+  * ready
+  * not_completed
+  * completed
+  * not_received
+  * received
+
+If you needed to filter the jobs by any of the filters above you, you need to provide the `filter` parameter:
+
+```
+curl --digest -u robot_user https://sequence.example.com/api/work_areas/10/jobs?filter=problematic
+```
+
 ## Creating a Job
 
 In order to create a Job, it is necessary to POST a Job XML to the Jobs URL of a given "Work Area". Let's say we want to create a JOB in a Work Area with id 10, we would post to a URL like the following:
@@ -129,7 +177,7 @@ The optional attributes are:
 Here is an example with curl:
 
 ```bash
-curl --digest -u robot_user -H "Content-Type: application/xml" -d @job.xml https://sequence.example.com/api/work_areas/10/jobs
+curl --digest -u robot_user -X POST -H "Content-Type: application/xml" -d @job.xml https://sequence.example.com/api/work_areas/10/jobs
 ```
 
 This line would issue a POST request to the URL specified at the end using digest authentication. It is also setting the HTTP header "Content-Type: application/xml" (required) and is sending the contents of the file "job.xml" as the body of the request. This is what the body of the POST request should look like:
