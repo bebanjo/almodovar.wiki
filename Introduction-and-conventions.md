@@ -68,7 +68,7 @@ Available types are: array, integer, date, datetime, duration, boolean and docum
 
 There is always one level of depth within each resource (i.e. a ‘scheduling’), so that you can always find its attributes directly underneath its node, except when the type is ‘document’ - in this case it can hold a free form XML, which may vary in its format and depth (see ‘Movida Resource Metadata’ for an example)
 
-Relationships with other resources are declared via the “link” tags, which enables…
+Relationships with other resources are declared via the “link” tags, which enables Autodiscovery and Navigability.
 
 ### Operations
 
