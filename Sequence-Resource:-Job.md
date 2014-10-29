@@ -142,13 +142,14 @@ And would yield something like:
 ### Accepted Parameters
 
 * **filter** - You can filter the list of jobs by passing in a filter. Valid values for the filter attribute are:
-  * problematic
-  * pending
-  * ready
-  * not_completed
-  * completed
-  * not_received
-  * received
+  * **ready** - Jobs returned will have all assets marked as received and all tasks completed
+  * **pending** - Jobs returned will have either assets not received, or some tasks pending.
+  * **completed** - Jobs returned will have all of their tasks completed, independently of their assets status
+  * **not_completed** - Jobs returned will have at least some task pending, independently of their assets status
+  * **received** - Jobs returned will have all assets received, independently of task status.
+  * **not_received** - Jobs returned will have at least some asset pending, independently of task status. 
+  * **problematic** - Jobs returned will have active problems
+  * **not_problematic** - Jobs returned will not have active problems
 
 If you needed to filter the jobs by any of the filters above you, you need to provide the `filter` parameter:
 
