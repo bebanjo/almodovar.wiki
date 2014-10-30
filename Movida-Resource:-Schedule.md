@@ -62,4 +62,8 @@ Would yield something like:
 </schedule>
 ```
 
-> ***NOTE:*** This resource links can be expanded using the [expand option](https://github.com/bebanjo/almodovar/wiki/Movida-API#the-expand-me-some-nodes-trick).
+> ***NOTE:*** This resource links can be expanded using the [expand option](https://github.com/bebanjo/almodovar/wiki/Movida-API#the-expand-me-some-nodes-trick), except for the case of the full schedule (`/api/schedule/`), where expansion of the `schedulings` link is disabled:
+
+```xml
+<link href="https://staging-movida.bebanjo.net/api/schedule/schedulings" rel="schedulings"/>
+``` 
