@@ -33,15 +33,6 @@ And finally, from a title:
 ```
 Notice how, in each case, it references its "scope"; whether you are looking at the schedule of a platform, a title or a title group.
 
-Also if you would want to browse the whole schedule for many platforms at once, you would be able to do it from the root resource (https://movida.bebanjo.net/api/schedule). This time, the schedule is not scoped like in the examples above.
-
-```xml
-<?xml version="1.0" encoding="UTF-8"?>
-<schedule>
-  <link rel="schedulings" href="https://staging-movida.bebanjo.net/api/schedule/schedulings"/>
-</schedule>
-```
-
 Most of the time you access the Schedule it will be to take a look at its 'Schedulings'. Remember you can use the 'expand' parameter in the same request to obtain the 'Schedulings' in the same response.
 
 ```
@@ -62,8 +53,39 @@ Would yield something like:
 </schedule>
 ```
 
-> ***NOTE:*** This resource links can be expanded using the [expand option](https://github.com/bebanjo/almodovar/wiki/Movida-API#the-expand-me-some-nodes-trick), except for the case of the full schedule (`/api/schedule/`), where expansion of the `schedulings` link is disabled:
+> ***NOTE:*** This resource links can be expanded using the [expand option](https://github.com/bebanjo/almodovar/wiki/Movida-API#the-expand-me-some-nodes-trick)
+
+### Browsing all schedules at once
+
+Also if you would want to browse the whole schedule for many platforms at once, you would be able to do it from the root resource (https://movida.bebanjo.net/api/schedule). This time, the schedule is not scoped like in the examples above.
+
+```xml
+<?xml version="1.0" encoding="UTF-8"?>
+<schedule>
+  <link rel="schedulings" href="https://staging-movida.bebanjo.net/api/schedule/schedulings"/>
+</schedule>
+```
+
+However, when browsing the schedule, it's *not possibe to expand in the same request its schedulings*.
 
 ```xml
 <link href="https://staging-movida.bebanjo.net/api/schedule/schedulings" rel="schedulings"/>
 ``` 
+
+To see all the schedule's schedulings, you would to issue a new request to the schedulings link. And its response, *unlike with titles, title_groups, or platforms' schedules*, will be paginated:
+
+```
+$ curl --digest -u bapi http://movida.example.com/api/schedule/schedulings
+```
+
+```xml
+<?xml version="1.0" encoding="UTF-8"?>
+<schedulings type="array">
+  <total-entries>125000</total-entries>
+  <link href="https://staging-movida.bebanjo.net/api/schedule/schedulings?after=12345" rel="next"/>
+  <scheduling>
+    ...
+  </scheduling>
+  ...
+</schedulings>
+```
