@@ -130,8 +130,8 @@ Just do a GET to the URI of the Deal (the one in the attribute `rel="self"`):
 * **name** (_mandatory_): the name of the deal.
 * **external-id** (_optional_): the identifier of the deal in the external system.
 * **right-type** (_mandatory_): the type of the rights the deal is composed of. Possible values are "archive" and "catchup".
-* **starts** (__optional_): For archive deals, the date from which, the deal applies.
-* **ends** (__optional_): For archive deals, the date until which, the deal applies.
+* **starts** (_optional_): For archive deals, the date from which, the deal applies.
+* **ends** (_optional_): For archive deals, the date until which, the deal applies.
 * **updated-at** (_read_only_): a timestamp indicating when the deal has been updated for the last time, in ISO8601 format. A deal is considered updated when:
   * Any attribute of the deal is changed
   * Any granted requirement is added to, updated or removed from the deal
