@@ -122,7 +122,7 @@ And would yield something like:
 <jobs type="array">
   <job>
     <name>Mulholland Drive</name>
-    <due-date>2010-12-31</due-date>
+    <due-date type='date'>2010-12-31</due-date>
     <ends-at>2011-01-31</ends-at>
     <template>Ingest</template>
     <licensor-name>Miramax</licensor-name>
@@ -130,7 +130,7 @@ And would yield something like:
   </job>
   <job>
     <name>Lord of The Rings</name>
-    <due-date>2010-10-31</due-date>
+    <due-date type='date'>2010-10-31</due-date>
     <ends-at>2011-01-31</ends-at>
     <template>Ingest</template>
     <licensor-name>Miramax</licensor-name>
@@ -186,7 +186,7 @@ This line would issue a POST request to the URL specified at the end using diges
 ```xml
 <job>
   <name>Mulholland Drive</name>
-  <due-date>2010-12-31</due-date>
+  <due-date type='date'>2010-12-31</due-date>
   <ends-at>2011-01-31</ends-at>
   <template>Ingest</template>
   <licensor-name>Miramax</licensor-name>
@@ -229,7 +229,7 @@ This is what the body of the request would contain:
 ```xml
 <job>
   <name>Mulholland Dr.</name>
-  <due-date>2011-01-01</due-date>
+  <due-date type='date'>2011-01-01</due-date>
 </job>
 ```
 
