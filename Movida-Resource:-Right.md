@@ -75,6 +75,7 @@ curl --digest -u robot_user https://movida.example.com/api/deals/2/rights
     <link rel="licensable" href="http://movida.example.com/title_groups/1"/>
     <link rel="deal" href="http://movida.example.com/deals/2"/>
     <link rel="granted_requirements" href="https://movida.example.com/rights/4/granted_requirements"/>
+    <link rel="specific_platforms" href="https://movida.example.com/rights/4/specific_platforms"/>
   </right>
   <right>
     <id type="integer">5</id>
@@ -88,6 +89,7 @@ curl --digest -u robot_user https://movida.example.com/api/deals/2/rights
     <link rel="licensable" href="http://movida.example.com/title_groups/1"/>
     <link rel="deal" href="http://movida.example.com/deals/2"/>
     <link rel="granted_requirements" href="https://movida.example.com/rights/5/granted_requirements"/>
+    <link rel="specific_platforms" href="https://movida.example.com/rights/5/specific_platforms"/>
   </right>
   <right>
     <id type="integer">6</id>
@@ -99,7 +101,8 @@ curl --digest -u robot_user https://movida.example.com/api/deals/2/rights
     <link rel="self" href="https://movida.example.com/rights/6"/>
     <link rel="licensable" href="http://movida.example.com/titles/3"/>
     <link rel="deal" href="http://movida.example.com/deals/2"/>
-    <link rel="granted_requirements" href="https://movida.example.com/rights/5/granted_requirements"/>
+    <link rel="granted_requirements" href="https://movida.example.com/rights/6/granted_requirements"/>
+    <link rel="specific_platforms" href="https://movida.example.com/rights/6/specific_platforms"/>
   </right>
 </rights>
 ```
@@ -148,7 +151,7 @@ curl --digest -u robot_user https://movida.example.com/api/titles/12/rights
     <link rel="self" href="https://movida.example.com/api/rights/7"/>
     <link rel="licensable" href="http://movida.example.com/api/titles/12"/>
     <link rel="granted_requirements" href="https://movida.example.com/rights/7/granted_requirements"/>
-    <link rel="rights" href="https://movida.example.com/rights/7/rights"/>
+    <link rel="specific_platforms" href="https://movida.example.com/rights/7/specific_platforms"/>
   </right>
   <right>
     <id type="integer">8</id>
@@ -159,7 +162,7 @@ curl --digest -u robot_user https://movida.example.com/api/titles/12/rights
     <link rel="self" href="https://movida.example.com/rights/8"/>
     <link rel="licensable" href="http://movida.example.com/api/titles/12"/>
     <link rel="granted_requirements" href="https://movida.example.com/rights/8/granted_requirements"/>
-    <link rel="rights" href="https://movida.example.com/rights/8/rights"/>
+    <link rel="specific_platforms" href="https://movida.example.com/rights/8/specific_platforms"/>
   </right>
 </rights>
 ```
@@ -184,7 +187,7 @@ curl --digest -u robot_user https://movida.example.com/rights/6
   <link rel="licensable" href="http://movida.example.com/titles/3"/>
   <link rel="deal" href="http://movida.example.com/deals/2"/>
   <link rel="granted_requirements" href="https://movida.example.com/rights/6/granted_requirements"/>
-  <link rel="rights" href="https://movida.example.com/rights/6/rights"/>
+  <link rel="specific_platforms" href="https://movida.example.com/rights/6/specific_platforms"/>
 </right>
 ```
 
