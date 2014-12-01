@@ -1,5 +1,7 @@
 ### Introduction
 
+*** The relation `specific_platforms` is still under development ***
+
 Movida Rights represent the time window in which a content can be displayed. They apply on a feature or a series and they might be part of a Deal or not.
 
 This is how a Movida Right looks like:
@@ -18,6 +20,7 @@ This is how a Movida Right looks like:
   <link rel="licensable" href="http://movida.example.com/title_groups/1"/>
   <link rel="deal" href="http://movida.example.com/deals/2"/>
   <link rel="granted_requirements" href="https://movida.example.com/rights/4/granted_requirements"/>
+  <link rel="specific_platforms" href="https://movida.example.com/rights/4/specific_platforms"/>
 </right>
 ```
 
@@ -145,6 +148,7 @@ curl --digest -u robot_user https://movida.example.com/api/titles/12/rights
     <link rel="self" href="https://movida.example.com/api/rights/7"/>
     <link rel="licensable" href="http://movida.example.com/api/titles/12"/>
     <link rel="granted_requirements" href="https://movida.example.com/rights/7/granted_requirements"/>
+    <link rel="rights" href="https://movida.example.com/rights/7/rights"/>
   </right>
   <right>
     <id type="integer">8</id>
@@ -155,9 +159,11 @@ curl --digest -u robot_user https://movida.example.com/api/titles/12/rights
     <link rel="self" href="https://movida.example.com/rights/8"/>
     <link rel="licensable" href="http://movida.example.com/api/titles/12"/>
     <link rel="granted_requirements" href="https://movida.example.com/rights/8/granted_requirements"/>
+    <link rel="rights" href="https://movida.example.com/rights/8/rights"/>
   </right>
 </rights>
 ```
+
 ### Get a single right
 
 Just do a GET to the URI of the Right (the one in the attribute `rel="self"`):
@@ -178,6 +184,7 @@ curl --digest -u robot_user https://movida.example.com/rights/6
   <link rel="licensable" href="http://movida.example.com/titles/3"/>
   <link rel="deal" href="http://movida.example.com/deals/2"/>
   <link rel="granted_requirements" href="https://movida.example.com/rights/6/granted_requirements"/>
+  <link rel="rights" href="https://movida.example.com/rights/6/rights"/>
 </right>
 ```
 
@@ -223,6 +230,7 @@ Movida will return the full XML of the right just created:
   <link rel="deal" href="http://movida.example.com/deals/9"/>
   <link rel="licensable" href="http://movida.example.com/title_groups/1"/>
   <link rel="granted_requirements" href="https://movida.example.com/rights/13/granted_requirements"/>
+  <link rel="specific_platforms" href="https://movida.example.com/rights/13/specific_platforms"/>
 </right>
 ```
 
@@ -265,6 +273,7 @@ As always Movida will return the full XML of the right just updated:
   <link rel="deal" href="http://movida.example.com/deals/9"/>
   <link rel="licensable" href="http://movida.example.com/title_groups/1"/>
   <link rel="granted_requirements" href="https://movida.example.com/rights/13/granted_requirements"/>
+  <link rel="specific_platforms" href="https://movida.example.com/rights/13/specific_platforms"/>
 </right>
 ```
 
