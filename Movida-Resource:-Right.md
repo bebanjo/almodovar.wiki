@@ -1,7 +1,5 @@
 ### Introduction
 
-*** The relation `specific_platforms` is still under development ***
-
 Movida Rights represent the time window in which a content can be displayed. They apply on a feature or a series and they might be part of a Deal or not.
 
 This is how a Movida Right looks like:
