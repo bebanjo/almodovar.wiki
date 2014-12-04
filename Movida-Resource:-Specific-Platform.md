@@ -1,7 +1,5 @@
 ### Introduction
 
-*** This resource is still under development ***
-
 The Specific Platform resource is used to specify the specific platforms right applies to. If the relationship is empty, the right applies to all the platforms of the company.
 
 In Movida, a Specific Platform will look like this:
