@@ -51,9 +51,10 @@ It looks like this:
 ### Title Group attributes
 
 * **id** (_mandatory_): Movida internal identifier of the title group. It shouldn't be provided in the creation of the resource, because Movida will assign that value.
+* **name** (_mandatory_): the name of the title group.
 * **external-id** (_optional_): the identifier of the title group in the external system. If provided, it has to be unique in the scope of the company.
 * **title-group-type** (_mandatory_): the type of title group. Possible values are "series" (for series) and "title_group" (for collections).
-* **name** (_mandatory_): the name of the title group.
+* **season-number** (_optional_): the season number; only visible if the **title-group-type** is **series**.
 * **tags** (_optional_): the tags as a list separated by commas of the title group.
 
 ## Accessing Title Groups
