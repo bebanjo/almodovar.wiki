@@ -54,7 +54,7 @@ It looks like this:
 * **name** (_mandatory_): the name of the title group.
 * **external-id** (_optional_): the identifier of the title group in the external system. If provided, it has to be unique in the scope of the company.
 * **title-group-type** (_mandatory_): the type of title group. Possible values are "series" (for series) and "title_group" (for collections).
-* **season-number** (_optional_): the season number; only visible if the **title-group-type** is **series**.
+* **season-number** (_optional_): the season number as described above; only visible if the **title-group-type** is **series** and the **Season number in Series** feature is enabled for the Company.
 * **tags** (_optional_): the tags as a list separated by commas of the title group.
 
 ## Accessing Title Groups
