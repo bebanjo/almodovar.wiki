@@ -73,6 +73,7 @@ Following that link, we can fetch the list of deals in the current account.
   </deal>
 </deals>
 ```
+Note that this is a paginated resource. By default, only 50 Deals will be included in each page but you can override this default by using the per_page parameter described in the next section. The total-entries attribute will indicate the total number of entries and the links rel="next" and rel="prev" should be used to get the next and the previous pages.
 
 #### Accepted parameters
 
@@ -101,6 +102,8 @@ $ curl --digest -u robot_user http://movida.example.com/api/deals?external_id=Ma
   </deal>
 </deals>
 ```
+
+**per_page** – Number of elements returned in each page. The maximum value allowed is 200 and the default is 50.
 
 ### GET a single Deal
 
