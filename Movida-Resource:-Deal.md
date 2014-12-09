@@ -26,13 +26,13 @@ This is how a Deal looks through the API:
 
 ### GET a list of all deals in the account
 
-Deals are linked from the root of the API, through the link identified with the `rel=“deals"` attribute:
+Deals are linked from the root of the API, through the link identified with the `rel="deals"` attribute:
 
 ```xml
 <?xml version="1.0" encoding="UTF-8"?>
 <movida>
   <!-- ... -->
-  <link rel=“deals" href="https://movida.example.com/api/deals">
+  <link rel="deals" href="https://movida.example.com/api/deals">
 </movida>
 ```
 
@@ -73,7 +73,8 @@ Following that link, we can fetch the list of deals in the current account.
   </deal>
 </deals>
 ```
-Note that this is a paginated resource. By default, only 50 Deals will be included in each page but you can override this default by using the per_page parameter described in the next section. The total-entries attribute will indicate the total number of entries and the links rel="next" and rel="prev" should be used to get the next and the previous pages.
+
+Note that this is a paginated resource. By default, only 50 Deals will be included in each page but you can override this default by using the `per_page` parameter described in the next section. The `total-entries` attribute will indicate the total number of entries and the links `rel="next"` and `rel="prev"` provide the next and the previous pages links.
 
 #### Accepted parameters
 
