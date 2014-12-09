@@ -44,6 +44,7 @@ Following that link, we can fetch the list of deals in the current account.
 <?xml version='1.0' encoding='utf-8' ?>
 <deals type='array'>
   <total-entries>2</total-entries>
+  <link href="https://movida.example.com/api/deals?page=2" rel="next"/>
   <deal>
     <id type="integer">2</id>
     <name>Marvel Deal 2013</name>
