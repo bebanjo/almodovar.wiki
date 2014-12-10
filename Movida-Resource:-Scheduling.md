@@ -122,6 +122,8 @@ In case your company is publishing titles to certain platforms using Bebanjo's M
 
   * **valid**; in case the scheduling is ready to be published.
 
+  * **queued**; the asynchronous job that publishes a Scheduling is being processed.
+
   * **on_hold**; in the case where a Publication for a Scheduling was requested but publication for the Outlet is temporarily disabled. The Scheduling will be automatically published when publication for the Outlet is re-enabled.
 
   * **sent**; in the case the final platform is configured to notify back the ingest of the publication, this is the state that will have the scheduling while no notification from the platform has been received.
