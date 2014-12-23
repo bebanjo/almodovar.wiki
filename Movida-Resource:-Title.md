@@ -38,8 +38,7 @@ The "self" link is pointing to the title itself, and it is a unique URL that wil
 * **title-type** (_mandatory_): the type of title. Possible values are "episode", "feature", "open", "promo", "ad", "bumper" and "trailer".
 * **episode-number** (_optional_): the number of episode. This attribute only makes sense when the title is an episode and belongs to a series.
 * **name** (_mandatory_): the name of the title.
-* **tags** (_optional_): the list of tags separated by commas of the title. _[This attribute is not completely supported in production yet, only in staging]_
-
+* **tags** (_optional_): the list of tags separated by commas of the title.
 ### GET A list of all titles
 
 To returns a list of all titles in your account (this can be a bit massive - note that at the moment there is no paging available), it would go like this:
