@@ -217,7 +217,7 @@ The DELETE request doesn’t return anything, as that target platform is now gon
 
 When a scheduling is deleted, if it had a workflow associated, this will be also deleted.
 
-### Deprecated assets link.
+### Deprecated assets link
 
 Some accounts will show two assets links.
 
