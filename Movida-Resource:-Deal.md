@@ -1,5 +1,3 @@
-**Disclaimer: deals `rights-updated-at` attributes (see below) are in progress and not publicly released yet**
-
 ### Introduction
 
 A Deal provides a way to store all rights information as agreed in a licensing deal, where a set of umbrella rights will be agreed (license windows, business models, devices, platforms, etc.) and a list of features or series with equal or different availability windows will be governed by them.
