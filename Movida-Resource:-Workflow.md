@@ -12,6 +12,14 @@ In Movida land, a Workflow looks like this:
 </workflow>
 ```
 
+Workflows have a `status` attribute that represents the progress. Possible values are:
+
+- `completed`: all the tasks have been completed and all the materials have been received
+
+- `pending`: at least there's a pending task and the materials haven't been received
+
+- `in_progress`: no materials have been associated to the workflow yet
+
 ### Creating a new Workflow
 
 To create a new Workflow for a Scheduling you just need to POST an empty XML Workflow representation to the proper URL. As explained above, that URL is in the link node whose 'rel' attribute equals 'workflow' in the scheduling. 
