@@ -17,6 +17,18 @@ This is how an Audio Track looks like through the API:
  </audio-track>
 ```
 
+### Valid Attributes 
+
+* **language** is validated and mandatory. List of possible languages as per ISO ISO 639-2/T codes by name.  See [http://en.wikipedia.org/wiki/List_of_ISO_639-2_codes](http://en.wikipedia.org/wiki/List_of_ISO_639-2_codes).
+
+* **original-version** _(optional)_. By default `false`. Defines if an audio track is the original version one.
+
+* **encoding** _(optional)_. The encoding of the audio track. Any value is allowed.
+
+* **mix-type** _(optional)_. Defines the mix type. Any value is allowed.
+
+* **channels** _(optional)_. Defines the number of channels. Any value is allowed.
+
 ### GET a list for all audio tracks for a rendition
 
 Audio Tracks are accessed via the Rendition they belong to, as in the example below, through the link identified by the rel="audio_tracks" attribute. Refer to the [[Movida Resource: Rendition]] page to find out how to access a Rendition.  
@@ -163,8 +175,3 @@ curl --digest -u robot_user:password -X DELETE "https://movida.example.com/api/a
 The DELETE request doesn’t return anything, as that audio track is now gone.
 
 Deleting an audio track won't have any side-effect on the parent rendition.
-
-### Valid Attributes 
-
-The 'language' attribute is validated and mandatory. List of possible languages as per ISO ISO 639-2/T codes by name. 
-See [http://en.wikipedia.org/wiki/List_of_ISO_639-2_codes](http://en.wikipedia.org/wiki/List_of_ISO_639-2_codes).
