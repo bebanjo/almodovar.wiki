@@ -33,6 +33,21 @@ This is how a Rendition looks through the API:
 
 > ***NOTE:*** This resource links can be expanded using the [expand option](https://github.com/bebanjo/almodovar/wiki/Movida-API#the-expand-me-some-nodes-trick).
 
+
+### Valid Attributes 
+
+* **color.** The field color is validated when it's specified. The list of allowed values is: 'color', 'colorized', 'black_and_white', 'black_and_white_and_color'.
+
+* **scan.** The field scan is validated when it's specified. The list of allowed values is: 'interlaced', 'progressive'.
+
+* **aspect-ratio.** The field aspect-ratio is validated when it's specificed. The valid format is two numbers separated by : or / (eg. 4:3, 16/9 or 1.85:1) 
+
+* **file-name.** The field file-name is validated when it's specified. It should be a valid filename without spaces and other special characters like #, $, [], {}, @...
+
+* **rel='file'.** This field should be a valid [URI](http://es.wikipedia.org/wiki/Uniform_Resource_Identifier)
+
+* **runtime** (_optional_): the runtime of the rendition. Format "hh:mm:ss.mmm". The miliseconds are optional, a rendition with 01:01:01 is valid, it's assumed 0 milliseconds.
+
 ### GET a list for all Renditions for an Asset
 
 Renditions are accessed via the Asset they belong to, as in the example below, through the link identified by the rel="renditions" attribute: 
@@ -321,16 +336,4 @@ You can also delete a rendition using DELETE request to each rendition URI:
 curl --digest -u robot_user:password -X DELETE "https://movida.example.com/api/renditions/73"
 ```
 
-### Valid Attributes 
-
-* **color.** The field color is validated when it's specified. The list of allowed values is: 'color', 'colorized', 'black_and_white', 'black_and_white_and_color'.
-
-* **scan.** The field scan is validated when it's specified. The list of allowed values is: 'interlaced', 'progressive'.
-
-* **aspect-ratio.** The field aspect-ratio is validated when it's specificed. The valid format is two numbers separated by : or / (eg. 4:3, 16/9 or 1.85:1) 
-
-* **file-name.** The field file-name is validated when it's specified. It should be a valid filename without spaces and other special characters like #, $, [], {}, @...
-
-* **rel='file'.** This field should be a valid [URI](http://es.wikipedia.org/wiki/Uniform_Resource_Identifier)
-
-* **runtime** (_optional_): the runtime of the rendition. Format "hh:mm:ss.mmm". The miliseconds are optional, a rendition with 01:01:01 is valid, it's assumed 0 milliseconds.
+Note that deleting a rendition doesn't delete related resources such as Audio Tracks or Subtitles. You should manually delete them.
