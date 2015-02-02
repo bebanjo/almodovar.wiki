@@ -19,6 +19,15 @@ This is how a Subtitle looks like when accessed via the Movida API:
 </subtitle>
 ```
 
+
+### Valid Attributes 
+
+* **language.** The language attribute is validated and mandatory. List of possible languages as per ISO 639-2/T codes by name. See [http://en.wikipedia.org/wiki/List_of_ISO_639-2_codes](http://en.wikipedia.org/wiki/List_of_ISO_639-2_codes).
+
+* **file-name.** The file-name attribute is validated when it is specified. It should be a valid filename without spaces and other special characters like #, $, [], {}, @...
+
+* **rel='file'.** This href attribute should be a valid [URI](http://es.wikipedia.org/wiki/Uniform_Resource_Identifier) 
+
 ### GET a list of all subtitles for a rendition
 
 Subtitles are accessed via the Rendition they belong to, as in the example below, through the link identified by the `rel="subtitles"` attribute. Refer to the [[Movida Resource: Rendition]] page to find out how to access a Rendition. 
@@ -173,11 +182,3 @@ Also you can delete a subtitle using DELETE request to each subtitle URI:
 ```bash
 curl --digest -u robot_user:password -X DELETE "https://movida.example.com/api/subtitles/13"
 ```
-
-### Valid Attributes 
-
-* **language.** The language attribute is validated and mandatory. List of possible languages as per ISO 639-2/T codes by name. See [http://en.wikipedia.org/wiki/List_of_ISO_639-2_codes](http://en.wikipedia.org/wiki/List_of_ISO_639-2_codes).
-
-* **file-name.** The file-name attribute is validated when it is specified. It should be a valid filename without spaces and other special characters like #, $, [], {}, @...
-
-* **rel='file'.** This href attribute should be a valid [URI](http://es.wikipedia.org/wiki/Uniform_Resource_Identifier) 
