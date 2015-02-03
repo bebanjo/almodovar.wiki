@@ -398,6 +398,7 @@ This would return the XML of the new episode - note how it references the series
 ### Updating titles
 
 You can update titles issuing a PUT request to the URL of a given title, as the following example illustrates. This example only updates the title's name, but also the external-id, the licensor, the promoted_content and the episode number can be updated.
+> ***NOTE:*** The external-id can be updated only if it's blank, if it already has a value it can't be changed.
 
 ```
 $ cat title.xml 
