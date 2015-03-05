@@ -26,12 +26,13 @@ This is how this very same Scheduling would look through the API:
   <link href="https://movida.example.com/api/schedulings/23816/conflicts" rel="conflicts"/>
   <link href="https://movida.example.com/api/platforms/1" rel="platform"/>
   <link href="https://movida.example.com/api/schedulings/23816/publications" rel="publications"/>
+  <link href="https://movida.example.com/api/playlists/99" rel="playlist">
   <link href="https://movida.example.com/api/schedulings/23816/workflow" rel="workflow">
   <link href="https://movida.example.com/api/schedulings/23816/metadata" rel="metadata">
 </scheduling>
 ```
 
-> ***NOTE:*** This resource links can be expanded using the [expand option](https://github.com/bebanjo/almodovar/wiki/Movida-API#the-expand-me-some-nodes-trick), except the metadata link.
+> ***NOTE:*** This resource links can be expanded using the [expand option](https://github.com/bebanjo/almodovar/wiki/Movida-API#the-expand-me-some-nodes-trick), except the metadata and playlist links.
 
 ### Accessing Schedulings
 
