@@ -32,7 +32,7 @@ This is how this very same Scheduling would look through the API:
 </scheduling>
 ```
 
-> ***NOTE:*** This resource links can be expanded using the [expand option](https://github.com/bebanjo/almodovar/wiki/Movida-API#the-expand-me-some-nodes-trick), except the metadata and playlist links.
+> ***NOTE:*** This resource links can be expanded using the [expand option](https://github.com/bebanjo/almodovar/wiki/Movida-API#the-expand-me-some-nodes-trick), except the metadata link.
 
 ### Accessing Schedulings
 
