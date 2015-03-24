@@ -148,3 +148,10 @@ Currently the supported event types are:
 * deal_updated
 * deal_deleted
 * deal_metadata_updated
+
+***in progress***:
+
+* title_created
+* asset_created
+* title_group_created
+* brand_created
