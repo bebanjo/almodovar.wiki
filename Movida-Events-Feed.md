@@ -134,24 +134,21 @@ You are encouraged to use the `event_type` filter to fetch only those event type
 
 Currently the supported event types are:
 
+* title_created
 * title_updated
 * title_metadata_updated
+* title_group_created
 * title_group_metadata_updated
 * scheduling_created
 * scheduling_updated
 * scheduling_deleted
 * scheduling_metadata_updated
 * publication_created
+* asset_created
 * asset_updated
 * asset_metadata_updated
 * deal_created
 * deal_updated
 * deal_deleted
 * deal_metadata_updated
-
-***in progress***:
-
-* title_created
-* asset_created
-* title_group_created
 * brand_created
