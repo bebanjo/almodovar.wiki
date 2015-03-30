@@ -164,7 +164,7 @@ Please refer to [[Movida-Resource:-Workflow]] for more details about that link.
 
 ### Updating a scheduling
 
-As our [[Introduction and Conventions]] page suggests, you can update an asset using a PUT request to each asset URI. You only need to include those attributes of the asset that you wish to update:
+As our [[Introduction and Conventions]] page suggests, you can update a scheduling using a PUT request to each scheduling URI. You only need to include those attributes of the scheduling that you wish to update:
 
 ```bash
 cat scheduling_update.xml
