@@ -162,6 +162,58 @@ In case your company is using BeBanjo's Sequence product, in each scheduling you
 
 Please refer to [[Movida-Resource:-Workflow]] for more details about that link.
 
+### Creating a scheduling
+
+As our [[Introduction and Conventions]] page suggests, you can create a scheduling using a POST request to the _schedulings_ link of a [[Movida-Resource:-Title]] resource:
+
+```bash
+cat create_scheduling.xml
+```
+
+```xml
+<scheduling>
+   <put-up>2014-06-17T06:00:00Z</put-up>
+   <take-down>2015-11-01T06:00:00Z</take-down>
+   <link href='https://movida.example.com/api/platforms/1' rel='platform'></link>
+</scheduling>
+```
+
+Note that if you are creating the scheduling in an episode, you need to include a link to the title group:
+
+```xml
+<scheduling>
+   <put-up>2014-06-17T06:00:00Z</put-up>
+   <take-down>2015-11-01T06:00:00Z</take-down>
+   <link href='https://movida.example.com/api/title_groups/3' rel='title_group'></link>
+</scheduling>
+```
+
+```bash
+curl --digest -u robot_user:password -H "Content-Type: application/xml" -X POST -d @create_scheduling.xml "https://movida.example.com/api/titles/1"
+```
+
+As always Movida will return the full XML of the scheduling just created:
+
+```xml
+<scheduling>
+  <id type='integer'>23816</id>
+  <put-up type='datetime'>2014-06-17T06:00:00Z</put-up>
+  <take-down type='datetime'>2015-11-01T06:00:00Z</take-down>
+  <scheduling-type>archive</scheduling-type>
+  <rights-status>cleared</rights-status>
+  <publication-status>valid</publication-status>
+  <tags>Drama,Action</tags>
+  <link href="https://movida.example.com/api/schedulings/23816" rel="self"/>
+  <link href="https://movida.example.com/api/titles/1" rel="title"/>
+  <link href="https://movida.example.com/api/assets/1231" rel="asset"/>
+  <link href="https://movida.example.com/api/schedulings/23816/conflicts" rel="conflicts"/>
+  <link href="https://movida.example.com/api/platforms/1" rel="platform"/>
+  <link href="https://movida.example.com/api/schedulings/23816/publications" rel="publications"/>
+  <link href="https://movida.example.com/api/schedulings/23816/workflow" rel="workflow">
+  <link href="https://movida.example.com/api/schedulings/23816/metadata" rel="metadata">
+</scheduling>
+```
+
 ### Updating a scheduling
 
 As our [[Introduction and Conventions]] page suggests, you can update a scheduling using a PUT request to each scheduling URI. You only need to include those attributes of the scheduling that you wish to update:
