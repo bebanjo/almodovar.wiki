@@ -75,7 +75,7 @@ The date and time when the event occurred.
 
 The resource that was created, updated or deleted.
 
-#### Missing subject
+##### Missing subject resource
 
 When trying to access the subject link of the events a HTTP response code of 404 (Not Found) might be returned. It means just that the requested resource cannot be found (because it has been deleted). Probably there will be a newer event of the type `*_deleted` (i.e. `title_deleted`) in the feed pending to be processed.
 
