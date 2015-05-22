@@ -4,5 +4,5 @@ If you are looking for a deeper understanding of REST, try the canonical referen
 
 A good introduction to many of the principles and ideas we follow when designing our APIs are outlined in these blog posts: 
 
-* "Your Web Service Might Not Be RESTful If…":http://blog.theamazingrando.com/your-web-service-might-not-be-restful-if
+* "Your Web Service Might Not Be RESTful If…":https://github.com/paul/blog.theamazingrando.com/blob/master/posts/2009/your-web-service-might-not-be-restful-if.markdown
 * "Richardson Maturity Model: steps toward the glory of REST":http://martinfowler.com/articles/richardsonMaturityModel.html
