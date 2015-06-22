@@ -30,7 +30,7 @@ In Movida land, an image looks like this:
 ### Image attributes
 
 * **id** (_mandatory_): Movida internal identifier of the image. It shouldn't be provided in the creation of the resource, because Movida will assign that value.
-* **encoding** (_mandatory_): encoding of the image. Valid values are: `tif`, `tiff`, `gif`, `jpeg`, `jpg`, `png`, `pdf`.
+* **encoding** (_mandatory_): encoding of the image. Valid values are: `tif`, `tiff`, `gif`, `jpeg`, `jpg`, `png`, `pdf`, and `bmp`.
 * **width** (_optional_): width size of the image
 * **height** (_optional_): height size of the image
 * **aspect-ratio** (_optional_): aspect ratio of the image. The separator must be ':' or '/'
