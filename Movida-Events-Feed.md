@@ -142,6 +142,7 @@ Currently the supported event types are:
 * title_updated
 * title_metadata_updated
 * title_group_created
+* title_group_updated
 * title_group_metadata_updated
 * scheduling_created
 * scheduling_updated
@@ -156,3 +157,5 @@ Currently the supported event types are:
 * deal_deleted
 * deal_metadata_updated
 * brand_created
+* brand_updated
+* brand_metadata_updated
