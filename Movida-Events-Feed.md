@@ -138,6 +138,9 @@ You are encouraged to use the `event_type` filter to fetch only those event type
 
 Currently the supported event types are:
 
+* brand_created
+* brand_updated
+* brand_metadata_updated
 * title_created
 * title_updated
 * title_metadata_updated
@@ -156,6 +159,3 @@ Currently the supported event types are:
 * deal_updated
 * deal_deleted
 * deal_metadata_updated
-* brand_created
-* brand_updated
-* brand_metadata_updated
