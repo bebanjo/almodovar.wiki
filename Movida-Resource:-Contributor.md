@@ -224,3 +224,7 @@ curl --digest -u robot_user:password -X DELETE "https://movida.example.com/api/c
 ```
 
 Take into account that all the credits of the contributor, if any, will be deleted too.
+
+### Images
+
+A contributor can have its own images. This behaves exactly the same way as it does for titles, title groups or brands. You can find more information about that [here](https://github.com/bebanjo/almodovar/wiki/Movida-Resource:-Image).
