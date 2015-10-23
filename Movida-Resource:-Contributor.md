@@ -21,8 +21,6 @@ This is how a `Contributor` resource looks in the API:
 </contributor>
 ```
 
-**NOTE:** This resource links can be expanded using the [expand option](https://github.com/bebanjo/almodovar/wiki/Movida-API#the-expand-me-some-nodes-trick).
-
 ### Contributor attributes
 
 * **id** (_mandatory_): Movida's internal identifier for the contributor. It must not be supplied in the creation of the contributor, it will be set automatically.
