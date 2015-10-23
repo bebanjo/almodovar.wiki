@@ -21,8 +21,6 @@ This is how a `Credit` resource looks like in the API:
 
 Please, refer to the [contributors](https://github.com/bebanjo/almodovar/wiki/Movida-Resource:-Contributor) and [credit roles](https://github.com/bebanjo/almodovar/wiki/Movida-Resource:-Credit-Role) wiki pages for more information.
 
-**NOTE:** This resource links can be expanded using the [expand option](https://github.com/bebanjo/almodovar/wiki/Movida-API#the-expand-me-some-nodes-trick).
-
 ### Credit attributes
 
 * **id** (_mandatory_): Movida's internal identifier for a credit. It must not be supplied in the creation of the credit, it will be set automatically.
