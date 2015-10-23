@@ -1,5 +1,7 @@
 ### Introduction
 
+**Note that only Movida accounts with this feature enabled will expose this API**.
+
 A `CreditRole` resource represents the role of a credit in a piece of content. E.g. actor, director, producer, etc. Credit roles are created by BeBanjo upon request, there's not UI for that yet.
 
 This is how a `CreditRole` resource looks like in the API:
