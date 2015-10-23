@@ -10,6 +10,7 @@ This is how a `Credit` resource looks like in the API:
 <?xml version="1.0" encoding="UTF-8"?>
 <credit>
   <id type="integer">1</id>
+  <credit-role-name>actor</credit-role-name>
   <character-name>Walt Kowalski</character-name>
   <position type="integer">1</position>
   <link rel="self" href="https://movida.example.com/api/credits/1"/>
@@ -24,6 +25,7 @@ Please, refer to the [contributors](https://github.com/bebanjo/almodovar/wiki/Mo
 ### Credit attributes
 
 * **id** (_mandatory_): Movida's internal identifier for a credit. It must not be supplied in the creation of the credit, it will be set automatically.
+* **credit-role-name** (_read-only_): the name of the role the contributor is being credited for. This is defined as a read-only attribute here just for convenience. Please, follow the `credit_role` link for detailed information on the role. 
 * **character-name** (_optional_): the character name for this contributor. Depending on the role, you may want to set a character name for this credit.
 * **position** (_optional_): the position of this credit within the list of credits of a piece of content. The value, if provided, must be greater than zero. And if not provided, it will be automatically assigned to the next available position.
 
@@ -40,6 +42,7 @@ $ curl --digest -u robot_user:password https://movida.example.com/api/titles/1/c
 <credits type="array">
   <credit>
     <id type="integer">1</id>
+    <credit-role-name>actor</credit-role-name>
     <character-name>Walk Kowalski</character-name>
     <position type="integer">1</position>
     <link rel="self" href="https://movida.example.com/api/credits/1"/>
@@ -49,6 +52,7 @@ $ curl --digest -u robot_user:password https://movida.example.com/api/titles/1/c
   </credit>
   <credit>
     <id type="integer">2</id>
+    <credit-role-name>director</credit-role-name>
     <character-name></character-name>
     <position type="integer">2</position>
     <link rel="self" href="https://movida.example.com/api/credits/12"/>
@@ -82,6 +86,7 @@ That will return a (paginated) list of all his credits:
 <credits type="array">
   <credit>
     <id type="integer">1</id>
+    <credit-role-name>actor</credit-role-name>
     <character-name>Walk Kowalski</character-name>
     <position type="integer">1</position>
     <link rel="self" href="https://movida.example.com/api/credits/1"/>
@@ -91,6 +96,7 @@ That will return a (paginated) list of all his credits:
   </credit>
   <credit>
     <id type="integer">2</id>
+    <credit-role-name>director</credit-role-name>
     <character-name></character-name>
     <position type="integer">2</position>
     <link rel="self" href="https://movida.example.com/api/credits/12"/>
@@ -119,6 +125,7 @@ $ curl --digest -u robot_user:password https://movida.example.com/api/credit/1
 <?xml version="1.0" encoding="UTF-8"?>
 <credit>
   <id type="integer">1</id>
+  <credit-role-name>actor</credit-role-name>
   <character-name>Walk Kowalski</character-name>
   <position type="integer">1</position>
   <link rel="self" href="https://movida.example.com/api/credits/1"/>
@@ -156,6 +163,7 @@ Movida will then return the full XML of our brand new credit, as usual:
 <?xml version="1.0" encoding="UTF-8"?>
 <credit>
   <id type="integer">3</id>
+  <credit-role-name>actor</credit-role-name>
   <character-name>Harry</character-name>
   <position type="integer">1</position>
   <link rel="self" href="https://movida.example.com/api/credits/3"/>
@@ -200,6 +208,7 @@ Movida will reply with the XML of the new credit:
 <?xml version="1.0" encoding="UTF-8"?>
 <credit>
   <id type="integer">4</id>
+  <credit-role-name>actor</credit-role-name>
   <character-name>Dana Scully</character-name>
   <position type="integer">1</position>
   <link rel="self" href="https://movida.example.com/api/credits/4"/>
@@ -235,6 +244,7 @@ As always, Movida will return the full XML of the resource just updated:
 <?xml version="1.0" encoding="UTF-8"?>
 <credit>
   <id type="integer">4</id>
+  <credit-role-name>actor</credit-role-name>
   <character-name>Special Agent Dana Katherine Scully</character-name>
   <position type="integer">1</position>
   <link rel="self" href="https://movida.example.com/api/credits/4"/>
