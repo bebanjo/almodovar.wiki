@@ -1,5 +1,7 @@
 ### Introduction
 
+**Note that only Movida accounts with this feature enabled will expose this API**.
+
 A `Credit` resource represents the link between a contributor and one title, title group or brand. Basically, it acknowledges a contributor's role in a piece of content.
 
 Have in mind that the same contributor can be credited more than once for the same "creditable" (title, title group or brand), since the same person may have a role as actor but also as director or producer.
