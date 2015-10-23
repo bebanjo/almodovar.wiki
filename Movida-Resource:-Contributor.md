@@ -1,5 +1,7 @@
 ### Introduction
 
+**Note that only Movida accounts with this feature enabled will expose this API**.
+
 The `Contributor` resource represents any individual that takes part in the production of a piece of audiovisual content. E.g. actors, directors, producers, camera staff, etc.
 
 It can be linked to a title, title group or brand via a `Credit` resource. Find more information about credits [here](https://github.com/bebanjo/almodovar/wiki/Movida-Resource:-Credit).
