@@ -7,6 +7,8 @@
   * [[Availability Window|Movida Resource: Availability Window]]
   * [[Blackout|Movida Resource: Blackout]]
   * [[Brand|Movida Resource: Brand]]
+  * [[Contributor|Movida Resource: Contributor]]
+  * [[Credit|Movida Resource: Credit]]
   * [[Deal|Movida Resource: Deal]]
   * [[Events feed|Movida Events Feed]]
   * [[Granted Requirement|Movida Resource: Granted Requirement]]
