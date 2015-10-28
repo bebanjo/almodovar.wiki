@@ -27,11 +27,12 @@ This is how a Rendition looks through the API:
   <link rel="file" href="http://example.com/wadus.mp4"/>
   <link rel="audio_tracks" href="http://movida.example.com/api/renditions/73/audio_tracks"/>
   <link rel="subtitles" href="http://movida.example.com/api/renditions/73/subtitles"/>
-  <link rel="target_platforms" href="https://movida.example.com/api/renditions/73/target_platforms"/>
+  <link rel="target_platforms" href="http://movida.example.com/api/renditions/73/target_platforms"/>
+  <link rel="asset" href="http://movida.example.com/api/assets/372"/>
 </rendition>
 ```
 
-> ***NOTE:*** This resource links can be expanded using the [expand option](https://github.com/bebanjo/almodovar/wiki/Movida-API#the-expand-me-some-nodes-trick).
+> ***NOTE:*** This resource links can be expanded using the [expand option](https://github.com/bebanjo/almodovar/wiki/Movida-API#the-expand-me-some-nodes-trick) except the `asset` link.
 
 
 ### Valid Attributes 
@@ -94,6 +95,7 @@ $ curl --digest -u roboot_user:password http://movida.example.com/api/assets/46/
     <link rel="audio_tracks" href="http://movida.example.com/api/renditions/73/audio_tracks"/>
     <link rel="subtitles" href="http://movida.example.com/api/renditions/73/subtitles"/>
     <link rel="target_platforms" href="http://movida.example.com/api/renditions/73/target_platforms"/>
+    <link rel="asset" href="http://movida.example.com/api/assets/46"/>
   </rendition>
   <rendition>
     <id type="integer">74</id>
@@ -117,8 +119,15 @@ $ curl --digest -u roboot_user:password http://movida.example.com/api/assets/46/
     <link rel="audio_tracks" href="http://movida.example.com/api/renditions/74/audio_tracks"/>
     <link rel="subtitles" href="http://movida.example.com/api/renditions/74/subtitles"/>
     <link rel="target_platforms" href="http://movida.example.com/api/renditions/74/target_platforms"/>
+    <link rel="asset" href="http://movida.example.com/api/assets/46"/>
   </rendition>
 </renditions>
+```
+
+As you can see each rendition has a link to the Asset they belong to. So if you already has the content of a rendition you can access to it:
+
+```bash
+$ curl --digest -u roboot_user:password https://movida.example.com/api/assets/46
 ```
 
 ### GET a specific rendition
@@ -153,6 +162,7 @@ $ curl --digest -u roboot_user:password https://movida.example.com/api/rendition
   <link rel="audio_tracks" href="http://movida.example.com/api/renditions/73/audio_tracks"/>
   <link rel="subtitles" href="http://movida.example.com/api/renditions/73/subtitles"/>
   <link rel="target_platforms" href="http://movida.example.com/api/renditions/73/target_platforms"/>
+  <link rel="asset" href="http://movida.example.com/api/assets/372"/>
 </rendition>
 ```
 
@@ -220,6 +230,7 @@ This would expand the ‘rel=audio_tracks’ link, and then would also expand th
       </target-platform>
     </target-platforms>
   </link>
+  <link rel="asset" href="http://movida.example.com/api/assets/372"/>
 </rendition>
 ```
 
@@ -278,6 +289,7 @@ Movida will return the full XML of the rendition just created:
   <link rel="audio_tracks" href="http://movida.example.com/api/renditions/73/audio_tracks"/>
   <link rel="subtitles" href="http://movida.example.com/api/renditions/73/subtitles"/>
   <link rel="target_platforms" href="http://movida.example.com/api/renditions/73/target_platforms"/>
+  <link rel="asset" href="http://movida.example.com/api/assets/46"/>
 </rendition>
 ```
 
@@ -325,6 +337,7 @@ As always Movida will return the full XML of the rendition just updated:
   <link rel="audio_tracks" href="http://movida.example.com/api/renditions/73/audio_tracks"/>
   <link rel="subtitles" href="http://movida.example.com/api/renditions/73/subtitles"/>
   <link rel="target_platforms" href="http://movida.example.com/api/renditions/73/target_platforms"/>
+  <link rel="asset" href="http://movida.example.com/api/assets/372"/>
 </rendition>
 ```
 
