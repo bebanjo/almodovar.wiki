@@ -124,7 +124,7 @@ $ curl --digest -u roboot_user:password http://movida.example.com/api/assets/46/
 </renditions>
 ```
 
-As you can see each rendition has a link to the Asset they belong to. So if you already has the content of a rendition you can access to it:
+Each Rendition has a link to its parent Asset; this enables an integration that doesn't store a reference to the Asset (i.e. it only references the Rendition) to easily find the parent Asset, then the Title etc.
 
 ```bash
 $ curl --digest -u roboot_user:password https://movida.example.com/api/assets/46
