@@ -49,6 +49,94 @@ This is how a Rendition looks through the API:
 
 * **runtime** (_optional_): the runtime of the rendition. Format "hh:mm:ss.mmm". The miliseconds are optional, a rendition with 01:01:01 is valid, it's assumed 0 milliseconds.
 
+### GET a list of all renditions in the current account
+
+> This part is currently on development and is not released yet
+
+Renditions are linked from the root of the API, through the link identified with the `rel="renditions"` attribute:
+
+```xml
+<?xml version="1.0" encoding="UTF-8"?>
+<movida>
+  <!-- ... -->
+  <link rel="renditions" href="https://movida.example.com/api/renditions">
+</movida>
+```
+
+Following that link, we can fetch the list of renditions in the current account.
+
+```bash
+$ curl --digest -u robot_user:password https://movida.example.com/api/renditions
+```
+
+```xml
+<?xml version="1.0" encoding="UTF-8"?>
+<renditions>
+  <total-entries>1143</total-entries>
+  <link rel="next" href="https://movida.bebanjo.net/api/renditions?page=1"/>
+  <link rel="prev" href="https://movida.bebanjo.net/api/renditions?page=3"/>
+  <rendition>
+    <id type="integer">73</id>
+    <external_id>ABCD00001</external_id>
+    <width type="integer">1280</width>
+    <height type="integer">720</height>
+    <encoding nil="true"/>
+    <aspect-ratio>16:9</aspect-ratio>
+    <color>black_and_white</color>
+    <scan>interlaced</scan>
+    <bit-rate-minimum type="integer">600</bit-rate-minimum>
+    <bit-rate-maximum type="integer">1200</bit-rate-maximum>
+    <bit-rate-average type="integer">1000</bit-rate-average>
+    <bit-rate-variable type="boolean">true</bit-rate-variable>
+    <file-name>wadus.mp4</file-name>
+    <file-size type="integer">1073741824</file-size>
+    <file-md5>1bbc4c41ea7c9d3a7dc1509727f698b7</file-md5>
+    <runtime type="duration">00:34:20.000</runtime>
+    <link rel="self" href="http://movida.example.com/api/renditions/73"/>
+    <link rel="file" href="http://example.com/wadus.mp4"/>
+    <link rel="audio_tracks" href="http://movida.example.com/api/renditions/73/audio_tracks"/>
+    <link rel="subtitles" href="http://movida.example.com/api/renditions/73/subtitles"/>
+    <link rel="target_platforms" href="http://movida.example.com/api/renditions/73/target_platforms"/>
+    <link rel="asset" href="http://movida.example.com/api/assets/372"/>
+  </rendition>
+  <rendition>
+    <id type="integer">832</id>
+    <external_id>ABCD00802</external_id>
+    <width type="integer">1280</width>
+    <height type="integer">720</height>
+    <encoding nil="true"/>
+    <aspect-ratio>16:9</aspect-ratio>
+    <color>color</color>
+    <scan>progressive</scan>
+    <bit-rate-minimum type="integer">600</bit-rate-minimum>
+    <bit-rate-maximum type="integer">1200</bit-rate-maximum>
+    <bit-rate-average type="integer">1000</bit-rate-average>
+    <bit-rate-variable type="boolean">true</bit-rate-variable>
+    <file-name>foo.mp4</file-name>
+    <file-size type="integer">1072630713</file-size>
+    <file-md5>1bbc4c41ea74053cc550972ab4206d</file-md5>
+    <runtime type="duration">00:41:17.000</runtime>
+    <link rel="self" href="http://movida.example.com/api/renditions/832"/>
+    <link rel="file" href="http://example.com/foo.mp4"/>
+    <link rel="audio_tracks" href="http://movida.example.com/api/renditions/832/audio_tracks"/>
+    <link rel="subtitles" href="http://movida.example.com/api/renditions/832/subtitles"/>
+    <link rel="target_platforms" href="http://movida.example.com/api/renditions/832/target_platforms"/>
+    <link rel="asset" href="http://movida.example.com/api/assets/102"/>
+  </rendition>
+  <!-- ... -->
+<renditions>
+```
+
+Note that this is a paginated resource. By default, only 50 Renditions will be included in each page but you can override this default by using the `per_page` parameter described in the next section. The `total-entries` attribute will indicate the total number of entries and the links `rel="next"` and `rel="prev"` should be used to get the next and the previous pages.
+
+#### Accepted Parameters
+
+You can filter the list of Renditions returned using the following parameters:
+
+**external_id** – It will return only the Rendition with the exact given external_id (if any).
+
+**per_page** – Number of elements returned in each page. The maximum value allowed is 200 and the default is 50.
+
 ### GET a list for all Renditions for an Asset
 
 Renditions are accessed via the Asset they belong to, as in the example below, through the link identified by the rel="renditions" attribute: 
