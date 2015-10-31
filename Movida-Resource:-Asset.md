@@ -72,7 +72,7 @@ $ curl --digest -u robot_user:password https://movida.example.com/api/assets
     <link rel="segments" href="https://movida.example.com/api/assets/2/segments"/>
   </asset>
   <!-- ... -->
-<linear-schedulings>
+<assets>
 ```
 
 Note that this is a paginated resource. By default, only 50 Assets will be included in each page but you can override this default by using the `per_page` parameter described in the next section. The `total-entries` attribute will indicate the total number of entries and the links `rel="next"` and `rel="prev"` should be used to get the next and the previous pages.
