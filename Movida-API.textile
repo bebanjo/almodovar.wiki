@@ -23,6 +23,9 @@ Since currently the API only deals with scheduling information, it should return
   <link rel="outlets" href="https://movida.bebanjo.net/api/outlets"/>
   <link rel="brands" href="https://movida.bebanjo.net/api/brands"/>
   <link rel="requirements" href="https://movida.bebanjo.net/api/requirements"/>
+  <link rel="deals" href="https://movida.bebanjo.net/api/deals"/>
+  <link rel="assets" href="https://movida.bebanjo.net/api/assets"/>
+  <link rel="renditions" href="https://movida.bebanjo.net/api/renditions"/>
 </movida>
 ```
 
