@@ -13,15 +13,16 @@ This is how a Deal looks through the API:
   <starts type="date">2014-10-10</starts>
   <ends type="date">2015-10-31</ends>
   <rights-updated-at type="datetime">2014-10-01T00:00:00Z</rights-updated-at>
-  <link href="https://staging-movida.bebanjo.net/api/deals/615" rel="self"/>
-  <link href="https://staging-movida.bebanjo.net/api/deals/615/rights" rel="rights"/>
-  <link href="https://staging-movida.bebanjo.net/api/deals/615/metadata" rel="metadata"/>
-  <link href="https://staging-movida.bebanjo.net/api/licensors/114" rel="licensor"/>
-  <link href="https://movida.example.com/deals/2/granted_requirements" rel="granted_requirements"/>
+  <link href="https://movida.example.com/api/deals/123" rel="self"/>
+  <link href="https://movida.example.com/api/deals/123/rights" rel="rights"/>
+  <link href="https://movida.example.com/api/deals/123/metadata" rel="metadata"/>
+  <link href="https://movida.example.com/api/licensors/114" rel="licensor"/>
+  <link href="https://movida.example.com/deals/123/granted_requirements" rel="granted_requirements"/>
+  <link href="https://movida.example.com/deals/123/specific_platforms" rel="specific_platforms"/>
 </deal>
 ```
 
-> ***NOTE:*** This resource links can be expanded using the [expand option](https://github.com/bebanjo/almodovar/wiki/Movida-API#the-expand-me-some-nodes-trick) except the rights, licensor and granted_requirements links.
+> ***NOTE:*** This resource links can be expanded using the [expand option](https://github.com/bebanjo/almodovar/wiki/Movida-API#the-expand-me-some-nodes-trick) except the rights, licensor, granted_requirements and specific_platforms links.
 
 ### GET a list of all deals in the account
 
@@ -56,6 +57,7 @@ Following that link, we can fetch the list of deals in the current account.
     <link rel="rights" href="https://movida.example.com/deals/2/rights"/>
     <link rel="metadata" href="https://movida.example.com/deals/2/metadata"/>
     <link rel="granted_requirements" href="https://movida.example.com/deals/2/granted_requirements"/>
+    <link rel="specific_platforms" href="https://movida.example.com/deals/2/specific_platforms"/>
   </deal>
   <deal>
     <id type="integer">4</id>
@@ -68,7 +70,8 @@ Following that link, we can fetch the list of deals in the current account.
     <link rel="self" href="https://movida.example.com/deals/4"/>
     <link rel="rights" href="https://movida.example.com/deals/4/rights"/>
     <link rel="metadata" href="https://movida.example.com/deals/4/metadata"/>
-    <link href="https://movida.example.com/deals/47/granted_requirements" rel="granted_requirements"/>
+    <link rel="granted_requirements" href="https://movida.example.com/deals/4/granted_requirements"/>
+    <link rel="specific_platforms" href="https://movida.example.com/deals/4/specific_platforms"/>
   </deal>
 </deals>
 ```
@@ -99,6 +102,7 @@ $ curl --digest -u robot_user http://movida.example.com/api/deals?external_id=Ma
     <link rel="rights" href="https://movida.example.com/deals/2/rights"/>
     <link rel="metadata" href="https://movida.example.com/deals/2/metadata"/>
     <link rel="granted_requirements" href="https://movida.example.com/deals/2/granted_requirements"/>
+    <link rel="specific_platforms" href="https://movida.example.com/deals/2/specific_platforms"/>
   </deal>
 </deals>
 ```
@@ -125,6 +129,7 @@ Just do a GET to the URI of the Deal (the one in the attribute `rel="self"`):
   <link rel="rights" href="https://movida.example.com/deals/2/rights"/>
   <link rel="metadata" href="https://movida.example.com/deals/2/metadata"/>
   <link rel="granted_requirements" href="https://movida.example.com/deals/2/granted_requirements"/>
+  <link rel="specific_platforms" href="https://movida.example.com/deals/2/specific_platforms"/>
 </deal>
 ```
 
@@ -140,3 +145,98 @@ Just do a GET to the URI of the Deal (the one in the attribute `rel="self"`):
   * Any granted requirement is added to, updated or removed from the deal
   * Any right is added to, updated or removed from the deal
   
+### Create a new Deal
+
+> This is still on development
+
+To create a Deal, you just need to POST the proper XML representation of a Deal (similar to the ones you get when fetching) to the URL that you can find in the link `rel="deals"` of the root of the API.
+
+For example, this POST would create a Deal: (we’ll use curl’s @ option, which reads the data that is to be posted to the URL from a file)
+
+```bash
+$ cat payload.xml
+```
+```xml
+<?xml version='1.0' encoding='utf-8' ?>
+<deal>
+  <name>Marvel Deal 2013</name>
+  <external-id>Marvel2013</external-id>
+  <right-type>archive</right-type>
+  <starts type="date">2014-06-10</starts>
+  <ends type="date">2015-07-01</ends>
+</deal>
+```
+
+```bash
+$ curl --digest -u robot_user:password -H "Content-Type: application/xml" -X POST -d @payload.xml "https://movida.example.com/api/deals"
+```
+Movida will return the full XML of the Brand just created:
+
+```xml
+<?xml version='1.0' encoding='utf-8' ?>
+<deal>
+  <id type="integer">2</id>
+  <name>Marvel Deal 2013</name>
+  <external-id>Marvel2013</external-id>
+  <right-type>archive</right-type>
+  <starts type="date">2014-06-10</starts>
+  <ends type="date">2015-07-01</ends>
+  <rights-updated-at type='datetime'>2014-06-01T04:47:09Z</rights-updated-at>
+  <link rel="self" href="https://movida.example.com/deals/2"/>
+  <link rel="rights" href="https://movida.example.com/deals/2/rights"/>
+  <link rel="metadata" href="https://movida.example.com/deals/2/metadata"/>
+  <link rel="granted_requirements" href="https://movida.example.com/deals/2/granted_requirements"/>
+  <link rel="specific_platforms" href="https://movida.example.com/deals/2/specific_platforms"/>
+</deal>
+```
+
+### Updating a Deal
+
+> This is still on development
+
+You can update an existing Deal sending a PUT request to the URL of the Deal (that you can get from its link `rel="self"`). You only need to include those attributes of the Deal that you wish to update:
+
+```bash
+$ cat payload.xml
+```
+```xml
+<?xml version='1.0' encoding='utf-8' ?>
+<deal>
+  <name>Marvel Deal 2014</name>
+</deal>
+```
+
+```bash
+$ curl --digest -u robot_user:password -H "Content-Type: application/xml" -X PUT -d @payload.xml "https://movida.example.com/api/deals/2"
+```
+Movida will return the full XML of the Brand just updated:
+
+```xml
+<?xml version='1.0' encoding='utf-8' ?>
+<deal>
+  <id type="integer">2</id>
+  <name>Marvel Deal 2014</name>
+  <external-id>Marvel2013</external-id>
+  <right-type>archive</right-type>
+  <starts type="date">2014-06-10</starts>
+  <ends type="date">2015-07-01</ends>
+  <rights-updated-at type='datetime'>2014-06-01T04:47:09Z</rights-updated-at>
+  <link rel="self" href="https://movida.example.com/deals/2"/>
+  <link rel="rights" href="https://movida.example.com/deals/2/rights"/>
+  <link rel="metadata" href="https://movida.example.com/deals/2/metadata"/>
+  <link rel="granted_requirements" href="https://movida.example.com/deals/2/granted_requirements"/>
+  <link rel="specific_platforms" href="https://movida.example.com/deals/2/specific_platforms"/>
+</deal>
+```
+
+### Deleting a Deal
+
+> This is still on development
+
+You can also delete a Deal using a DELETE request to the Deal URL:
+
+```bash
+$ curl --digest -u robot_user:password -X DELETE "https://movida.example.com/api/deals/2"
+```
+
+Note that deleting a Brand won't delete its series in cascade. Those series will keep existing but they won't belong to any Brand.
