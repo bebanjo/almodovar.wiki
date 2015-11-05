@@ -239,6 +239,74 @@ A right for a feature or a series can be created the same way, issuing a POST re
 
 To create granted_requirements for a right refer to the [Movida Resource: Granted Requirement page](https://github.com/bebanjo/almodovar/wiki/Movida-Resource:-Granted-Requirement)
 
+#### Inheriting attributes from the Deal
+
+> This is still on development
+
+When you create a Right from a Deal you can omit some attributes because those attributes will be inherited from the Deal itself. 
+
+In the case of Deal of Archive type you can omit `right-type`, `starts` and `ends` when creating a Right. So those attributes will be populate with the values on the Deal.
+
+If you have the following Deal:
+
+```xml
+<deal>
+  <id type="integer">123</id>
+  <name>Marvel Deal 2013</name>
+  <external-id>Marvel2013</external-id>
+  <right-type>archive</right-type>
+  <starts type="date">2014-10-10</starts>
+  <ends type="date">2015-10-31</ends>
+  <rights-updated-at type="datetime">2014-10-01T00:00:00Z</rights-updated-at>
+  <link href="https://staging-movida.bebanjo.net/api/deals/123" rel="self"/>
+  <link href="https://staging-movida.bebanjo.net/api/deals/123/rights" rel="rights"/>
+  <link href="https://staging-movida.bebanjo.net/api/deals/123/metadata" rel="metadata"/>
+  <link href="https://staging-movida.bebanjo.net/api/licensors/114" rel="licensor"/>
+  <link href="https://movida.example.com/deals/2/granted_requirements" rel="granted_requirements"/>
+</deal>
+```
+
+And you create the following Right
+
+```bash
+cat right.xml
+```
+```xml
+<right>
+  <external-id>RR12-5</external-id>
+  <episode-selection-type>except</episode-selection-type>
+  <episode-selection>1,3</episode-selection>
+  <link rel="licensable" href="http://movida.example.com/title_groups/2"/>
+</right>
+```
+
+```bash
+curl --digest -u robot_user:password -H "Content-Type: application/xml" -X POST -d @right.xml "https://movida.example.com/api/deals/123/rights"
+```
+
+You'll get the following Right
+
+```xml
+<?xml version="1.0" encoding="UTF-8"?>
+<right>
+  <id type="integer">15</id>
+  <external-id>RR12-5</external-id>
+  <right-type>archive</right-type>
+  <starts type="date">2014-10-10</starts>
+  <ends type="date">2015-10-31</ends>
+  <episode-selection-type>except</episode-selection-type>
+  <episode-selection>1,3</episode-selection>
+  <clearances-included type="boolean">true</clearances-included>
+  <link rel="self" href="http://movida.example.com/api/rights/15"/>
+  <link rel="deal" href="http://movida.example.com/deals/123"/>
+  <link rel="licensable" href="http://movida.example.com/title_groups/2"/>
+  <link rel="granted_requirements" href="https://movida.example.com/rights/15/granted_requirements"/>
+  <link rel="specific_platforms" href="https://movida.example.com/rights/15/specific_platforms"/>
+</right>
+```
+
+As you see `starts`, `ends` and `right-type` are inherited from the Deal. Besides the Right is created with the same `granted_requirements` and `specific_platforms` than the Deal. These resources __cannot be modified__ when the Right is linked to a Deal.
+
 ### Updating a right
 
 As our [[Introduction and Conventions]] page suggests, you can update a right issuing a PUT request to each right URI:
