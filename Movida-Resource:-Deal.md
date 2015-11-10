@@ -170,7 +170,7 @@ $ cat payload.xml
 ```bash
 $ curl --digest -u robot_user:password -H "Content-Type: application/xml" -X POST -d @payload.xml "https://movida.example.com/api/deals"
 ```
-Movida will return the full XML of the Brand just created:
+Movida will return the full XML of the Deal just created:
 
 ```xml
 <?xml version='1.0' encoding='utf-8' ?>
@@ -209,7 +209,7 @@ $ cat payload.xml
 ```bash
 $ curl --digest -u robot_user:password -H "Content-Type: application/xml" -X PUT -d @payload.xml "https://movida.example.com/api/deals/2"
 ```
-Movida will return the full XML of the Brand just updated:
+Movida will return the full XML of the Deal just updated:
 
 ```xml
 <?xml version='1.0' encoding='utf-8' ?>
@@ -239,4 +239,4 @@ You can also delete a Deal using a DELETE request to the Deal URL:
 $ curl --digest -u robot_user:password -X DELETE "https://movida.example.com/api/deals/2"
 ```
 
-Note that deleting a Brand won't delete its series in cascade. Those series will keep existing but they won't belong to any Brand.
+Note that deleting a Deal won't delete its series in cascade. Those series will keep existing but they won't belong to any Deal.
