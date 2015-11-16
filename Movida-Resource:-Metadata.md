@@ -1,6 +1,6 @@
 ### Introduction
 
-The Metadata resource represents all of the text fields associated to a title, title group, asset, brand, scheduling or deal, like synopsis, descriptions, compliance information, etc. Those fields may belong to groups configured as readonly and, in that case, the tag will contain an attribute named `readonly` set to "true" (you can see an example above in the tag `rating`).
+The Metadata resource represents all of the text fields associated to a title, title group, asset, brand, scheduling or deal, like synopsis, descriptions, compliance information, etc.
 
 You can access and update the metadata of a title, title group, asset, brand, scheduling or deal just by following the `metadata` link of each of these resources.
 
@@ -20,7 +20,7 @@ An example of a Metadata information could look like the following:
   <episode-short-description>Lorem ipsum dolor sit amet</episode-short-description>
   <episode-detail>Lorem ipsum dolor sit amet, consectetur adipisicing elit...</episode-detail>
   <source>File</source>
-  <rating readonly="true">PG</rating>
+  <rating>PG</rating>
   <silent type="boolean">true</silent>
   <dvd-release type="datetime">2012-02-12T23:00:00Z</dvd-release>
   <actors type="array">
@@ -94,7 +94,7 @@ Please note that **this behaviour is deprecated**, and you shouldn't rely on it 
   <episode-short-description nil="true"></episode-short-description>
   <episode-detail nil="true"></episode-detail>
   <source nil="true"></source>
-  <rating readonly="true" nil="true"></rating>
+  <rating nil="true"></rating>
   <silent type="boolean" nil="true"></silent>
   <dvd-release type="datetime" nil="true"></dvd-release>
   <actors type="array"></actors>
