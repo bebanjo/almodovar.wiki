@@ -233,4 +233,4 @@ Take into account that all the credits of the contributor, if any, will be delet
 
 ### Metadata and Images
 
-A contributor can have its own [metadata](https://github.com/bebanjo/almodovar/wiki/Movida-Resource:-Metadata) and [images](https://github.com/bebanjo/almodovar/wiki/Movida-Resource:-Image). Which behaves exactly as in other resources like titles, tile_groups or brands.
+A contributor can have its own [metadata](https://github.com/bebanjo/almodovar/wiki/Movida-Resource:-Metadata) and [images](https://github.com/bebanjo/almodovar/wiki/Movida-Resource:-Image). Which behaves exactly as in other resources like for instance [titles](https://github.com/bebanjo/almodovar/wiki/Movida-Resource:-Title), [title group](https://github.com/bebanjo/almodovar/wiki/Movida-Resource:-Title), or [brands](https://github.com/bebanjo/almodovar/wiki/Movida-Resource:-Brand).
