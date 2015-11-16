@@ -1,5 +1,7 @@
 ### Introduction
 
+#### This document is updated to upcoming changes in the contributor resource to include a link to its metadata, please don't rely yet on contributor having metadata.
+
 **Note that only Movida accounts with this feature enabled will expose this API**.
 
 The `Contributor` resource represents any individual that takes part in the production of a piece of audiovisual content. E.g. actors, directors, producers, camera staff, etc.
