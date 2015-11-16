@@ -20,6 +20,7 @@ This is how a `Contributor` resource looks in the API:
   <link rel="self" href="https://movida.example.com/api/contributors/1"/>
   <link rel="credits" href="https://movida.example.com/api/contributors/1/credits"/>
   <link rel="images" href="https://movida.example.com/api/contributors/1/images"/>
+  <link rel="metadata" href="https://movida.example.com/api/contributors/1/metadata"/>
 </contributor>
 ```
 
@@ -55,6 +56,7 @@ $ curl --digest -u robot_user:password https://movida.example.com/api/contributo
     <link rel="self" href="https://movida.example.com/api/contributors/1"/>
     <link rel="credits" href="https://movida.example.com/api/contributors/1/credits"/>
     <link rel="images" href="https://movida.example.com/api/contributors/1/images"/>
+    <link rel="metadata" href="https://movida.example.com/api/contributors/1/metadata"/>
   </contributor>
   <contributor>
     <id type="integer">2</id>
@@ -66,6 +68,7 @@ $ curl --digest -u robot_user:password https://movida.example.com/api/contributo
     <link rel="self" href="https://movida.example.com/api/contributors/2"/>
     <link rel="credits" href="https://movida.example.com/api/contributors/2/credits"/>
     <link rel="images" href="https://movida.example.com/api/contributors/2/images"/>
+    <link rel="metadata" href="https://movida.example.com/api/contributors/2/metadata"/>
   </contributor>
 </contributors>
 ```
@@ -83,7 +86,7 @@ You can filter the list of contributors returned using the following parameters:
 ### Getting a specific contributor
 
 This operation allows you to recover information about one specific contributor.
- 
+
 ```bash
 $ curl --digest -u robot_user:password https://movida.example.com/api/contributor/1
 ```
@@ -100,6 +103,7 @@ $ curl --digest -u robot_user:password https://movida.example.com/api/contributo
   <link rel="self" href="https://movida.example.com/api/contributors/1"/>
   <link rel="credits" href="https://movida.example.com/api/contributors/1/credits"/>
   <link rel="images" href="https://movida.example.com/api/contributors/1/images"/>
+  <link rel="metadata" href="https://movida.example.com/api/contributors/1/metadata"/>
 </contributor>
 ```
 
@@ -141,7 +145,8 @@ Movida will return the full XML of the contributor just created:
   <tags>best actors, best directors</tags>
   <link rel="self" href="https://movida.example.com/api/contributors/3"/>
   <link rel="credits" href="https://movida.example.com/api/contributors/3/credits"/>
-  <link rel="images" href="https://movida.example.com/api/contributors/3/images"/>
+  <link rel="metadata" href="https://movida.example.com/api/contributors/3/metadata"/>
+  <link rel="images" href="https://movida.example.com/api/contributors/3/images"/>  
 </contributor>
 ```
 
@@ -211,6 +216,7 @@ As always, Movida will return the full XML of the resource just updated:
   <tags>best actors, best directors</tags>
   <link rel="self" href="https://movida.example.com/api/contributors/3"/>
   <link rel="credits" href="https://movida.example.com/api/contributors/3/credits"/>
+  <link rel="metadata" href="https://movida.example.com/api/contributors/3/metadata"/>
   <link rel="images" href="https://movida.example.com/api/contributors/3/images"/>
 </contributor>
 ```
@@ -225,6 +231,6 @@ curl --digest -u robot_user:password -X DELETE "https://movida.example.com/api/c
 
 Take into account that all the credits of the contributor, if any, will be deleted too.
 
-### Images
+### Metadata and Images
 
-A contributor can have its own images. This behaves exactly the same way as it does for titles, title groups or brands. You can find more information about that [here](https://github.com/bebanjo/almodovar/wiki/Movida-Resource:-Image).
+A contributor can have its own [metadata](https://github.com/bebanjo/almodovar/wiki/Movida-Resource:-Metadata) and [images](https://github.com/bebanjo/almodovar/wiki/Movida-Resource:-Image). Which behaves exactly as in other resources like titles, tile_groups or brands.
