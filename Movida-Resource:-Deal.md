@@ -147,8 +147,6 @@ Just do a GET to the URI of the Deal (the one in the attribute `rel="self"`):
   
 ### Create a new Deal
 
-> This is still on development
-
 To create a Deal, you just need to POST the proper XML representation of a Deal (similar to the ones you get when fetching) to the URL that you can find in the link `rel="deals"` of the root of the API.
 
 For example, this POST would create a Deal: (we’ll use curl’s @ option, which reads the data that is to be posted to the URL from a file)
@@ -192,8 +190,6 @@ Movida will return the full XML of the Deal just created:
 
 ### Updating a Deal
 
-> This is still on development
-
 You can update an existing Deal sending a PUT request to the URL of the Deal (that you can get from its link `rel="self"`). You only need to include those attributes of the Deal that you wish to update:
 
 ```bash
@@ -230,8 +226,6 @@ Movida will return the full XML of the Deal just updated:
 ```
 
 ### Deleting a Deal
-
-> This is still on development
 
 You can also delete a Deal using a DELETE request to the Deal URL:
 
