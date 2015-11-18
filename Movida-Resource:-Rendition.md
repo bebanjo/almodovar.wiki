@@ -51,8 +51,6 @@ This is how a Rendition looks through the API:
 
 ### GET a list of all renditions in the current account
 
-> This part is currently on development and is not released yet
-
 Renditions are linked from the root of the API, through the link identified with the `rel="renditions"` attribute:
 
 ```xml
