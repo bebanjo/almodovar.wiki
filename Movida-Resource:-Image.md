@@ -22,6 +22,7 @@ In Movida land, an image looks like this:
   <link href="http://wadus.com/movie.jpg" rel="file"/>
   <link href="https://movida.example.com/api/titles/45606" rel="content"/>
   <link href="https://movida.example.com/api/images/1/target_platforms" rel="target_platforms"/>
+  <link href="https://movida.example.com/api/images/1/metadata" rel="metadata"/>
 </image>
 ```
 
@@ -76,6 +77,7 @@ $ curl --digest -u robot_user:password https://movida.example.com/api/titles/456
     <link href="http://wadus.com/movie.jpg" rel="file"/>
     <link href="https://movida.example.com/api/titles/45606" rel="content"/>
     <link href="https://movida.example.com/api/images/1/target_platforms" rel="target_platforms"/>
+    <link href="https://movida.example.com/api/images/1/metadata" rel="metadata"/>
   </image>
   <image>
     <id type="integer">7</id>
@@ -91,6 +93,7 @@ $ curl --digest -u robot_user:password https://movida.example.com/api/titles/456
     <link href="http://wadus.com/dvd_cover.jpg" rel="file"/>
     <link href="https://staging-movida.bebanjo.net/api/titles/45606" rel="content"/>
     <link href="https://movida.example.com/api/images/7/target_platforms" rel="target_platforms"/>
+    <link href="https://movida.example.com/api/images/7/metadata" rel="metadata"/>
   </image>
 </images>
 ```
@@ -130,6 +133,7 @@ Movida will return the full XML of the image just created:
   <link href="" rel="file"/>
   <link href="https://movida.example.com/api/titles/45606" rel="content"/>
   <link href="https://movida.example.com/api/images/1/target_platforms" rel="target_platforms"/>
+  <link href="https://movida.example.com/api/images/1/metadata" rel="metadata"/>
 </image>
 ```
 
@@ -167,6 +171,7 @@ Movida will return the full XML of the image just created:
   <link href="https://external-domain.com/836f80e394fbe24348ace81.jpg" rel="file"/>
   <link href="https://movida.example.com/api/titles/45606" rel="content"/>
   <link href="https://movida.example.com/api/images/99/target_platforms" rel="target_platforms"/>
+  <link href="https://movida.example.com/api/images/99/metadata" rel="metadata"/>
 </image>
 ```
 
@@ -194,6 +199,7 @@ $ curl --digest -u robot_user:password https://movida.example.com/api/images/99
   <link href="https://movida-cloud-image-storage.com/images/343421421-as21232.jpg" rel="file"/>
   <link href="https://movida.example.com/api/titles/45606" rel="content"/>
   <link href="https://movida.example.com/api/images/99/target_platforms" rel="target_platforms"/>
+  <link href="https://movida.example.com/api/images/99/metadata" rel="metadata"/>
 </image>
 ```
 
@@ -243,6 +249,7 @@ The PUT request would return the updated XML of the image:
   <link href="http://wadus.com/movie.jpg" rel="file"/>
   <link href="https://movida.example.com/api/titles/45606" rel="content"/>
   <link href="https://movida.example.com/api/images/1/target_platforms" rel="target_platforms"/>
+  <link href="https://movida.example.com/api/images/1/metadata" rel="metadata"/>
 </image>
 ```
 
