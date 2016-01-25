@@ -2,7 +2,7 @@
 
 The Metadata resource represents all of the text fields associated to a title, title group, asset, brand, scheduling or deal, like synopsis, descriptions, compliance information, etc.
 
-You can access and update the metadata of a title, title group, asset, brand, scheduling or deal just by following the `metadata` link of each of these resources.
+You can access and update the metadata of a title, title group, asset, brand, scheduling, deal, contributor or image just by following the `metadata` link of each of these resources.
 
 One very important thing to note is that each account in Movida may have a different set of Metadata fields. These are defined in a template within each account in Movida, so the output when calling this API may vary depending on the account. In fact, if the template changes, the API will also change automatically. This is very important to note when performing an integration; you should not assume the Metadata nodes will always be there or that their name will never change!
 
