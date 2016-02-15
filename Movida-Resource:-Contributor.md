@@ -79,9 +79,9 @@ Note that this is a paginated resource. By default, only 50 contributors will be
 
 You can filter the list of contributors returned using the following parameters:
 
-**external_id** – It will return only the contributor with that specific external id (if any).
-**full_name** – It will return only the set of contributors whose name matches the query (if any).
-**per_page** – Number of elements returned in each page. The maximum value allowed is 200 and the default is 50.
+* **external_id**: it will return only the contributor with that specific external id (if any).
+* **full_name**: it will return only the set of contributors whose name matches the query (if any).
+* **per_page**: number of elements returned in each page. The maximum value allowed is 200 and the default is 50.
 
 ### Getting a specific contributor
 
