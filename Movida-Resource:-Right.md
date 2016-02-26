@@ -2,7 +2,7 @@
 
 Movida Rights represent the time window in which a content can be displayed. They apply on a feature or a series and they might be part of a Deal or not.
 
-This is how a Movida Right looks like:
+This is how an Archive Right looks like:
 
 ```xml
 <right>
@@ -22,13 +22,46 @@ This is how a Movida Right looks like:
 </right>
 ```
 
+This is how an Catchup Right looks through the API:
+
+```xml
+<right>
+  <id type="integer">5</id>
+  <external-id>RR12-5</external-id>
+  <right-type>catchup</right-type>
+  <start-offset-value>1</start-offset-value>
+  <start-offset-unit>hours</start-offset-unit>
+  <start-offset-reference>after_tx_ends</start-offset-reference>
+  <end-offset-value>30</start-offset-value>
+  <end-offset-unit>days</start-offset-unit>
+  <end-offset-reference>after_tx_ends</start-offset-reference>
+  <episode-selection-type>except</episode-selection-type>
+  <episode-selection>1,7-9</episode-selection>
+  <clearances-included type="boolean">true</clearances-included>
+  <link rel="self" href="https://movida.example.com/rights/4"/>
+  <link rel="licensable" href="http://movida.example.com/title_groups/1"/>
+  <link rel="deal" href="http://movida.example.com/deals/2"/>
+  <link rel="granted_requirements" href="https://movida.example.com/rights/4/granted_requirements"/>
+  <link rel="specific_platforms" href="https://movida.example.com/rights/4/specific_platforms"/>
+  <link href="https://movida.example.com/linear_channels/2" rel="reference_tx_channel"/>
+</right>
+```
+
 ### Right attributes
 
 * **id** (_mandatory_): Movida internal identifier of the right.
 * **external-id** (_optional_): the identifier of the right in the external system.
-* **right-type** (_mandatory_): the type of the right. Possible values are "archive" and "catchup".
-* **starts** (_mandatory_): a timestamp representing when the right starts.
-* **ends** (_mandatory_): a timestamp representing when the right ends.
+* **right-type** (_mandatory_): the type of the right. Possible values are "archive" and "catchup". Its an inmutable attribute.
+* **starts** (_optional_): For archive/catchup right, the date/timestamp representing when the right starts.
+* **ends** (_optional_): For archive/catchup right, the date/timestamp representing when the right ends.
+* **start-offset-value** (_optional_): For catchup rights, one of the attributes to define when the right starts. Allowed values are positive integers. If specified you need to provide `<start-offset-unit>` and `<start-offset-reference>` to define the start completely. 
+* **start-offset-unit** (_optional_): For catchup rights, one of the attributes to define when the right starts. Allowed values are: minutes, hours, days, weeks, months, years. If specified you need to provide `<start-offset-value>` and `<start-offset-reference>` to define the start completely.
+* **start-offset-reference** (_optional_): For catchup rights, one of the attributes to define when the right starts. Allowed values are: before_tx_starts, after_tx_starts, after_tx_ends and after_date. If specified you need to provide `<start-offset-value>` and `<start-offset-reference>` to define the start completely.
+* **reference-start-date** (_optional_): For catchup rights, one of the attributes to define when the right starts. If the `<start-offset-reference>` is _after_date_ you must need to provide a value (of type date) for this attribute.
+* **end-offset-value** (_optional_): For catchup rights, one of the attributes to define when the right ends. Allowed values are positive integers. If specified you need to provide `<end-offset-unit>` and `<end-offset-reference>` to define the end completely.
+* **end-offset-unit** (_optional_): For catchup rights, one of the attributes to define when the right ends. Allowed values are: minutes, hours, days, weeks, months, years. If specified you need to provide `<end-offset-value>` and `<end-offset-reference>` to define the end completely.
+* **end-offset-reference** (_optional_): For catchup rights, one of the attributes to define when the right ends. Allowed values are: after_start, after_tx_ends and after_last_episode. If specified you need to provide `<end-offset-value>` and `<end-offset-unit>` to define the end completely.
+* **reference-tx-nth** (_optional_): For catchup rights, one of the attributes to define when the right ends. Allowed values are: 1 2 3 4 5 6 7 8 9 10 11 12 and all.
 * **episode-selection-type** (_optional_): this attribute only makes sense for rights defined on series. Can take three different values:
   * `all`: the right applies to all episodes in the series.
   * `only`: the right applies to the episode specified in the attribute `<episode-selection>`.
@@ -235,7 +268,56 @@ Movida will return the full XML of the right just created:
 </right>
 ```
 
-A right for a feature or a series can be created the same way, issuing a POST request to that feature or series rights url. 
+When creating a right for a deal the `right-type` must be equal to the deal's `right-type`
+
+A right for a feature or a series can be created the same way, issuing a POST request to that feature or series rights url.
+ 
+In the case you want to create a catchup right for a series where each episode can be put up starting _0 days_ _after the start of each transmission_ in _any channel_. And each episode must be put down _30 days_ after _its transmission date_ you need to provide the following payload
+ 
+```bash
+$ cat payload.xml
+```
+```xml
+<?xml version='1.0' encoding='utf-8' ?>
+<right>
+  <external-id>Marvel2016</external-id>
+  <right-type>catchup</right-type>
+  <start-offset-value type="integer">0</start-offset-value>
+  <start-offset-unit>days</start-offset-unit>
+  <start-offset-reference>after_tx_starts</start-offset-reference>
+  <end-offset-value type="integer">30</end-offset-value>
+  <end-offset-unit>days</end-offset-unit>
+  <end-offset-reference>after_tx_ends</end-offset-reference>
+  <reference-tx-nth>all</reference-tx-nth>
+  <episode-selection-type>all</episode-selection-type>
+</right>
+``` 
+
+```bash
+$ curl --digest -u robot_user:password -H "Content-Type: application/xml" -X POST -d @payload.xml "https://movida.example.com/api/title_groups/1/rights"
+```
+Movida will return the full XML of the Right just created:
+
+```xml
+<?xml version='1.0' encoding='utf-8' ?>
+<right>
+  <id type="integer">2</id>
+  <external-id>Marvel2016</external-id>
+  <right-type>catchup</right-type>
+  <start-offset-value type="integer">0</start-offset-value>
+  <start-offset-unit>days</start-offset-unit>
+  <start-offset-reference>after_tx_starts</start-offset-reference>
+  <end-offset-value type="integer">30</end-offset-value>
+  <end-offset-unit>days</end-offset-unit>
+  <end-offset-reference>after_tx_ends</end-offset-reference>
+  <reference-tx-nth>all</reference-tx-nth>
+  <episode-selection-type>all</episode-selection-type>
+  <link rel="self" href="https://movida.example.com/rights/2"/>
+  <link rel="licensable" href="https://staging-movida.bebanjo.net/api/title_groups/1"/>
+  <link rel="granted_requirements" href="https://movida.example.com/rights/2/granted_requirements"/>
+  <link rel="specific_platforms" href="https://movida.example.com/rights/2/specific_platforms"/>
+</right>
+``` 
 
 To create granted_requirements for a right refer to the [Movida Resource: Granted Requirement page](https://github.com/bebanjo/almodovar/wiki/Movida-Resource:-Granted-Requirement)
 
