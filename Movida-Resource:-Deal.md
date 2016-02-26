@@ -2,7 +2,9 @@
 
 A Deal provides a way to store all rights information as agreed in a licensing deal, where a set of umbrella rights will be agreed (license windows, business models, devices, platforms, etc.) and a list of features or series with equal or different availability windows will be governed by them.
 
-This is how a Deal looks through the API:
+There are two types of Deals based in how we describe they period Archive or Catchup Deals
+
+This is how an Archive Deal looks through the API:
 
 ```xml
 <deal>
@@ -19,6 +21,31 @@ This is how a Deal looks through the API:
   <link href="https://movida.example.com/api/licensors/114" rel="licensor"/>
   <link href="https://movida.example.com/deals/123/granted_requirements" rel="granted_requirements"/>
   <link href="https://movida.example.com/deals/123/specific_platforms" rel="specific_platforms"/>
+</deal>
+```
+
+This is how an Catchup Deal looks through the API:
+
+```xml
+<deal>
+  <id type="integer">123</id>
+  <name>Marvel Deal 2013</name>
+  <external-id>Marvel2013</external-id>
+  <right-type>archive</right-type>
+  <start-offset-value>1</start-offset-value>
+  <start-offset-unit>hours</start-offset-unit>
+  <start-offset-reference>after_tx_ends</start-offset-reference>
+  <end-offset-value>30</start-offset-value>
+  <end-offset-unit>days</start-offset-unit>
+  <end-offset-reference>after_tx_ends</start-offset-reference>
+  <rights-updated-at type="datetime">2014-10-01T00:00:00Z</rights-updated-at>
+  <link href="https://movida.example.com/api/deals/123" rel="self"/>
+  <link href="https://movida.example.com/api/deals/123/rights" rel="rights"/>
+  <link href="https://movida.example.com/api/deals/123/metadata" rel="metadata"/>
+  <link href="https://movida.example.com/api/licensors/114" rel="licensor"/>
+  <link href="https://movida.example.com/deals/123/granted_requirements" rel="granted_requirements"/>
+  <link href="https://movida.example.com/deals/123/specific_platforms" rel="specific_platforms"/>
+  <link href="https://movida.example.com/linear_channels/2" rel="reference_tx_channel"/>
 </deal>
 ```
 
@@ -138,9 +165,17 @@ Just do a GET to the URI of the Deal (the one in the attribute `rel="self"`):
 * **id** (_mandatory_): Movida internal identifier of the deal.
 * **name** (_mandatory_): the name of the deal.
 * **external-id** (_optional_): the identifier of the deal in the external system.
-* **right-type** (_mandatory_): the type of the rights the deal is composed of. Possible values are "archive" and "catchup".
-* **starts** (_optional_): For archive deals, the date from which, the deal applies.
-* **ends** (_optional_): For archive deals, the date until which, the deal applies.
+* **right-type** (_mandatory_): the type of the rights the deal is composed of. Possible values are "archive" and "catchup". Its an inmutable attribute.
+* **starts** (_optional_): For archive/catchup deals, the date from which, the deal applies.
+* **ends** (_optional_): For archive/catchup deals, the date until which, the deal applies.
+* **start-offset-value** (_optional_): For catchup deals, one of the attributes to define the start from which, the deal applies. Allowed values are positive integers. If specified you need to provide `<start-offset-unit>` and `<start-offset-reference>` to define the start completely. 
+* **start-offset-unit** (_optional_): For catchup deals, one of the attributes to define the start from which, the deal applies. Allowed values are: minutes, hours, days, weeks, months, years. If specified you need to provide `<start-offset-value>` and `<start-offset-reference>` to define the start completely.
+* **start-offset-reference** (_optional_): For catchup deals, one of the attributes to define the start from which, the deal applies. Allowed values are: before_tx_starts, after_tx_starts, after_tx_ends and after_date. If specified you need to provide `<start-offset-value>` and `<start-offset-reference>` to define the start completely.
+* **reference-start-date** (_optional_): For catchup deals, one of the attributes to define the start from which, the deal applies. If the `<start-offset-reference>` is _after_date_ you must need to provide a value (of type date) for this attribute.
+* **end-offset-value** (_optional_): For catchup deals, one of the attributes to define the end until which, the deal applies. Allowed values are positive integers. If specified you need to provide `<end-offset-unit>` and `<end-offset-reference>` to define the end completely.
+* **end-offset-unit** (_optional_): For catchup deals, one of the attributes to define the end until which, the deal applies. Allowed values are: minutes, hours, days, weeks, months, years. If specified you need to provide `<end-offset-value>` and `<end-offset-reference>` to define the end completely.
+* **end-offset-reference** (_optional_): For catchup deals, one of the attributes to define the end until which, the deal applies. Allowed values are: after_start, after_tx_ends and after_last_episode. If specified you need to provide `<end-offset-value>` and `<end-offset-unit>` to define the end completely.
+* **reference-tx-nth** (_optional_): For catchup deals, one of the attributes to define the start from which, the deal applies. Allowed values are: 1 2 3 4 5 6 7 8 9 10 11 12 and all.
 * **rights-updated-at** (_read_only_): a timestamp indicating when the rights association with the deal has been updated the last time, in ISO8601 format. Will be nil if there is no rights elements yet. This value is refreshed when:
   * Any granted requirement is added to, updated or removed from the deal
   * Any right is added to, updated or removed from the deal
@@ -188,6 +223,55 @@ Movida will return the full XML of the Deal just created:
 </deal>
 ```
 
+In the case you want to create a catchup deal where each license window can be put up starting _0 days_ _after the start of each transmission_ in _any channel_. And each episode must be put down _30 days_ after _its transmission date_ you need to provide the following payload
+ 
+```bash
+$ cat payload.xml
+```
+```xml
+<?xml version='1.0' encoding='utf-8' ?>
+<deal>
+  <name>Marvel Deal 2016</name>
+  <external-id>Marvel2016</external-id>
+  <right-type>catchup</right-type>
+  <start-offset-value type="integer">0</start-offset-value>
+  <start-offset-unit>days</start-offset-unit>
+  <start-offset-reference>after_tx_starts</start-offset-reference>
+  <end-offset-value type="integer">30</end-offset-value>
+  <end-offset-unit>days</end-offset-unit>
+  <end-offset-reference>after_tx_ends</end-offset-reference>
+  <reference-tx-nth>all</reference-tx-nth>
+</deal>
+``` 
+
+```bash
+$ curl --digest -u robot_user:password -H "Content-Type: application/xml" -X POST -d @payload.xml "https://movida.example.com/api/deals"
+```
+Movida will return the full XML of the Deal just created:
+
+```xml
+<?xml version='1.0' encoding='utf-8' ?>
+<deal>
+  <id type="integer">2</id>
+  <name>Marvel Deal 2016</name>
+  <external-id>Marvel2016</external-id>
+  <right-type>catchup</right-type>
+  <start-offset-value type="integer">0</start-offset-value>
+  <start-offset-unit>days</start-offset-unit>
+  <start-offset-reference>after_tx_starts</start-offset-reference>
+  <end-offset-value type="integer">30</end-offset-value>
+  <end-offset-unit>days</end-offset-unit>
+  <end-offset-reference>after_tx_ends</end-offset-reference>
+  <reference-tx-nth>all</reference-tx-nth>
+  <rights-updated-at type='datetime'>2014-06-01T04:47:09Z</rights-updated-at>
+  <link rel="self" href="https://movida.example.com/deals/2"/>
+  <link rel="rights" href="https://movida.example.com/deals/2/rights"/>
+  <link rel="metadata" href="https://movida.example.com/deals/2/metadata"/>
+  <link rel="granted_requirements" href="https://movida.example.com/deals/2/granted_requirements"/>
+  <link rel="specific_platforms" href="https://movida.example.com/deals/2/specific_platforms"/>
+</deal>
+```
+
 ### Updating a Deal
 
 You can update an existing Deal sending a PUT request to the URL of the Deal (that you can get from its link `rel="self"`). You only need to include those attributes of the Deal that you wish to update:
@@ -224,6 +308,8 @@ Movida will return the full XML of the Deal just updated:
   <link rel="specific_platforms" href="https://movida.example.com/deals/2/specific_platforms"/>
 </deal>
 ```
+
+When updating a Deal is not possible to change its **right-type**
 
 ### Deleting a Deal
 
