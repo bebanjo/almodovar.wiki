@@ -41,12 +41,14 @@ It looks like this:
   <tags>Drama,Action</tags>
   <link href="https://movida.example.com/api/title_groups/215/titles" rel="titles"></link>
   <link href="https://movida.example.com/api/title_groups/215/schedule" rel="schedule"></link>
-  <link href="https://movida.example.com/api/title_groups/215/metadata" rel="metadata"></link>
   <link href="https://movida.example.com/api/title_groups/215/images" rel="images"></link>
+  <link href="https://movida.example.com/api/title_groups/215/metadata" rel="metadata"></link>
+  <link href="https://movida.example.com/api/title_groups/215/collection_entries" rel="collection_entries"></link>
 </title-group>
 ```
 
-> ***NOTE:*** This resource links can be expanded using the [expand option](https://github.com/bebanjo/almodovar/wiki/Movida-API#the-expand-me-some-nodes-trick)
+> ***NOTE:*** This resource links can be expanded using the [expand option](https://github.com/bebanjo/almodovar/wiki/Movida-API#the-expand-me-some-nodes-trick) except the `collection_entries` link
+> ***NOTE:*** `collection_entries` link is a functionality not yet available.
 
 ### Title Group attributes
 
@@ -212,12 +214,12 @@ $ curl -u robot:yourpassword --digest "http://localhost:3000/api"
 </movida>
 ```
 
-The only mandatory field is the name of the title group, all the rest of the fields are optional (but remember that `title-group-type` defaults to `title_group`).
+The only mandatory field is the name of the title group, all the rest of the fields are optional (but remember that `title-group-type` defaults to `collection`).
 
-So we can create a new empty title group just like this (we'll be using curl's `@` option, which reads data to be posted from a file):
+So we can create a new empty collection just like this (we'll be using curl's `@` option, which reads data to be posted from a file):
 
 ```bash
-$ cat title_group.xml 
+$ cat collection.xml 
 ```
 
 ```xml
@@ -238,11 +240,12 @@ $ curl -u robot:yourpassword --digest -H "Content-Type: application/xml" -X POST
   <external-id nil="true"></external-id>
   <title-group-type>title_group</title-group-type>
   <tags></tags>
+  <link rel="self" href="http://movida.example.com/api/title_groups/4"/>
   <link rel="titles" href="http://movida.example.com/api/title_groups/4/titles"/>
   <link rel="schedule" href="http://movida.example.com/api/title_groups/4/schedule"/>
-  <link rel="self" href="http://movida.example.com/api/title_groups/4"/>
-  <link rel="metadata" href="http://movida.example.com/api/title_groups/4/metadata"/>
   <link rel="images" href="https://movida.example.com/api/title_groups/4/images"/>
+  <link rel="metadata" href="http://movida.example.com/api/title_groups/4/metadata"/>
+  <link rel="collection_entries" href="https://movida.example.com/api/title_groups/4/collection_entries"/>
 </title-group>
 ```
 
