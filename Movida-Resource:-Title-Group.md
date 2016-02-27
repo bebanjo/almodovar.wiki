@@ -47,7 +47,7 @@ It looks like this:
 </title-group>
 ```
 
-> ***NOTE:*** This resource links can be expanded using the [expand option](https://github.com/bebanjo/almodovar/wiki/Movida-API#the-expand-me-some-nodes-trick) except the collection_entries link
+> ***NOTE:*** This resource links can be expanded using the [expand option](https://github.com/bebanjo/almodovar/wiki/Movida-API#the-expand-me-some-nodes-trick) except the collection_entries link.
 
 > ***NOTE:*** `collection_entries` link is a functionality not yet available.
 
