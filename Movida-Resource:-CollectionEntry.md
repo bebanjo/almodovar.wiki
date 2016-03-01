@@ -12,7 +12,7 @@ This is how a `CollectionEntry` resource looks like in the API:
   <id type="integer">1</id>
   <position type="integer">1</position>
   <link rel="self" href="https://movida.example.com/api/collection_entries/1"/>
-  <link rel="title_group" href="https://movida.example.com/api/title_groups/3"/>
+  <link rel="collection" href="https://movida.example.com/api/title_groups/3"/>
   <link rel="title" href="https://movida.example.com/api/titles/1"/>
 </collection-entry>
 ```
@@ -40,14 +40,14 @@ $ curl --digest -u robot_user:password https://movida.example.com/api/title_grou
     <id type="integer">1</id>
     <position type="integer">1</position>
     <link rel="self" href="https://movida.example.com/api/collection_entries/1"/>
-    <link rel="title_group" href="https://movida.example.com/api/title_groups/1"/>
+    <link rel="collection" href="https://movida.example.com/api/title_groups/1"/>
     <link rel="title" href="https://movida.example.com/api/titles/1"/>
   </collection-entry>
   <collection-entry>
     <id type="integer">3</id>
     <position type="integer">2</position>
     <link rel="self" href="https://movida.example.com/api/collection_entries/3"/>
-    <link rel="title_group" href="https://movida.example.com/api/title_groups/1"/>
+    <link rel="collection" href="https://movida.example.com/api/title_groups/1"/>
     <link rel="title" href="https://movida.example.com/api/titles/2"/>
   </collection-entry>
 </collection-entries>
@@ -73,7 +73,7 @@ $ curl --digest -u robot_user:password https://movida.example.com/api/collection
   <id type="integer">1</id>
   <position type="integer">1</position>
   <link rel="self" href="https://movida.example.com/api/collection_entries/1"/>
-  <link rel="title_group" href="https://movida.example.com/api/title_groups/3"/>
+  <link rel="collection" href="https://movida.example.com/api/title_groups/3"/>
   <link rel="title" href="https://movida.example.com/api/titles/1"/>
 </collection-entry>
 ```
@@ -105,7 +105,7 @@ Movida will then return the full XML of our brand new collection entry, as usual
   <id type="integer">1</id>
   <position type="integer">1</position>
   <link rel="self" href="https://movida.example.com/api/collection_entries/1"/>
-  <link rel="title_group" href="https://movida.example.com/api/title_groups/4"/>
+  <link rel="collection" href="https://movida.example.com/api/title_groups/4"/>
   <link rel="title" href="https://movida.example.com/api/titles/1"/>
 </collection-entry>
 ```
@@ -136,7 +136,7 @@ As always, Movida will return the full XML of the resource just updated:
   <id type="integer">2</id>
   <position type="integer">10</position>
   <link rel="self" href="https://movida.example.com/api/collection_entries/2"/>
-  <link rel="title_group" href="https://movida.example.com/api/title_groups/4"/>
+  <link rel="collection" href="https://movida.example.com/api/title_groups/4"/>
   <link rel="title" href="https://movida.example.com/api/titles/1"/>
 </collection-entry>
 ```
