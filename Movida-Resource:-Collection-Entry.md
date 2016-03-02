@@ -21,7 +21,7 @@ Please, refer to the [title_groups](https://github.com/bebanjo/almodovar/wiki/Mo
 
 ### CollectionEntry attributes
 
-* **id** (_mandatory_): Movida's internal identifier for a credit. It must not be supplied in the creation of the collection entry, it will be set automatically.
+* **id** (_mandatory_): Movida's internal identifier for a collection entry. It must not be supplied in the creation of the collection entry, it will be set automatically.
 * **position** (_optional_): the position of this collection entry within the list of collection entries of a collection. The value, if provided, must be an integer value greater than zero. And if not provided, it will be automatically assigned to the next available position starting on 1. Trying to set a value greater than the next available position is not possible.
 
 ### Getting the list of collection entries of a collection.
