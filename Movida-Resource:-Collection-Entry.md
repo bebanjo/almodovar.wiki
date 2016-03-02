@@ -2,9 +2,9 @@
 
 > ***NOTE*** This functionality is not yet available
 
-A `CollectionEntry` resource represents the link between a collection and one title.
+A Collection Entry resource represents the link between a collection and one title.
 
-This is how a `CollectionEntry` resource looks like in the API:
+This is how a Collection Entry resource looks like in the API:
 
 ```xml
 <?xml version="1.0" encoding="UTF-8"?>
