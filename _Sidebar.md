@@ -8,7 +8,7 @@
   * [[Blackout|Movida Resource: Blackout]]
   * [[Brand|Movida Resource: Brand]]
   * [[Contributor|Movida Resource: Contributor]]
-  * [[CollectionEntry|Movida Resource: CollectionEntry]]
+  * [[Collection Entry|Movida Resource: Collection Entry]]
   * [[Credit|Movida Resource: Credit]]
   * [[Deal|Movida Resource: Deal]]
   * [[Events feed|Movida Events Feed]]
