@@ -49,8 +49,6 @@ It looks like this:
 
 > ***NOTE:*** This resource links can be expanded using the [expand option](https://github.com/bebanjo/almodovar/wiki/Movida-API#the-expand-me-some-nodes-trick) except the collection_entries link.
 
-> ***NOTE:*** `collection_entries` link is a functionality not yet available.
-
 ### Title Group attributes
 
 * **id** (_mandatory_): Movida internal identifier of the title group. It shouldn't be provided in the creation of the resource, because Movida will assign that value.
