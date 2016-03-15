@@ -1,7 +1,5 @@
 ### Introduction
 
-> ***NOTE*** This functionality is not yet available
-
 A Collection Entry resource represents the link between a collection and one title.
 
 This is how a Collection Entry resource looks like in the API:
