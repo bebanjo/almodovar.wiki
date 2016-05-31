@@ -19,6 +19,7 @@ This is how this very same Scheduling would look through the API:
   <rights-status>cleared</rights-status>
   <publication-status>valid</publication-status>
   <tags>Drama,Action</tags>
+  <automatic-asset-selection type="boolean">false</automatic-asset-selection>
   <link href="https://movida.example.com/api/schedulings/23816" rel="self"/>
   <link href="https://movida.example.com/api/title_groups/190" rel="title_group"/>
   <link href="https://movida.example.com/api/titles/613" rel="title"/>
@@ -100,6 +101,7 @@ $ curl --digest -u robot_user "https://movida.example.com/api/schedulings/23816"
   <rights-status>cleared</rights-status>
   <publication-status>valid</publication-status>
   <tags>Drama,Action</tags>
+  <automatic-asset-selection type="boolean">false</automatic-asset-selection>
   <link href="https://movida.example.com/api/schedulings/23816" rel="self"/>
   <link href="https://movida.example.com/api/title_groups/190" rel="title_group"/>
   <link href="https://movida.example.com/api/titles/613" rel="title"/>
@@ -203,6 +205,7 @@ As always Movida will return the full XML of the scheduling just created:
   <rights-status>cleared</rights-status>
   <publication-status>valid</publication-status>
   <tags>Drama,Action</tags>
+  <automatic-asset-selection type="boolean">false</automatic-asset-selection>
   <link href="https://movida.example.com/api/schedulings/23816" rel="self"/>
   <link href="https://movida.example.com/api/titles/1" rel="title"/>
   <link href="https://movida.example.com/api/assets/1231" rel="asset"/>
@@ -246,6 +249,7 @@ As always Movida will return the full XML of the scheduling just updated:
   <rights-status>cleared</rights-status>
   <publication-status>valid</publication-status>
   <tags>Drama,Action</tags>
+  <automatic-asset-selection type="boolean">false</automatic-asset-selection>
   <link href="https://movida.example.com/api/schedulings/23816" rel="self"/>
   <link href="https://movida.example.com/api/title_groups/190" rel="title_group"/>
   <link href="https://movida.example.com/api/titles/613" rel="title"/>
@@ -257,6 +261,13 @@ As always Movida will return the full XML of the scheduling just updated:
   <link href="https://movida.example.com/api/schedulings/23816/metadata" rel="metadata">
 </scheduling>
 ```
+
+#### Updating the asset of a schedule entry
+
+The `automatic-asset-selection` tag in any scheduling indicates whether the asset of the current scheduling is automatically selected (i.e. the linear asset for catch-up schedulings, and the latest asset for archive schedulings), or whether the asset of the current scheduling is locked to one in particular, and won't be changed automatically.
+
+In order to update the asset of a schedule entry, you'll have to send a PUT request with a payload that includes both the `automatic-asset-selection` tag set to false and the `asset` link pointing to the Asset that you want to  set. Note that only if the `automatic-asset-selection` is present in the payload and set to false, the asset will be updated. In any other case, Movida will ignore the contents of the `asset` link and make no changes.
+
 
 ### Deleting a scheduling
 
