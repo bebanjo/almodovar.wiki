@@ -14,6 +14,7 @@ This is how a Rendition looks through the API:
   <encoding nil="true"/>
   <aspect-ratio>16:9</aspect-ratio> <!-- Valid format: two numbers separated by : or / --> 
   <color>black_and_white</color> <!-- Valid values: color, colorized, black_and_white, black_and_white_and_color -->
+  <frame-rate nil="true"/> <!-- Valid values: positive numbers with or without decimals -->
   <scan>interlaced</scan> <!-- Valid values: interlaced, progressive -->
   <bit-rate-minimum type="integer">600</bit-rate-minimum>
   <bit-rate-maximum type="integer">1200</bit-rate-maximum>
@@ -48,6 +49,8 @@ This is how a Rendition looks through the API:
 * **encoding.** The encoding of the rendition.
 
 * **color.** The field color is validated when it's specified. The list of allowed values is: 'color', 'colorized', 'black_and_white', 'black_and_white_and_color'.
+
+* **frame-rate.** The field frame-rate is validated when it's specified. The valid value has to be positive numbers with or without decimals
 
 * **scan.** The field scan is validated when it's specified. The list of allowed values is: 'interlaced', 'progressive'.
 
@@ -103,6 +106,7 @@ $ curl --digest -u robot_user:password https://movida.example.com/api/renditions
     <encoding nil="true"/>
     <aspect-ratio>16:9</aspect-ratio>
     <color>black_and_white</color>
+    <frame-rate nil="true"/>
     <scan>interlaced</scan>
     <bit-rate-minimum type="integer">600</bit-rate-minimum>
     <bit-rate-maximum type="integer">1200</bit-rate-maximum>
@@ -127,6 +131,7 @@ $ curl --digest -u robot_user:password https://movida.example.com/api/renditions
     <encoding nil="true"/>
     <aspect-ratio>16:9</aspect-ratio>
     <color>color</color>
+    <frame-rate nil="true"/>
     <scan>progressive</scan>
     <bit-rate-minimum type="integer">600</bit-rate-minimum>
     <bit-rate-maximum type="integer">1200</bit-rate-maximum>
@@ -189,6 +194,7 @@ $ curl --digest -u roboot_user:password http://movida.example.com/api/assets/46/
     <encoding>H264</encoding>
     <aspect-ratio>16:9</aspect-ratio>
     <color>black_and_white</color>
+    <frame-rate nil="true"/>
     <scan>interlaced</scan>
     <bit-rate-minimum type="integer">600</bit-rate-minimum>
     <bit-rate-maximum type="integer">1200</bit-rate-maximum>
@@ -213,6 +219,7 @@ $ curl --digest -u roboot_user:password http://movida.example.com/api/assets/46/
     <encoding>H264</encoding>
     <aspect-ratio>16:9</aspect-ratio>
     <color>black_and_white</color>
+    <frame-rate nil="true"/>
     <scan>interlaced</scan>
     <bit-rate-minimum>600</bit-rate-minimum>
     <bit-rate-maximum>1200</bit-rate-maximum>
@@ -255,6 +262,7 @@ $ curl --digest -u roboot_user:password https://movida.example.com/api/rendition
   <height type="integer">720</height>
   <encoding>H264</encoding>
   <color>black_and_white</color>
+  <frame-rate nil="true"/>
   <scan>interlaced</scan>
   <aspect-ratio>16:9</aspect-ratio>
   <bit-rate-minimum>600</bit-rate-minimum>
@@ -290,6 +298,7 @@ This would expand the ‘rel=audio_tracks’ link, and then would also expand th
   <height type="integer">720</height>
   <encoding nil="true"/>
   <color>black_and_white_and_color</color>
+  <frame-rate nil="true"/>
   <scan>interlaced</scan>
   <aspect-ratio>16:9</aspect-ratio>
   <bit-rate-minimum>600</bit-rate-minimum>
@@ -358,6 +367,7 @@ cat rendition.xml
   <height type="integer">720</height>
   <encoding>H264</encoding>
   <color>black_and_white</color>
+  <frame-rate>29.97</frame-rate>
   <scan>interlaced</scan>
   <bit-rate-minimum>600</bit-rate-minimum>
   <bit-rate-maximum>1200</bit-rate-maximum>
@@ -384,6 +394,7 @@ Movida will return the full XML of the rendition just created:
   <height type="integer">720</height>
   <encoding>H264</encoding>
   <color>black_and_white</color>
+  <frame-rate>29.97</frame-rate>
   <scan>interlaced</scan>
   <bit-rate-minimum>600</bit-rate-minimum>
   <bit-rate-maximum>1200</bit-rate-maximum>
@@ -432,6 +443,7 @@ As always Movida will return the full XML of the rendition just updated:
   <height type="integer">600</height>
   <encoding>H264</encoding>
   <color>color</color>
+  <frame-rate nil="true"/>
   <scan>interlaced</scan>
   <bit-rate-minimum>600</bit-rate-minimum>
   <bit-rate-maximum>1200</bit-rate-maximum>
