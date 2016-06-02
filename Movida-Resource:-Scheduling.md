@@ -4,7 +4,7 @@ A 'Scheduling' is a shortcut for 'Scheduled Title'. In the VoD world, it corresp
 
 A VoD Schedule is composed of many Schedulings; it is composed of all the list of all the titles that have been scheduled in it (from a put up date to a take down date). In Movida, a scheduling looks like this:
 
-[[https://github.com/bebanjo/almodovar.wiki/blob/master/img/scheduling.png|alt=scheduling]]
+[[https://raw.github.com/wiki/bebanjo/almodovar/scheduling.png|alt=Scheduling]]
 
 In this case, "Episode 10, One to Go" of Series (or Title Group) "CSI: Crime Scene Investigation. 9"  is scheduled in Platform BeBanjo Movies from Apr 1, 2010 to June 1, 2010
 
