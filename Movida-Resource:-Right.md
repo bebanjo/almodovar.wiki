@@ -159,8 +159,6 @@ curl --digest -u robot_user https://movida.example.com/api/deals/2/rights
     <starts type="date">2013-01-10</starts>
     <ends type="date">2015-01-00T00:00</ends>
     <clearances-included type="boolean">true</clearances-included>
-    <utility-limit nil="true"/>
-    <repeats type="boolean">false</repeats>
     <minimum-exploitation nil="true"/>
     <maximum-exploitation nil="true"/>
     <parity nil="true"/>
@@ -214,8 +212,6 @@ curl --digest -u robot_user https://movida.example.com/api/titles/12/rights
     <starts type="date">2013-10-10</starts>
     <ends type="date">2014-10-10</ends>
     <clearances-included type="boolean">true</clearances-included>
-    <utility-limit nil="true"/>
-    <repeats type="boolean">false</repeats>
     <minimum-exploitation nil="true"/>
     <maximum-exploitation nil="true"/>
     <parity nil="true"/>
@@ -230,8 +226,6 @@ curl --digest -u robot_user https://movida.example.com/api/titles/12/rights
     <starts type="date">2011-11-10</starts>
     <ends type="date">2012-10-10</ends>
     <clearances-included type="boolean">true</clearances-included>
-    <utility-limit nil="true"/>
-    <repeats type="boolean">false</repeats>
     <minimum-exploitation nil="true"/>
     <maximum-exploitation nil="true"/>
     <parity nil="true"/>
@@ -259,8 +253,6 @@ curl --digest -u robot_user https://movida.example.com/rights/6
   <starts type="date">2013-01-10</starts>
   <ends type="date">2015-01-00T00:00</ends>
   <clearances-included type="boolean">true</clearances-included>
-  <utility-limit nil="true"/>
-  <repeats type="boolean">false</repeats>
   <minimum-exploitation nil="true"/>
   <maximum-exploitation nil="true"/>
   <parity nil="true"/>
