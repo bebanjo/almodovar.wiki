@@ -14,6 +14,11 @@ This is how an Archive Right looks like:
   <episode-selection-type>except</episode-selection-type>
   <episode-selection>1,7-9</episode-selection>
   <clearances-included type="boolean">true</clearances-included>
+  <utility-limit type="integer">3</utility-limit>
+  <repeats type="boolean">false</repeats>
+  <minimum-exploitation type="integer">10</minimum-exploitation>
+  <maximum-exploitation type="integer">30</maximum-exploitation>
+  <parity>start+end</parity>
   <link rel="self" href="https://movida.example.com/rights/4"/>
   <link rel="licensable" href="http://movida.example.com/title_groups/1"/>
   <link rel="deal" href="http://movida.example.com/deals/2"/>
@@ -38,6 +43,11 @@ This is how an Catchup Right looks through the API:
   <episode-selection-type>except</episode-selection-type>
   <episode-selection>1,7-9</episode-selection>
   <clearances-included type="boolean">true</clearances-included>
+  <utility-limit type="integer">3</utility-limit>
+  <repeats type="boolean">false</repeats>
+  <minimum-exploitation type="integer">10</minimum-exploitation>
+  <maximum-exploitation type="integer">30</maximum-exploitation>
+  <parity>start+end</parity>
   <link rel="self" href="https://movida.example.com/rights/4"/>
   <link rel="licensable" href="http://movida.example.com/title_groups/1"/>
   <link rel="deal" href="http://movida.example.com/deals/2"/>
@@ -70,6 +80,13 @@ This is how an Catchup Right looks through the API:
   * `1,3-5,7,9` range includes the episodes 1, 3, 4, 5, 7 and 9
   * `1-3,9,11-13` range includes the episodes 1, 2, 3, 9, 11, 12 and 13
 * **clearances-included** (_optional_): if not specified at creation it will default to true.
+* **utility-limit** (_optional_): indicates the maximum number of episodes on a series that can be available to any one time. So this attribute can only be set on rights applied to series. Allowed values are: nil (if theres is no such restriction) and positive integers greater than 0.
+* **repeats** (_optional_): if not specified at creation it will defaut to false. Indicates if an episode cannot be repeated until all episodes in the series have been scheduled. So this attribute can only be set on rights applied to series. Allowed values are: true or false
+* **minimum-exploitation** (_optional_): indicates the minimum duration in days on exploitation. Allowed values are: nil (if there is no such limit) and integer values greater or equal than 0. If a value maximum_explotation is provided too must be lower than that.
+* **maximum-exploitation** (_optional_): indicates the maximum duration in days on exploitation. Allowed values are: nil (if there is no such limit) and integer values greater or equal than 0. If a value minimum_explotation is provided too must be higher than that.
+* **parity** (_optional_): indicates if schedule entries must be specified en every platform with the same: start date, end date or same start and end dates. Allowed values are: nil (if there is no such restriction), 'start', 'end', and 'start+end'
+
+> **utility-limit**, **repeats**, **minimum-exploitation**, **maximum-exploitation** and **parity** attributes are currently on development 
 
 ### Get a list of rights from a Deal
 
@@ -81,6 +98,9 @@ Given an existing Deal, for example:
   <name>Marvel Deal 2013</name>
   <external-id>Marvel2013</external-id>
   <right-type>archive</right-type>
+  <minimum-exploitation nil="true"/>
+  <maximum-exploitation nil="true"/>
+  <parity nil="true"/>
   <link rel="self" href="https://movida.example.com/deals/2"/>
   <link rel="rights" href="https://movida.example.com/deals/2/rights"/>
 </deal>
@@ -102,6 +122,11 @@ curl --digest -u robot_user https://movida.example.com/api/deals/2/rights
     <ends type="date">2011-10-10</ends>
     <episode-selection-type>all</episode-selection-type>
     <clearances-included type="boolean">true</clearances-included>
+    <utility-limit nil="true"/>
+    <repeats type="boolean">false</repeats>
+    <minimum-exploitation nil="true"/>
+    <maximum-exploitation nil="true"/>
+    <parity nil="true"/>
     <link rel="self" href="https://movida.example.com/rights/4"/>
     <link rel="licensable" href="http://movida.example.com/title_groups/1"/>
     <link rel="deal" href="http://movida.example.com/deals/2"/>
@@ -116,6 +141,11 @@ curl --digest -u robot_user https://movida.example.com/api/deals/2/rights
     <episode-selection-type>only</episode-selection-type>
     <episode-selection>1-5,7,9</episode-selection>
     <clearances-included type="boolean">true</clearances-included>
+    <utility-limit nil="true"/>
+    <repeats type="boolean">false</repeats>
+    <minimum-exploitation nil="true"/>
+    <maximum-exploitation nil="true"/>
+    <parity nil="true"/>
     <link rel="self" href="https://movida.example.com/rights/5"/>
     <link rel="licensable" href="http://movida.example.com/title_groups/1"/>
     <link rel="deal" href="http://movida.example.com/deals/2"/>
@@ -129,6 +159,9 @@ curl --digest -u robot_user https://movida.example.com/api/deals/2/rights
     <starts type="date">2013-01-10</starts>
     <ends type="date">2015-01-00T00:00</ends>
     <clearances-included type="boolean">true</clearances-included>
+    <minimum-exploitation nil="true"/>
+    <maximum-exploitation nil="true"/>
+    <parity nil="true"/>
     <link rel="self" href="https://movida.example.com/rights/6"/>
     <link rel="licensable" href="http://movida.example.com/titles/3"/>
     <link rel="deal" href="http://movida.example.com/deals/2"/>
@@ -143,7 +176,7 @@ curl --digest -u robot_user https://movida.example.com/api/deals/2/rights
 Given an existing feature, for example:
 
 ```xml
-<title>
+  <title>
     <id type="integer">12</id>
     <name>Silicon Computers</name>
     <title>Silicon Computers</title>
@@ -179,6 +212,9 @@ curl --digest -u robot_user https://movida.example.com/api/titles/12/rights
     <starts type="date">2013-10-10</starts>
     <ends type="date">2014-10-10</ends>
     <clearances-included type="boolean">true</clearances-included>
+    <minimum-exploitation nil="true"/>
+    <maximum-exploitation nil="true"/>
+    <parity nil="true"/>
     <link rel="self" href="https://movida.example.com/api/rights/7"/>
     <link rel="licensable" href="http://movida.example.com/api/titles/12"/>
     <link rel="granted_requirements" href="https://movida.example.com/rights/7/granted_requirements"/>
@@ -190,6 +226,9 @@ curl --digest -u robot_user https://movida.example.com/api/titles/12/rights
     <starts type="date">2011-11-10</starts>
     <ends type="date">2012-10-10</ends>
     <clearances-included type="boolean">true</clearances-included>
+    <minimum-exploitation nil="true"/>
+    <maximum-exploitation nil="true"/>
+    <parity nil="true"/>
     <link rel="self" href="https://movida.example.com/rights/8"/>
     <link rel="licensable" href="http://movida.example.com/api/titles/12"/>
     <link rel="granted_requirements" href="https://movida.example.com/rights/8/granted_requirements"/>
@@ -214,6 +253,9 @@ curl --digest -u robot_user https://movida.example.com/rights/6
   <starts type="date">2013-01-10</starts>
   <ends type="date">2015-01-00T00:00</ends>
   <clearances-included type="boolean">true</clearances-included>
+  <minimum-exploitation nil="true"/>
+  <maximum-exploitation nil="true"/>
+  <parity nil="true"/>
   <link rel="self" href="https://movida.example.com/rights/6"/>
   <link rel="licensable" href="http://movida.example.com/titles/3"/>
   <link rel="deal" href="http://movida.example.com/deals/2"/>
@@ -260,6 +302,11 @@ Movida will return the full XML of the right just created:
   <episode-selection-type>except</episode-selection-type>
   <episode-selection>1,3</episode-selection>
   <clearances-included type="boolean">true</clearances-included>
+  <utility-limit nil="true"/>
+  <repeats type="boolean">false</repeats>
+  <minimum-exploitation nil="true"/>
+  <maximum-exploitation nil="true"/>
+  <parity nil="true"/>
   <link rel="self" href="http://movida.example.com/api/rights/13"/>
   <link rel="deal" href="http://movida.example.com/deals/9"/>
   <link rel="licensable" href="http://movida.example.com/title_groups/1"/>
@@ -312,6 +359,11 @@ Movida will return the full XML of the Right just created:
   <end-offset-reference>after_tx_ends</end-offset-reference>
   <reference-tx-nth>all</reference-tx-nth>
   <episode-selection-type>all</episode-selection-type>
+  <utility-limit nil="true"/>
+  <repeats type="boolean">false</repeats>
+  <minimum-exploitation nil="true"/>
+  <maximum-exploitation nil="true"/>
+  <parity nil="true"/>
   <link rel="self" href="https://movida.example.com/rights/2"/>
   <link rel="licensable" href="https://staging-movida.bebanjo.net/api/title_groups/1"/>
   <link rel="granted_requirements" href="https://movida.example.com/rights/2/granted_requirements"/>
@@ -340,6 +392,9 @@ If you have the following Deal:
   <starts type="date">2014-10-10</starts>
   <ends type="date">2015-10-31</ends>
   <rights-updated-at type="datetime">2014-10-01T00:00:00Z</rights-updated-at>
+  <minimum-exploitation>1</minimum-exploitation>
+  <maximum-exploitation>10</maximum-exploitation>
+  <parity>start+end</parity>
   <link href="https://staging-movida.bebanjo.net/api/deals/123" rel="self"/>
   <link href="https://staging-movida.bebanjo.net/api/deals/123/rights" rel="rights"/>
   <link href="https://staging-movida.bebanjo.net/api/deals/123/metadata" rel="metadata"/>
@@ -379,6 +434,11 @@ You'll get the following Right
   <episode-selection-type>except</episode-selection-type>
   <episode-selection>1,3</episode-selection>
   <clearances-included type="boolean">true</clearances-included>
+  <utility-limit nil="true"/>
+  <repeats type="boolean">false</repeats>
+  <minimum-exploitation>1</minimum-exploitation>
+  <maximum-exploitation>10</maximum-exploitation>
+  <parity>start+end</parity>
   <link rel="self" href="http://movida.example.com/api/rights/15"/>
   <link rel="deal" href="http://movida.example.com/deals/123"/>
   <link rel="licensable" href="http://movida.example.com/title_groups/2"/>
@@ -420,6 +480,11 @@ As always Movida will return the full XML of the right just updated:
   <episode-selection-type>only</episode-selection-type>
   <episode-selection>1,2</episode-selection>
   <clearances-included type="boolean">true</clearances-included>
+  <utility-limit nil="true"/>
+  <repeats type="boolean">false</repeats>
+  <minimum-exploitation>1</minimum-exploitation>
+  <maximum-exploitation>10</maximum-exploitation>
+  <parity>start+end</parity>
   <link rel="self" href="http://movida.example.com/api/rights/13"/>
   <link rel="deal" href="http://movida.example.com/deals/9"/>
   <link rel="licensable" href="http://movida.example.com/title_groups/1"/>
