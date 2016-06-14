@@ -15,6 +15,9 @@ This is how an Archive Deal looks through the API:
   <starts type="date">2014-10-10</starts>
   <ends type="date">2015-10-31</ends>
   <rights-updated-at type="datetime">2014-10-01T00:00:00Z</rights-updated-at>
+  <minimum-exploitation type="integer">10</minimum-exploitation>
+  <maximum-exploitation type="integer">30</maximum-exploitation>
+  <parity>start+end</parity>
   <link href="https://movida.example.com/api/deals/123" rel="self"/>
   <link href="https://movida.example.com/api/deals/123/rights" rel="rights"/>
   <link href="https://movida.example.com/api/deals/123/metadata" rel="metadata"/>
@@ -39,6 +42,9 @@ This is how an Catchup Deal looks through the API:
   <end-offset-unit>days</start-offset-unit>
   <end-offset-reference>after_tx_ends</start-offset-reference>
   <rights-updated-at type="datetime">2014-10-01T00:00:00Z</rights-updated-at>
+  <minimum-exploitation type="integer">10</minimum-exploitation>
+  <maximum-exploitation type="integer">30</maximum-exploitation>
+  <parity>start+end</parity>
   <link href="https://movida.example.com/api/deals/123" rel="self"/>
   <link href="https://movida.example.com/api/deals/123/rights" rel="rights"/>
   <link href="https://movida.example.com/api/deals/123/metadata" rel="metadata"/>
@@ -80,6 +86,9 @@ Following that link, we can fetch the list of deals in the current account.
     <starts type="date">2014-10-10</starts>
     <ends type="date">2015-10-31</ends>
     <rights-updated-at type='datetime'>2014-10-26T04:47:09Z</rights-updated-at>
+    <minimum-exploitation nil="true"/>
+    <maximum-exploitation nil="true"/>
+    <parity nil="true"/>
     <link rel="self" href="https://movida.example.com/deals/2"/>
     <link rel="rights" href="https://movida.example.com/deals/2/rights"/>
     <link rel="metadata" href="https://movida.example.com/deals/2/metadata"/>
@@ -94,6 +103,9 @@ Following that link, we can fetch the list of deals in the current account.
     <starts type="date">2014-06-10</starts>
     <ends type="date">2015-07-01</ends>
     <rights-updated-at type='datetime'>2014-06-01T04:47:09Z</rights-updated-at>
+    <minimum-exploitation nil="true"/>
+    <maximum-exploitation nil="true"/>
+    <parity nil="true"/>
     <link rel="self" href="https://movida.example.com/deals/4"/>
     <link rel="rights" href="https://movida.example.com/deals/4/rights"/>
     <link rel="metadata" href="https://movida.example.com/deals/4/metadata"/>
@@ -125,6 +137,9 @@ $ curl --digest -u robot_user http://movida.example.com/api/deals?external_id=Ma
     <starts type="date">2014-06-10</starts>
     <ends type="date">2015-07-01</ends>
     <rights-updated-at type='datetime'>2014-10-26T04:47:09Z</rights-updated-at>
+    <minimum-exploitation nil="true"/>
+    <maximum-exploitation nil="true"/>
+    <parity nil="true"/>
     <link rel="self" href="https://movida.example.com/deals/2"/>
     <link rel="rights" href="https://movida.example.com/deals/2/rights"/>
     <link rel="metadata" href="https://movida.example.com/deals/2/metadata"/>
@@ -152,6 +167,9 @@ Just do a GET to the URI of the Deal (the one in the attribute `rel="self"`):
   <starts type="date">2014-06-10</starts>
   <ends type="date">2015-07-01</ends>
   <rights-updated-at type='datetime'>2014-06-01T04:47:09Z</rights-updated-at>
+  <minimum-exploitation nil="true"/>
+  <maximum-exploitation nil="true"/>
+  <parity nil="true"/>
   <link rel="self" href="https://movida.example.com/deals/2"/>
   <link rel="rights" href="https://movida.example.com/deals/2/rights"/>
   <link rel="metadata" href="https://movida.example.com/deals/2/metadata"/>
@@ -179,6 +197,11 @@ Just do a GET to the URI of the Deal (the one in the attribute `rel="self"`):
 * **rights-updated-at** (_read_only_): a timestamp indicating when the rights association with the deal has been updated the last time, in ISO8601 format. Will be nil if there is no rights elements yet. This value is refreshed when:
   * Any granted requirement is added to, updated or removed from the deal
   * Any right is added to, updated or removed from the deal
+* **minimum-exploitation** (_optional_): indicates the minimum duration in days on exploitation. Allowed values are: nil (if there is no such limit) and integer values greater or equal than 0. If a value maximum_explotation is provided too must be lower than that.
+* **maximum-exploitation** (_optional_): indicates the maximum duration in days on exploitation. Allowed values are: nil (if there is no such limit) and integer values greater or equal than 0. If a value minimum_explotation is provided too must be higher than that.
+* **parity** (_optional_): indicates if schedule entries must be specified en every platform with the same: start date, end date or same start and end dates. Allowed values are: nil (if there is no such restriction), 'start', 'end', and 'start+end'
+
+> **minimum-exploitation**, **maximum-exploitation** and **parity** attributes are currently on development   
   
 ### Create a new Deal
 
@@ -215,6 +238,9 @@ Movida will return the full XML of the Deal just created:
   <starts type="date">2014-06-10</starts>
   <ends type="date">2015-07-01</ends>
   <rights-updated-at type='datetime'>2014-06-01T04:47:09Z</rights-updated-at>
+  <minimum-exploitation nil="true"/>
+  <maximum-exploitation nil="true"/>
+  <parity nil="true"/>
   <link rel="self" href="https://movida.example.com/deals/2"/>
   <link rel="rights" href="https://movida.example.com/deals/2/rights"/>
   <link rel="metadata" href="https://movida.example.com/deals/2/metadata"/>
@@ -264,6 +290,9 @@ Movida will return the full XML of the Deal just created:
   <end-offset-reference>after_tx_ends</end-offset-reference>
   <reference-tx-nth>all</reference-tx-nth>
   <rights-updated-at type='datetime'>2014-06-01T04:47:09Z</rights-updated-at>
+  <minimum-exploitation nil="true"/>
+  <maximum-exploitation nil="true"/>
+  <parity nil="true"/>
   <link rel="self" href="https://movida.example.com/deals/2"/>
   <link rel="rights" href="https://movida.example.com/deals/2/rights"/>
   <link rel="metadata" href="https://movida.example.com/deals/2/metadata"/>
@@ -301,6 +330,9 @@ Movida will return the full XML of the Deal just updated:
   <starts type="date">2014-06-10</starts>
   <ends type="date">2015-07-01</ends>
   <rights-updated-at type='datetime'>2014-06-01T04:47:09Z</rights-updated-at>
+  <minimum-exploitation nil="true"/>
+  <maximum-exploitation nil="true"/>
+  <parity nil="true"/>
   <link rel="self" href="https://movida.example.com/deals/2"/>
   <link rel="rights" href="https://movida.example.com/deals/2/rights"/>
   <link rel="metadata" href="https://movida.example.com/deals/2/metadata"/>
