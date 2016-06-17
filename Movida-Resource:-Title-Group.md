@@ -194,6 +194,110 @@ This would expand the 'rel=schedule' link, and then would also expand the 'rel=s
 </title-group>
 ```
 
+### GET a list of all titles on a title group
+
+If you needed to access all titles on a title group you can access like this:
+
+```
+$ curl --digest -u robot_user http://movida.example.com/api/title_groups/41/titles
+```
+
+And would yield something like:
+
+```xml
+<?xml version='1.0' encoding='utf-8' ?>
+<titles type='array'>
+  <title>
+    <id type="integer">73</id>
+    <title>E01, Episode 1</title>
+    <name>Episode 1</name>
+    <episode-number type="integer">1</episode-number>
+    <external-id>C5147630001</external-id>
+    <title-type>episode</title-type>
+    <tags>Drama,Action</tags>
+    <link href="http://movida.example.com/api/titles/73" rel="self"/>
+    <link href="http://movida.example.com/api/titles/73/schedule" rel="schedule"/>
+    <link href="http://movida.example.com/api/titles/73/availability_windows" rel="availability_windows"/>
+    <link href="http://movida.example.com/api/title_groups/41" rel="series"/>
+    <link href="http://movida.example.com/api/titles/73/images" rel="images"/>
+    <link href="http://movida.example.com/api/titles/73/metadata" rel="metadata"/>
+  </title>
+  <title>
+    <id type="integer">74</id>
+    <title>E02, Episode 2</title>
+    <name>Episode 2</name>
+    <episode-number type="integer">1</episode-number>
+    <external-id>C5147630002</external-id>
+    <title-type>episode</title-type>
+    <tags>Drama,Action</tags>
+    <link href="http://movida.example.com/api/titles/74" rel="self"/>
+    <link href="http://movida.example.com/api/titles/74/schedule" rel="schedule"/>
+    <link href="http://movida.example.com/api/titles/74/availability_windows" rel="availability_windows"/>
+    <link href="http://movida.example.com/api/title_groups/41" rel="series"/>
+    <link href="http://movida.example.com/api/titles/74/images" rel="images"/>
+    <link href="http://movida.example.com/api/titles/74/metadata" rel="metadata"/>
+  </title>
+</titles>
+```
+
+Note that this is not a paginated endpoint for the Title resource by default. But you can enable pagination following next instructions.
+
+### Accepted Parameters
+
+* **pagination** - Note that this is not paginated endpoint for the Title resource. If you want to enable pagination you need to provide the pagination parameter with a value of "true".
+* **per_page** – Number of elements returned in each page. The maximum value allowed is 200 and the default is 50. Only effective when enable pagination.
+* **page** – Number of the page you want to be returner. Only effective when enable pagination.
+
+### GET A paginated list of all titles on a title group
+
+To returns a paginated list of all titles for a title group, it would go like this:
+
+```
+$ curl --digest -u robot_user http://movida.example.com/api/title_groups/41/titles?pagination=true
+```
+
+And would yield something like:
+
+```xml
+<?xml version='1.0' encoding='utf-8' ?>
+<titles type='array'>
+  <total-entries>2</total-entries>
+  <link rel="next" href="http://movida.example.com/api/title_groups/41/titles?pagination=true&page=2"/>
+  <title>
+    <id type="integer">73</id>
+    <title>E01, Episode 1</title>
+    <name>Episode 1</name>
+    <episode-number type="integer">1</episode-number>
+    <external-id>C5147630001</external-id>
+    <title-type>episode</title-type>
+    <tags>Drama,Action</tags>
+    <link href="http://movida.example.com/api/titles/73" rel="self"/>
+    <link href="http://movida.example.com/api/titles/73/schedule" rel="schedule"/>
+    <link href="http://movida.example.com/api/titles/73/availability_windows" rel="availability_windows"/>
+    <link href="http://movida.example.com/api/title_groups/41" rel="series"/>
+    <link href="http://movida.example.com/api/titles/73/images" rel="images"/>
+    <link href="http://movida.example.com/api/titles/73/metadata" rel="metadata"/>
+  </title>
+  <title>
+    <id type="integer">74</id>
+    <title>E02, Episode 2</title>
+    <name>Episode 2</name>
+    <episode-number type="integer">1</episode-number>
+    <external-id>C5147630002</external-id>
+    <title-type>episode</title-type>
+    <tags>Drama,Action</tags>
+    <link href="http://movida.example.com/api/titles/74" rel="self"/>
+    <link href="http://movida.example.com/api/titles/74/schedule" rel="schedule"/>
+    <link href="http://movida.example.com/api/titles/74/availability_windows" rel="availability_windows"/>
+    <link href="http://movida.example.com/api/title_groups/41" rel="series"/>
+    <link href="http://movida.example.com/api/titles/74/images" rel="images"/>
+    <link href="http://movida.example.com/api/titles/74/metadata" rel="metadata"/>
+  </title>
+</titles>
+```
+
+Note that this is a paginated endpoint for the Title resource. By default, only 50 Titles will be included in each page but you can override this default by using the per_page parameter. The total-entries attribute will indicate the total number of entries and the links rel="next" and rel="prev" should be used to get the next and the previous pages so you can navigate for all the Titles for a title group.
+
 ## Creating title groups
 
 Creating new title groups is easy, you just have to post a title group resource (like the ones you get when retrieving title groups) to the URL of a `link` whose `rel` is `title_groups`, like the one you'll find in the API root:
