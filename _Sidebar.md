@@ -10,6 +10,7 @@
   * [[Contributor|Movida Resource: Contributor]]
   * [[Collection Entry|Movida Resource: Collection Entry]]
   * [[Credit|Movida Resource: Credit]]
+  * [[Credit Role|Movida Resource: Credit Role]]
   * [[Deal|Movida Resource: Deal]]
   * [[Events feed|Movida Events Feed]]
   * [[Granted Requirement|Movida Resource: Granted Requirement]]
