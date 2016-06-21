@@ -20,7 +20,7 @@ This is how a `CreditRole` resource looks like in the API:
 
 * **id**: Movida's internal identifier for a credit role.
 * **name** (_optional_): a descriptive name for the role.
-* **admits-character-name** (_optional_): a boolean (`true`/`false`) to indicate if a credit with this role may supply or not a character name. Meaningful for actors, but not for directos, technical stuff, etc.
+* **admits-character-name** (_optional_): a boolean (`true`/`false`) to indicate if a credit with this role may supply or not a character name. Meaningful for actors, but not for directors, technical stuff, etc.
 
 ### Getting the list of available credit roles
 
