@@ -86,8 +86,6 @@ This is how an Catchup Right looks through the API:
 * **maximum-exploitation** (_optional_): indicates the maximum duration in days on exploitation. Allowed values are: nil (if there is no such limit) and integer values greater or equal than 0. If a value minimum_explotation is provided too must be higher than that.
 * **parity** (_optional_): indicates if schedule entries must be specified en every platform with the same: start date, end date or same start and end dates. Allowed values are: nil (if there is no such restriction), 'start', 'end', and 'start+end'
 
-> **utility-limit**, **repeats**, **minimum-exploitation**, **maximum-exploitation** and **parity** attributes are currently on development 
-
 ### Get a list of rights from a Deal
 
 Given an existing Deal, for example:
