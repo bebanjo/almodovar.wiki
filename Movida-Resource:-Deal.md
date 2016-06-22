@@ -200,8 +200,6 @@ Just do a GET to the URI of the Deal (the one in the attribute `rel="self"`):
 * **minimum-exploitation** (_optional_): indicates the minimum duration in days on exploitation. Allowed values are: nil (if there is no such limit) and integer values greater or equal than 0. If a value maximum_explotation is provided too must be lower than that.
 * **maximum-exploitation** (_optional_): indicates the maximum duration in days on exploitation. Allowed values are: nil (if there is no such limit) and integer values greater or equal than 0. If a value minimum_explotation is provided too must be higher than that.
 * **parity** (_optional_): indicates if schedule entries must be specified en every platform with the same: start date, end date or same start and end dates. Allowed values are: nil (if there is no such restriction), 'start', 'end', and 'start+end'
-
-> **minimum-exploitation**, **maximum-exploitation** and **parity** attributes are currently on development   
   
 ### Create a new Deal
 
