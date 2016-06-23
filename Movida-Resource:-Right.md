@@ -64,7 +64,7 @@ This is how an Catchup Right looks through the API:
 * **right-type** (_mandatory_): the type of the right. Possible values are "archive" and "catchup". Its an inmutable attribute.
 * **starts** (_optional_): For archive/catchup right, the date/timestamp representing when the right starts.
 * **ends** (_optional_): For archive/catchup right, the date/timestamp representing when the right ends.
-* **start-offset-value** (_optional_): For catchup rights, one of the attributes to define when the right starts. Allowed values are positive integers. If specified you need to provide `<start-offset-unit>` and `<start-offset-reference>` to define the start completely. 
+* **start-offset-value** (_optional_): For catchup rights, one of the attributes to define when the right starts. Allowed values are positive integers. If specified you need to provide `<start-offset-unit>` and `<start-offset-reference>` to define the start completely.
 * **start-offset-unit** (_optional_): For catchup rights, one of the attributes to define when the right starts. Allowed values are: minutes, hours, days, weeks, months, years. If specified you need to provide `<start-offset-value>` and `<start-offset-reference>` to define the start completely.
 * **start-offset-reference** (_optional_): For catchup rights, one of the attributes to define when the right starts. Allowed values are: before_tx_starts, after_tx_starts, after_tx_ends and after_date. If specified you need to provide `<start-offset-value>` and `<start-offset-reference>` to define the start completely.
 * **reference-start-date** (_optional_): For catchup rights, one of the attributes to define when the right starts. If the `<start-offset-reference>` is _after_date_ you must need to provide a value (of type date) for this attribute.
@@ -85,6 +85,56 @@ This is how an Catchup Right looks through the API:
 * **minimum-exploitation** (_optional_): indicates the minimum duration in days on exploitation. Allowed values are: nil (if there is no such limit) and integer values greater or equal than 0. If a value maximum_explotation is provided too must be lower than that.
 * **maximum-exploitation** (_optional_): indicates the maximum duration in days on exploitation. Allowed values are: nil (if there is no such limit) and integer values greater or equal than 0. If a value minimum_explotation is provided too must be higher than that.
 * **parity** (_optional_): indicates if schedule entries must be specified en every platform with the same: start date, end date or same start and end dates. Allowed values are: nil (if there is no such restriction), 'start', 'end', and 'start+end'
+
+### Get a list of all rights in the current account
+
+Rights are linked from the root of the API, through the link identified with the `rel="rights"` attribute:
+
+```xml
+<?xml version="1.0" encoding="UTF-8"?>
+<movida>
+  <!-- ... -->
+  <link rel="rights" href="https://movida.example.com/api/rights">
+</movida>
+```
+
+Following that link, we can fetch the list of rights in the current account.
+
+```bash
+$ curl --digest -u robot_user:password https://movida.example.com/api/rights
+```
+
+```xml
+<?xml version="1.0" encoding="UTF-8"?>
+<rights>
+  <total-entries>113</total-entries>
+  <link rel="next" href="https://movida.bebanjo.net/api/rights?page=1"/>
+  <link rel="prev" href="https://movida.bebanjo.net/api/rights?page=3"/>
+  <right>
+    <id type="integer">5</id>
+    <external-id>RR12-5</external-id>
+    <right-type>catchup</right-type>
+    <!-- ... -->
+  </right>
+  <right>
+    <id type="integer">6</id>
+    <external-id>RR11-5</external-id>
+    <right-type>archive</right-type>
+    <!-- ... -->
+  </right>
+  <!-- ... -->
+<rights>
+```
+
+Note that this is a paginated resource. By default, only 50 Rights will be included in each page but you can override this default by using the `per_page` parameter described in the next section. The `total-entries` attribute will indicate the total number of entries and the links `rel="next"` and `rel="prev"` should be used to get the next and the previous pages.
+
+#### Accepted Parameters
+
+You can filter the list of Rights returned using the following parameters:
+
+**external_id** – It will return only the Right with the exact given external_id (if any).
+
+**per_page** – Number of elements returned in each page. The maximum value allowed is 200 and the default is 50.
 
 ### Get a list of rights from a Deal
 
@@ -316,9 +366,9 @@ Movida will return the full XML of the right just created:
 When creating a right for a deal the `right-type` must be equal to the deal's `right-type`
 
 A right for a feature or a series can be created the same way, issuing a POST request to that feature or series rights url.
- 
+
 In the case you want to create a catchup right for a series where each episode can be put up starting _0 days_ _after the start of each transmission_ in _any channel_. And each episode must be put down _30 days_ after _its transmission date_ you need to provide the following payload
- 
+
 ```bash
 $ cat payload.xml
 ```
@@ -336,7 +386,7 @@ $ cat payload.xml
   <reference-tx-nth>all</reference-tx-nth>
   <episode-selection-type>all</episode-selection-type>
 </right>
-``` 
+```
 
 ```bash
 $ curl --digest -u robot_user:password -H "Content-Type: application/xml" -X POST -d @payload.xml "https://movida.example.com/api/title_groups/1/rights"
@@ -367,7 +417,7 @@ Movida will return the full XML of the Right just created:
   <link rel="granted_requirements" href="https://movida.example.com/rights/2/granted_requirements"/>
   <link rel="specific_platforms" href="https://movida.example.com/rights/2/specific_platforms"/>
 </right>
-``` 
+```
 
 To create granted_requirements for a right refer to the [Movida Resource: Granted Requirement page](https://github.com/bebanjo/almodovar/wiki/Movida-Resource:-Granted-Requirement)
 
@@ -375,7 +425,7 @@ To create granted_requirements for a right refer to the [Movida Resource: Grante
 
 > This is still on development
 
-When you create a Right from a Deal you can omit some attributes because those attributes will be inherited from the Deal itself. 
+When you create a Right from a Deal you can omit some attributes because those attributes will be inherited from the Deal itself.
 
 In the case of Deal of Archive type you can omit `right-type`, `starts` and `ends` when creating a Right. So those attributes will be populate with the values on the Deal.
 
