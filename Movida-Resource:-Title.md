@@ -43,10 +43,10 @@ The "self" link is pointing to the title itself, and it is a unique URL that wil
 
 ### GET A list of all titles
 
-To returns a list of all titles in your account (this can be a bit massive - note that at the moment there is no paging available), it would go like this:
+To return a list of all titles in your account (this can be a bit massive - please note that at the moment pagination is not default), it would go like this:
 
 ```
-$ curl --digest -u robot_user http://movida.example.com/api/titles
+$ curl --digest -u robot_user http://movida.example.com/api/titles?pagination=true
 ```
 
 And would yield something like:
@@ -54,6 +54,8 @@ And would yield something like:
 ```xml
 <?xml version='1.0' encoding='utf-8' ?>
 <titles type='array'>
+  <total-entries>2</total-entries>
+  <link rel="next" href="http://movida.example.com/api/titles?pagination=true&page=2"/>
   <title>
     <id type="integer">73</id>
     <title>E01, Episode 1</title>
@@ -87,12 +89,14 @@ And would yield something like:
 </titles>
 ```
 
+With enabled pagination, only 50 Titles will be included in each page by default. But you can override this by using the per_page parameter. The total-entries attribute will indicate the total number of entries and the links rel="next" and rel="prev" should be used to get the next and the previous pages so you can navigate for all the Titles of your account.
+
 ### Accepted Parameters
 
 * **external_id** - You can filter the list of titles by passing in an external_id. Because Movida was designed to integrate with external content management system, it has an attribute called 'external_id' for every series and every title. This attribute can be used to store the ID of that specific item in an external system.
-* **pagination** - Note that this is not paginated endpoint for the Title resource. If you want to enable pagination you need to provide the pagination parameter with a value of "true".
-* **per_page** – Number of elements returned in each page. The maximum value allowed is 200 and the default is 50. Only effective when enable pagination.
-* **page** – Number of the page you want to be returner. Only effective when enable pagination.
+* **pagination** - Note that by default, this is not paginated endpoint for the Title resource. If you want to enable pagination you need to provide the pagination parameter with a value of "true".
+* **per_page** – Number of elements returned in each page. The maximum value allowed is 200 and the default is 50. Only effective with enabled pagination.
+* **page** – Number of the page you want to be returner. Only effective with enabled pagination.
 
 ### GET A title by external_id
 
@@ -125,54 +129,6 @@ Which would filter by the passed external_id like:
   </title>
 </titles>
 ```
-
-### GET A paginated list of all titles on a company
-
-To returns a paginated list of all titles for a company, it would go like this:
-
-```
-$ curl --digest -u robot_user http://movida.example.com/api/titles?pagination=true
-```
-
-And would yield something like:
-
-```xml
-<?xml version='1.0' encoding='utf-8' ?>
-<titles type='array'>
-  <total-entries>2</total-entries>
-  <link rel="next" href="http://movida.example.com/api/titles?pagination=true&page=2"/>
-  <title>
-    <id type="integer">73</id>
-    <title>E01, Episode 1</title>
-    <name>Episode 1</name>
-    <episode-number type="integer">1</episode-number>
-    <external-id>C5147630001</external-id>
-    <title-type>episode</title-type>
-    <tags>Drama,Action</tags>
-    <link href="http://movida.example.com/api/titles/73" rel="self"/>
-    <link href="http://movida.example.com/api/titles/73/schedule" rel="schedule"/>
-    <link href="http://movida.example.com/api/titles/73/availability_windows" rel="availability_windows"/>
-    <link href="http://movida.example.com/api/title_groups/41" rel="series"/>
-    <link href="http://movida.example.com/api/titles/73/images" rel="images"/>
-    <link href="http://movida.example.com/api/titles/73/metadata" rel="metadata"/>
-  </title>
-  <title>
-    <id type="integer">30391</id>
-    <title>The Green Lantern</title>
-    <name>The Green Lantern</name>
-    <external-id>C5150630007</external-id>
-    <title-type>feature</title-type>
-    <tags>Drama,Action</tags>
-    <link href="http://movida.example.com/api/titles/30391" rel="self"/>
-    <link href="http://movida.example.com/api/titles/30391/schedule" rel="schedule"/>
-    <link href="http://movida.example.com/api/titles/30391/availability_windows" rel="availability_windows"/>
-    <link href="http://movida.example.com/api/titles/30391/images" rel="images"/>
-    <link href="http://movida.example.com/api/titles/30391/metadata" rel="metadata"/>
-  </title>
-</titles>
-```
-
-Note that this is a paginated endpoint for the Title resource. By default, only 50 Titles will be included in each page but you can override this default by using the per_page parameter. The total-entries attribute will indicate the total number of entries and the links rel="next" and rel="prev" should be used to get the next and the previous pages so you can navigate for all the Titles of your account.
 
 ### GET A list of all titles for a licensor
 
@@ -229,62 +185,9 @@ You can filter the list of Titles returned using the following parameters:
 
 * **per_page** – Number of elements returned in each page. The maximum value allowed is 200 and the default is 50.
 
-### GET a list of all trailers on a title
+### GET A list of all trailers on a title
 
-If you needed to access all trailers on a title you can access like this:
-
-```
-$ curl --digest -u robot_user http://movida.example.com/api/titles/30391/trailers
-```
-
-And would yield something like:
-
-```xml
-<?xml version='1.0' encoding='utf-8' ?>
-<titles type='array'>
-  <title>
-    <id type="integer">73</id>
-    <title>Trailer 1</title>
-    <name>Trailer 1</name>
-    <external-id>C5147630001</external-id>
-    <title-type>trailer</title-type>
-    <tags>Drama,Action</tags>
-    <link href="http://movida.example.com/api/titles/73" rel="self"/>
-    <link href="http://movida.example.com/api/titles/73/schedule" rel="schedule"/>
-    <link href="http://movida.example.com/api/titles/73/availability_windows" rel="availability_windows"/>
-    <link href="http://movida.example.com/api/titles/73/images" rel="images"/>
-    <link href="http://movida.example.com/api/titles/73/metadata" rel="metadata"/>
-    <link href="http://movida.example.com/api/titles/30391" rel="promoted_content"/>
-  </title>
-  <title>
-    <id type="integer">74</id>
-    <title>Trailer 2</title>
-    <name>Trailer 2</name>
-    <external-id>C5147630002</external-id>
-    <title-type>trailer</title-type>
-    <tags>Drama,Action</tags>
-    <link href="http://movida.example.com/api/titles/74" rel="self"/>
-    <link href="http://movida.example.com/api/titles/74/schedule" rel="schedule"/>
-    <link href="http://movida.example.com/api/titles/74/availability_windows" rel="availability_windows"/>
-    <link href="http://movida.example.com/api/title_groups/41" rel="series"/>
-    <link href="http://movida.example.com/api/titles/74/images" rel="images"/>
-    <link href="http://movida.example.com/api/titles/74/metadata" rel="metadata"/>
-    <link href="http://movida.example.com/api/titles/30391" rel="promoted_content"/>
-  </title>
-</titles>
-```
-
-Note that this is not a paginated endpoint for the Title resource by default. But you can enable pagination following next instructions.
-
-### Accepted Parameters
-
-* **pagination** - Note that this is not paginated endpoint for the Title resource. If you want to enable pagination you need to provide the pagination parameter with a value of "true".
-* **per_page** – Number of elements returned in each page. The maximum value allowed is 200 and the default is 50. Only effective when enable pagination.
-* **page** – Number of the page you want to be returner. Only effective when enable pagination.
-
-### GET A paginated list of all trailers on a title
-
-To returns a paginated list of all trailers for a title, it would go like this:
+To return a list of all trailers for a title, it would go like this (please note that at the moment pagination is not default):
 
 ```
 $ curl --digest -u robot_user http://movida.example.com/api/titles/30391/trailers?pagination=true
@@ -329,7 +232,7 @@ And would yield something like:
 </titles>
 ```
 
-Note that this is a paginated endpoint for the Title resource. By default, only 50 Titles will be included in each page but you can override this default by using the per_page parameter. The total-entries attribute will indicate the total number of entries and the links rel="next" and rel="prev" should be used to get the next and the previous pages so you can navigate for all the Trailers for a title.
+With enabled pagination, only 50 Titles will be included in each page. But you can override this default by using the per_page parameter. The total-entries attribute will indicate the total number of entries and the links rel="next" and rel="prev" should be used to get the next and the previous pages so you can navigate for all the Trailers for a title.
 
 ### GET a specific title
 
@@ -586,7 +489,7 @@ The PUT request would return the updated XML of the title:
   <link href="http://movida.example.com/api/titles/4" rel="self"/>
   <link href="http://movida.example.com/api/titles/4/schedule" rel="schedule"/>
   <link href="http://movida.example.com/api/titles/4/availability_windows" rel="availability_windows"/>
-  <link href="http://movida.example.com/api/titles/4/title_groups" rel="title_groups"/>  
+  <link href="http://movida.example.com/api/titles/4/title_groups" rel="title_groups"/>
   <link href="http://movida.example.com/api/licensors/4" rel="licensor"/>
   <link href="http://movida.example.com/api/titles/4/images" rel="images"/>
   <link href="http://movida.example.com/api/titles/4/metadata" rel="metadata"/>
