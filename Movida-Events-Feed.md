@@ -165,3 +165,7 @@ Currently the supported event types are:
 * credit_created
 * credit_updated
 * credit_deleted
+* image_created
+* image_updated
+* image_metadata_updated
+* image_deleted
