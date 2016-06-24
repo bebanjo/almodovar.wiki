@@ -136,6 +136,8 @@ You can filter the list of Rights returned using the following parameters:
 
 **per_page** – Number of elements returned in each page. The maximum value allowed is 200 and the default is 50.
 
+**page** – Number of the page you want to be returner. 
+
 ### Get a list of rights from a Deal
 
 Given an existing Deal, for example:
