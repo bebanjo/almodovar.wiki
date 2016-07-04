@@ -143,6 +143,7 @@ Currently the supported event types are:
 * brand_metadata_updated
 * title_created
 * title_updated
+* title_deleted
 * title_metadata_updated
 * title_group_created
 * title_group_updated
