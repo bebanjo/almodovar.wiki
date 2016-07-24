@@ -13,11 +13,12 @@ This is how an Audio Track looks like through the API:
    <encoding>WMA9</encoding>
    <mix-type>Dolby Digital</mix-type>
    <channels>5.1</channels>
+   <audio-description type="boolean">true</audio-description>
    <link href="http://movida.example.com/api/audio_tracks/16" rel="self"/>
  </audio-track>
 ```
 
-### Valid Attributes 
+### Valid Attributes
 
 * **language** is validated and mandatory. List of possible languages as per ISO ISO 639-2/T codes by name.  See [http://en.wikipedia.org/wiki/List_of_ISO_639-2_codes](http://en.wikipedia.org/wiki/List_of_ISO_639-2_codes).
 
@@ -28,6 +29,8 @@ This is how an Audio Track looks like through the API:
 * **mix-type** _(optional)_. Defines the mix type. Any value is allowed.
 
 * **channels** _(optional)_. Defines the number of channels. Any value is allowed.
+
+* **audio-description** _(optional)_. Defines if the audio track contains a narrative track with audio description for the visually impaired. The following values are allowed: nil, true and false.
 
 ### GET a list for all audio tracks for a rendition
 
@@ -58,6 +61,7 @@ $ curl --digest -u robot_user:password https://movida.example.com/api/renditions
     <encoding>WMA9</encoding>
     <mix-type>Dolby Digital</mix-type>
     <channels>5.1</channels>
+    <audio-description nil="true"/>
     <link href="http://www.example.com/api/audio_tracks/16" rel="self"/>
   </audio-track>
   <audio-track>
@@ -67,6 +71,7 @@ $ curl --digest -u robot_user:password https://movida.example.com/api/renditions
     <encoding>WMA9</encoding>
     <mix-type>Dolby Digital</mix-type>
     <channels>5.1</channels>
+    <audio-description nil="true"/>
     <link href="http://www.example.com/api/audio_tracks/17" rel="self"/>
   </audio-track>
 </audio-tracks>
@@ -74,8 +79,8 @@ $ curl --digest -u robot_user:password https://movida.example.com/api/renditions
 
 ### Get a specific audio track
 
-This how you recover information about a specific audio track. 
- 
+This how you recover information about a specific audio track.
+
 ```bash
 $ curl --digest -u robot_user:password https://movida.example.com/api/audio_tracks/17
 ```
@@ -89,6 +94,7 @@ $ curl --digest -u robot_user:password https://movida.example.com/api/audio_trac
   <encoding>WMA9</encoding>
   <mix-type>Dolby Digital</mix-type>
   <channels>5.1</channels>
+  <audio-description nil="true"/>
   <link href="http://www.example.com/api/audio_tracks/17" rel="self"/>
 </audio-track>
 ```
@@ -109,6 +115,7 @@ cat audio_track.xml
   <encoding>WMA9</encoding>
   <mix-type>Dolby Digital</mix-type>
   <channels>5.1</channels>
+  <audio-description nil="true"/>
 </audio-track>
 ```
 
@@ -126,6 +133,7 @@ Movida will return the full XML of the audio track just created:
   <encoding>WMA9</encoding>
   <mix-type>Dolby Digital</mix-type>
   <channels>5.1</channels>
+  <audio-description nil="true"/>
   <link href="http://www.example.com/api/audio_tracks/17" rel="self"/>
 </audio-track>
 ```
@@ -160,6 +168,7 @@ As always Movida will return the full XML of the audio track just updated:
   <encoding>WMA9</encoding>
   <mix-type>Dolby Digital</mix-type>
   <channels>Stereo</channels>
+  <audio-description nil="true"/>
   <link href="http://www.example.com/api/audio_tracks/17" rel="self"/>
 </audio-track>
 ```
