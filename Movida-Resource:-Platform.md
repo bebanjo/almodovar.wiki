@@ -23,7 +23,7 @@ In Movida land, a platform looks like this:
 As you would expect, just do a GET to /api/platforms:
 
 ```
-curl --digest -u robot_user https://movida.example.com/api/platforms
+curl --digest -u robot_user https://movida.example.com/api/platforms?pagination=true&per_page=10&page=1
 ```
 
 And:
@@ -50,4 +50,12 @@ And:
 </platforms>
 ```
 
-Then follow the links to access their Schedules.
+You can then follow the links to access their respective schedules.
+
+With pagination enabled, only 50 platforms will be included in each page _by default_. But you can override this by using the `per_page` parameter. The `total-entries` attribute will show the total number of entries and the links `rel="next"` and `rel="prev"` should be used to get to the next and the previous pages.
+
+### Accepted Parameters
+
+- `pagination`: if you want to enable pagination you need to provide a `pagination` parameter with a value of `true`. **Note that by default, pagination is _not_ enabled for this endpoint**.
+- `per_page`: the number of elements returned in each page. The maximum value allowed is `200` and the default is `50`. Only effective with pagination enabled.
+- `page`: the number of the page you want to get. Only effective with pagination enabled.
