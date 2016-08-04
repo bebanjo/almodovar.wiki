@@ -141,7 +141,9 @@ And would yield something like:
 ```
 
 ### Accepted Parameters
-
+* **pagination** - Note that by default, this is not paginated endpoint for the Job resource. If you want to enable pagination you need to provide the pagination parameter with a value of "true".
+* **per_page** – Number of elements returned in each page. The maximum value allowed is 200 and the default is 50. Only effective with enabled pagination.
+* **page** – Number of the page you want to be returned. Only effective with enabled pagination.
 * **filter** - You can filter the list of jobs by passing in a filter. Valid values for the filter attribute are:
   * **ready** - Jobs returned will have all assets marked as received and all tasks completed
   * **pending** - Jobs returned will have either assets not received, or some tasks pending.
