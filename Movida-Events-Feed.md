@@ -170,3 +170,6 @@ Currently the supported event types are:
 * image_updated
 * image_metadata_updated
 * image_deleted
+* platform_created
+* platform_updated
+* platform_deleted
