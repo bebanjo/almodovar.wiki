@@ -24,6 +24,12 @@ A **Job** represents a work order in the system, and it is essentially a set of 
 
 ## Available attributes:
 
+### ID (id) 
+
+*Read Integer*
+
+Sequence internal identifier of the job. It mustn't be supplied in the creation of the job, because Sequence will set this attribute.
+
 ### Name (name) 
 
 *Read/Write String*
