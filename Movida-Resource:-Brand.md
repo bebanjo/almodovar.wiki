@@ -13,6 +13,7 @@ This is how a Brand looks through the API:
   <link rel="series" href="https://movida.example.com/api/brands/123/series"/>
   <link rel="metadata" href="https://movida.example.com/api/brands/123/metadata"/>
   <link rel="images" href="https://movida.example.com/api/brands/123/images"/>
+  <link rel="licensor" href="https://movida.example.com/api/licensor/352"/>
 </brand>
 ```
 
@@ -54,6 +55,7 @@ $ curl --digest -u robot_user:password https://movida.example.com/api/brands
     <link rel="series" href="https://movida.example.com/api/brands/123/series"/>
     <link rel="metadata" href="https://movida.example.com/api/brands/123/metadata"/>
     <link rel="images" href="https://movida.example.com/api/brands/123/images"/>
+    <link rel="licensor" href="https://movida.example.com/api/licensor/352"/>
   </brand>
   <brand>
     <id type="integer">124</id>
@@ -63,6 +65,7 @@ $ curl --digest -u robot_user:password https://movida.example.com/api/brands
     <link rel="series" href="https://movida.example.com/api/brands/124/series"/>
     <link rel="metadata" href="https://movida.example.com/api/brands/124/metadata"/>
     <link rel="images" href="https://movida.example.com/api/brands/124/images"/>
+    <link rel="licensor" href="https://movida.example.com/api/licensor/353"/>
   </brand>
   <!-- ... -->
 <linear-schedulings>
@@ -96,6 +99,7 @@ $ curl --digest -u robot_user:password https://movida.example.com/api/brands/123
   <link rel="series" href="https://movida.example.com/api/brands/123/series"/>
   <link rel="metadata" href="https://movida.example.com/api/brands/123/metadata"/>
   <link rel="images" href="https://movida.example.com/api/brands/123/images"/>
+  <link rel="licensor" href="https://movida.example.com/api/licensor/352"/>
 </brand>
 ```
 
@@ -108,14 +112,18 @@ For example, this POST would create a Brand: (we’ll use curl’s @ option, whi
 ```bash
 $ cat payload.xml
 ```
+
 ```xml
 <?xml version="1.0" encoding="UTF-8"?>
 <brand>
   <id type="integer">125</id>
   <name>Breaking Bad</name>
   <external-id>BB</external-id>
+  <link rel="licensor" href="https://movida.example.com/api/licensor/354"/>
 </brand>
 ```
+
+Note that the licensor URL must be of one licensor that already exists in the system, licensor URL is optional. See how to create licensors in the [[Movida Resource: Licensor]] page.
 
 ```bash
 $ curl --digest -u robot_user:password -H "Content-Type: application/xml" -X POST -d @payload.xml "https://movida.example.com/api/brands"
@@ -132,6 +140,7 @@ Movida will return the full XML of the Brand just created:
   <link rel="series" href="https://movida.example.com/api/brands/125/series"/>
   <link rel="metadata" href="https://movida.example.com/api/brands/125/metadata"/>
   <link rel="images" href="https://movida.example.com/api/brands/125/images"/>
+  <link rel="licensor" href="https://movida.example.com/api/licensor/354"/>
 </brand>
 ```
 
