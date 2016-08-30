@@ -18,6 +18,8 @@ In Movida land, a platform looks like this:
 
 > ***NOTE:*** This resource links can be expanded using the [expand option](https://github.com/bebanjo/almodovar/wiki/Movida-API#the-expand-me-some-nodes-trick).
 
+> ***NOTE:*** The `metadata` link is a deprecated feature, it is no longer supported and it will be removed soon.
+
 ### GET a List of all platforms
 
 As you would expect, just do a GET to /api/platforms:
