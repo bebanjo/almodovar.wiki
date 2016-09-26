@@ -9,6 +9,7 @@ This is how a Brand looks through the API:
   <id type="integer">123</id>
   <name>The Wire</name>
   <external-id>TW</external-id>
+  <tags>Drama,Action</tags>
   <link rel="self" href="https://movida.example.com/api/brands/123"/>
   <link rel="series" href="https://movida.example.com/api/brands/123/series"/>
   <link rel="metadata" href="https://movida.example.com/api/brands/123/metadata"/>
@@ -22,6 +23,7 @@ This is how a Brand looks through the API:
 * **id** (_mandatory_): Movida internal identifier of the brand. It shouldn't be provided in the creation of the resource, because Movida will assign that value.
 * **external-id** (_optional_): the identifier of the brand in the external system. If provided, it has to be unique in the scope of the company.
 * **name** (_mandatory_): the name of the brand. This name must be **unique** for your company: so two brands cannot have the same name.
+* **tags** (_optional_): the list of tags separated by commas of the brand.
 
 ### GET a list of all brands in the current account
 
@@ -51,6 +53,7 @@ $ curl --digest -u robot_user:password https://movida.example.com/api/brands
     <id type="integer">123</id>
     <name>The Wire</name>
     <external-id>TW</external-id>
+    <tags>Drama,Action</tags>
     <link rel="self" href="https://movida.example.com/api/brands/123"/>
     <link rel="series" href="https://movida.example.com/api/brands/123/series"/>
     <link rel="metadata" href="https://movida.example.com/api/brands/123/metadata"/>
@@ -61,6 +64,7 @@ $ curl --digest -u robot_user:password https://movida.example.com/api/brands
     <id type="integer">124</id>
     <name>Mad Men</name>
     <external-id>MM</external-id>
+    <tags>Drama,Action</tags>
     <link rel="self" href="https://movida.example.com/api/brands/124"/>
     <link rel="series" href="https://movida.example.com/api/brands/124/series"/>
     <link rel="metadata" href="https://movida.example.com/api/brands/124/metadata"/>
@@ -95,6 +99,7 @@ $ curl --digest -u robot_user:password https://movida.example.com/api/brands/123
   <id type="integer">123</id>
   <name>The Wire</name>
   <external-id>TW</external-id>
+  <tags>Drama,Action</tags>
   <link rel="self" href="https://movida.example.com/api/brands/123"/>
   <link rel="series" href="https://movida.example.com/api/brands/123/series"/>
   <link rel="metadata" href="https://movida.example.com/api/brands/123/metadata"/>
@@ -119,6 +124,7 @@ $ cat payload.xml
   <id type="integer">125</id>
   <name>Breaking Bad</name>
   <external-id>BB</external-id>
+  <tags>Drama,Action</tags>
   <link rel="licensor" href="https://movida.example.com/api/licensor/354"/>
 </brand>
 ```
@@ -136,6 +142,7 @@ Movida will return the full XML of the Brand just created:
   <id type="integer">125</id>
   <name>Breaking Bad</name>
   <external-id>BB</external-id>
+  <tags>Drama,Action</tags>
   <link rel="self" href="https://movida.example.com/api/brands/125"/>
   <link rel="series" href="https://movida.example.com/api/brands/125/series"/>
   <link rel="metadata" href="https://movida.example.com/api/brands/125/metadata"/>
@@ -169,6 +176,7 @@ Movida will return the full XML of the Brand just updated:
   <id type="integer">126</id>
   <name>Breaking Good</name>
   <external-id>BB</external-id>
+  <tags>Drama,Action</tags>
   <link rel="self" href="https://movida.example.com/api/brands/125"/>
   <link rel="series" href="https://movida.example.com/api/brands/125/series"/>
   <link rel="metadata" href="https://movida.example.com/api/brands/125/metadata"/>
