@@ -1,4 +1,4 @@
-bq. __Note:__ We have new docs! Please make your changes there "bebanjo/docs":https://github.com/bebanjo/docs
+bq. *Note:* We have new docs! Please make your changes there "bebanjo/docs":https://github.com/bebanjo/docs
 
 Home of the BeBanjo APIs and their faithful Ruby client, Almodovar. 
 
