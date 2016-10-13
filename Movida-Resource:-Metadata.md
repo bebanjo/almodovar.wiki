@@ -1,3 +1,5 @@
+> **Note:** We have new docs! Please make your changes there [bebanjo/docs](https://github.com/bebanjo/docs)
+
 ### Introduction
 
 The Metadata resource represents all of the text fields associated to a title, title group, asset, brand, scheduling or deal, like synopsis, descriptions, compliance information, etc.

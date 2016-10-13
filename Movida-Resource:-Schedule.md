@@ -1,3 +1,5 @@
+> **Note:** We have new docs! Please make your changes there [bebanjo/docs](https://github.com/bebanjo/docs)
+
 ### Introduction
 
 The Schedule contains all the scheduled titles for a given title, title_group or platform. 

@@ -1,3 +1,5 @@
+> **Note:** We have new docs! Please make your changes there [bebanjo/docs](https://github.com/bebanjo/docs)
+
 ### Introduction
 
 A Deal provides a way to store all rights information as agreed in a licensing deal, where a set of umbrella rights will be agreed (license windows, business models, devices, platforms, etc.) and a list of features or series with equal or different availability windows will be governed by them.

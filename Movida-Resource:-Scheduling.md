@@ -1,3 +1,5 @@
+> **Note:** We have new docs! Please make your changes there [bebanjo/docs](https://github.com/bebanjo/docs)
+
 ### Introduction
 
 A 'Scheduling' is a shortcut for 'Scheduled Title'. In the VoD world, it corresponds to the period where a Title is scheduled in a particular Platform.

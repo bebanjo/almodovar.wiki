@@ -1,3 +1,5 @@
+> **Note:** We have new docs! Please make your changes there [bebanjo/docs](https://github.com/bebanjo/docs)
+
 ### Introduction
 
 Movida Rights represent the time window in which a content can be displayed. They apply on a feature or a series and they might be part of a Deal or not.

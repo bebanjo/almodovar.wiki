@@ -1,6 +1,8 @@
-Note: This example is for Movida accounts that use our Metadata product as well, in this case with the Logiways profile.
+> **Note:** We have new docs! Please make your changes there [bebanjo/docs](https://github.com/bebanjo/docs)
 
 ## Introduction
+
+> **Note:** This example is for Movida accounts that use our Metadata product as well, in this case with the Logiways profile.
 
 The following explains how to access all the schedules of a given Movida account to extract the Metadata of all the titles scheduled.
 

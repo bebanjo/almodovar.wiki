@@ -1,3 +1,5 @@
+> **Note:** We have new docs! Please make your changes there [bebanjo/docs](https://github.com/bebanjo/docs)
+
 ### Introduction
 
 A Linear Scheduling is an entry of the schedule of a [Linear Channel][1]. It represents a program broadcasted in a TV network in a specific time slot. The term Program can be used as a synonym of Linear Scheduling and it will in this documentation.

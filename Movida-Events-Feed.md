@@ -1,3 +1,5 @@
+> **Note:** We have new docs! Please make your changes there [bebanjo/docs](https://github.com/bebanjo/docs)
+
 ## Introduction
 
 In order to track changes in any resource ([[titles|Movida Resource: Title]], [[metadata|Movida Resource: Metadata]],…) you can use the Movida events feed. 

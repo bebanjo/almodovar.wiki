@@ -1,3 +1,5 @@
+> **Note:** We have new docs! Please make your changes there [bebanjo/docs](https://github.com/bebanjo/docs)
+
 ### Introduction
 
 The Audio Track resource represents an audio track within a [[Movida Resource: Rendition]]. For instance, a specific rendition  could have multiple audio tracks (Original Version, Dubbed Version and Original Version in Dolby Digital). It is assumed that Audio tracks are contained within a [[Movida Resource: Rendition]] and are not separate audio files, although this could change in the future.

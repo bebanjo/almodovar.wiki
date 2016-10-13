@@ -1,3 +1,5 @@
+> **Note:** We have new docs! Please make your changes there [bebanjo/docs](https://github.com/bebanjo/docs)
+
 ### Introduction
 
 The Requirement resource describes some high level attributes of a [platform](/bebanjo/almodovar/wiki/Movida-Resource:-Platform), such as the business model, or the territory.
@@ -97,4 +99,3 @@ And:
   </requirement>
 </requirements>
 ```
-

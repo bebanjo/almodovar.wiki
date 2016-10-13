@@ -1,3 +1,5 @@
+> **Note:** We have new docs! Please make your changes there [bebanjo/docs](https://github.com/bebanjo/docs)
+
 ### Introduction
 
 If your company is using BeBanjo's Sequence product you can benefit from workflows. A Workflow is part of a Scheduling, and links a [Job resource](/bebanjo/almodovar/wiki/Sequence-Resource:-Job) from Sequence, with a Scheduling in Movida.

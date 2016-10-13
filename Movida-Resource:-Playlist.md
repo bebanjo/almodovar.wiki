@@ -1,3 +1,5 @@
+> **Note:** We have new docs! Please make your changes there [bebanjo/docs](https://github.com/bebanjo/docs)
+
 
 ### Introduction
 
@@ -76,4 +78,3 @@ And would yield something like:
   </playlist-entry>
 </playlist-entries>
 ```
-

@@ -1,3 +1,5 @@
+> **Note:** We have new docs! Please make your changes there [bebanjo/docs](https://github.com/bebanjo/docs)
+
 ### Introduction
 
 The Specific Platform resource is used to specify the specific platforms right applies to. If the relationship is empty, the right applies to all the platforms of the company.

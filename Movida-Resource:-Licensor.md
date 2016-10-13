@@ -1,3 +1,5 @@
+> **Note:** We have new docs! Please make your changes there [bebanjo/docs](https://github.com/bebanjo/docs)
+
 ### Introduction
 
 A Licensor of a given Title is normally the rights owner, the company who is licensing the rights for that particular title. Currently, the Licensor is only informational and it is not required in Movida - the name is the only attribute stored at the moment. This is how it looks like:

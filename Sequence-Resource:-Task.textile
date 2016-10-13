@@ -1,3 +1,5 @@
+bq. *Note:* We have new docs! Please make your changes there "bebanjo/docs":https://github.com/bebanjo/docs
+
 h1. Sequence Resource: Task
 
 h2. Introduction

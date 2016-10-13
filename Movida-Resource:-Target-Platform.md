@@ -1,3 +1,5 @@
+> **Note:** We have new docs! Please make your changes there [bebanjo/docs](https://github.com/bebanjo/docs)
+
 ### Introduction
 
 The Target Platform resource is used to specify the output platforms for which a given resource (normally and Image or a Rendition) is good for.

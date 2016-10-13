@@ -1,3 +1,5 @@
+> **Note:** We have new docs! Please make your changes there [bebanjo/docs](https://github.com/bebanjo/docs)
+
 ## Introduction
 
 A Title Group is exactly that, a group of titles. Currently in Movida there are two types:

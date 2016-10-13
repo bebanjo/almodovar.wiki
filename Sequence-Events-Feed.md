@@ -1,3 +1,5 @@
+> **Note:** We have new docs! Please make your changes there [bebanjo/docs](https://github.com/bebanjo/docs)
+
 ## Introduction
 
 In order to track changes in any resource ([[jobs|Sequence Resource: Job]], [[assets|Sequence Resource: Asset]], [[tasks|Sequence Resource: Task]]…) you can use the Sequence events feed. 

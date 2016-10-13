@@ -1,3 +1,5 @@
+> **Note:** We have new docs! Please make your changes there [bebanjo/docs](https://github.com/bebanjo/docs)
+
 ### Introduction
 
 This resource represents a specific Subtitle (either a subtitle file or a burnt in subtitle) for a given [[Movida Resource: Rendition]]. A subtitle can be in a given _language_, can be _for-the-hearing-impaired_ or not and can be burnt in the video or within a given subtitle file that can accompany the rendition.

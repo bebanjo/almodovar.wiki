@@ -1,3 +1,5 @@
+> **Note:** We have new docs! Please make your changes there [bebanjo/docs](https://github.com/bebanjo/docs)
+
 ### Introduction
 
 A Platform is something like YouTube. Think of it as a place where videos can be published to. Sometimes these platforms are governed by a set of [requirements](/bebanjo/almodovar/wiki/Movida-Resource%3A-Requirement) (like under what business models it operates, or for what devices), but it is too early to talk about that.

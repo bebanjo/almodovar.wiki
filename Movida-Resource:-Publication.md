@@ -1,3 +1,5 @@
+> **Note:** We have new docs! Please make your changes there [bebanjo/docs](https://github.com/bebanjo/docs)
+
 ### Introduction
 
 A Publication is the resource that represents the fact that a Scheduling's metadata has been (or wants to be) published in its platform.

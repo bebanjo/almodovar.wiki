@@ -1,3 +1,5 @@
+> **Note:** We have new docs! Please make your changes there [bebanjo/docs](https://github.com/bebanjo/docs)
+
 OAuth2 is a protocol that lets external applications authenticate user credentials against **Id** (BeBanjo's centralized authentication server)
 
 All integrators need to ask [BeBanjo Support](mailto:support@bebanjo.com) to register the applications they want to integrate to get started.
