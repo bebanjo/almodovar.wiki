@@ -90,11 +90,13 @@ $ curl --digest -u robot_user:password https://movida.example.com/api/linear_cha
 
 ```xml
 <?xml version="1.0" encoding="UTF-8"?>
+schedulings" href="https://movida.example.com/api/linear_channels/4/linear_schedulings"/>  
+</linear-channel>
 <linear-channel>
-  <id type="integer">3</id>
-  <name>BBC 1</name>
-  <external-id>BBC1</external-id>
-  <link rel="self" href="https://movida.example.com/api/linear_channels/3"/>
-  <link rel="linear_schedulings" href="https://movida.example.com/api/linear_channels/3/linear_schedulings"/>  
+  <id type="integer">4</id>
+  <name>BBC 2</name>
+  <external-id>BBC2</external-id>
+  <link rel="self" href="https://movida.example.com/api/linear_channels/4"/>
+  <link rel="linear_schedulings" href="https://movida.example.com/api/linear_channels/4/linear_schedulings"/>  
 </linear-channel>
 ```
