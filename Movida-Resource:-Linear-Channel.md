@@ -90,8 +90,6 @@ $ curl --digest -u robot_user:password https://movida.example.com/api/linear_cha
 
 ```xml
 <?xml version="1.0" encoding="UTF-8"?>
-schedulings" href="https://movida.example.com/api/linear_channels/4/linear_schedulings"/>  
-</linear-channel>
 <linear-channel>
   <id type="integer">4</id>
   <name>BBC 2</name>
