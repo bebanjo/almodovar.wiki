@@ -1,10 +1,1 @@
-bq. *Note:* We have new docs! Please make your changes there "bebanjo/docs":https://github.com/bebanjo/docs
-
-If you are looking for a deeper understanding of REST, try the canonical references which are: 
-* Fielding's paper "Architectural Styles and the Design of Network-based Software Architectures":http://www.ics.uci.edu/~fielding/pubs/dissertation/top.htm 
-* Richardson's book "RESTful Web Services":http://shop.oreilly.com/product/9780596529260.do
-
-A good introduction to many of the principles and ideas we follow when designing our APIs are outlined in these blog posts: 
-
-* "Your Web Service Might Not Be RESTful If…":https://github.com/paul/blog.theamazingrando.com/blob/master/posts/2009/your-web-service-might-not-be-restful-if.markdown
-* "Richardson Maturity Model: steps toward the glory of REST":http://martinfowler.com/articles/richardsonMaturityModel.html
+**Note:** Docs are now available at http://docs.bebanjo.com
